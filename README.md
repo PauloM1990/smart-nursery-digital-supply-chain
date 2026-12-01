@@ -3,11 +3,11 @@
 
 ## Descripción
 
-Smart Nursery es un proyecto de diseño y construcción de un prototipo funcional y replicable de Supply Chain para un vivero y tienda de jardinería.
+Smart Nursery es un proyecto de diseño y construcción de un prototipo funcional y replicable de control de la cadena de suministro para el vivero Rincón Verde. Este con las particularidades propias de un vivero y el manejo de activos como plantas e insumos. 
 
-El proyecto busca integrar modelamiento de datos, análisis operacional, visualización, automatización de procesos y agentes de inteligencia artificial.
+El proyecto busca integrar modelamiento de datos, análisis operacional, visualización, automatización de procesos y agentes de inteligencia artificial. 
 
-Su objetivo principal es demostrar cómo se pueden mejorar la visibilidad, el control y la toma de decisiones de una operación logística mediante herramientas digitales.
+Su objetivo principal es demostrar cómo se pueden mejorar la visibilidad, el control y la toma de decisiones de una operación logística mediante el uso de herramientas digitales.
 
 ## Objetivos
 
