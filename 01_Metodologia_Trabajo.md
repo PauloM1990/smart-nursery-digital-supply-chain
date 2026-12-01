@@ -1,13 +1,13 @@
 
 # 01 — Metodología de Trabajo
 
-**Proyecto:** Smart Nursery – Digital Supply Chain  
+**Proyecto:** Supply Chain Control+  
 **Versión:** 1.0  
 **Estado:** Vigente
 
 ## 1. Objetivo
 
-Establecer una metodología de trabajo incremental, trazable y verificable para diseñar, desarrollar y documentar Smart Nursery – Digital Supply Chain.
+Establecer una metodología de trabajo incremental, trazable y verificable para diseñar, desarrollar y documentar Supply Chain Control+, utilizando Smart Nursery Digital Supply Chain como caso demostrativo.
 
 El proyecto se construirá mediante entregables pequeños, evitando avanzar a etapas posteriores sin validar los componentes que las sustentan.
 
