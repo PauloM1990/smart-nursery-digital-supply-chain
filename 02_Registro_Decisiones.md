@@ -9,12 +9,12 @@ Este documento registra decisiones relevantes, sus motivos e impacto. Las decisi
 
 ## Registro inicial
 
-### DEC-001 — Excel como fuente inicial de datos
+### DEC-001 — Excel como primera materialización estructurada
 - **Fecha:** 13-11-2026
 - **Estado:** Aprobada
-- **Decisión:** Utilizar Excel como primera fuente de datos operacionales.
+- **Decisión:** Utilizar Excel como primera materialización estructurada del modelo y de los datos simulados del caso demostrativo.
 - **Justificación:** Permite construir y validar el modelo inicial sin infraestructura adicional.
-- **Impacto:** El modelo y las primeras tablas se diseñan para Excel.
+- **Impacto:** El modelo y las primeras tablas se diseñan para Excel. Esto no convierte al libro en la fuente transaccional definitiva; los movimientos son la base para reconstruir los saldos.
 - **Revisión futura:** Evaluar Airtable o SQL si aparece una necesidad técnica concreta.
 
 ### DEC-002 — Automatización como objetivo funcional principal
@@ -55,7 +55,7 @@ Este documento registra decisiones relevantes, sus motivos e impacto. Las decisi
 ### DEC-007 — Separación de proyectos
 - **Fecha:** 13-11-2026
 - **Estado:** Aprobada
-- **Decisión:** Mantener Smart Nursery independiente de Personal Operating System.
+- **Decisión:** Mantener el proyecto técnico Supply Chain Control+ y su caso demostrativo Smart Nursery independientes de Personal Operating System.
 - **Justificación:** Evitar mezclar información y recursos de proyectos diferentes.
 - **Impacto:** La coordinación personal permanece separada del desarrollo técnico.
 
