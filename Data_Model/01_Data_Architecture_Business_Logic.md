@@ -78,7 +78,7 @@ Incluye 100 SKU iniciales, diccionario de datos, 15 relaciones documentadas y 23
 
 - `IncidenciasInventario` registra hallazgos y su seguimiento.
 - `Responsables` normaliza la identidad del actor mediante `ResponsableID`, evitando nombres libres en referencias.
-- El diseño requiere responsable y fecha límite para casos de revisión; los movimientos de saldo inicial exigen responsable válido.
+- La estructura de `IncidenciasInventario` contempla `ResponsableID` y `FechaLimiteRevision` para el seguimiento; los movimientos de saldo inicial exigen responsable válido.
 
 ## 4. Entidades principales
 
