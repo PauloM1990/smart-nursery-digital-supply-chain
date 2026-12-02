@@ -19,13 +19,13 @@ Construir una solución técnica reproducible que demuestre cómo una arquitectu
 5. **Automation & AI Agents:** automatización y agentes especializados con permisos y supervisión humana.
 6. **Engineering & Governance:** GitHub, versionamiento, pruebas, documentación y decisiones.
 
-## Estado del proyecto — 1 de diciembre de 2026
+## Estado del proyecto — 2 de diciembre de 2026
 
 | Componente | Estado | Alcance confirmado |
 |---|---|---|
-| Modelo de Datos v1.5 | Aprobado | 17 hojas, 100 SKU iniciales, diccionario, 16 relaciones y 24 reglas |
+| Modelo de Datos v1.5 | Aprobado | 17 hojas, 100 SKU iniciales, diccionario, 15 relaciones y 23 reglas |
 | DM-INV-001 v1.2 | Especificación vigente | Diseño de inventario y valorización |
-| INV-002 v1.4 · 14.ª iteración acumulada | Implementado y probado según registro del libro | Cuatro consultas Power Query; pruebas TC-INV-001 a TC-INV-017 registradas como cerradas |
+| INV-002 v1.4 | Implementado y probado según registro del libro | Cuatro consultas Power Query; pruebas TC-INV-001 a TC-INV-017 registradas como cerradas. La hoja LEEME del libro conserva una referencia v1.3, discrepancia documental pendiente de corregir en el artefacto fuente |
 | INV-003 v2.0 | Completado para apertura simulada | 118 posiciones consolidadas al corte 17-11-2026 23:59:59; conciliaciones de apertura OK |
 | PBI-001 a PBI-003 | Completados | Modelo/relaciones y seis medidas DAX validadas |
 | PBI-004 | En curso | Página INVENTORY OVERVIEW funcional en filtros e interacciones; conciliación KPI y revisión visual final pendientes |
@@ -91,7 +91,7 @@ La capa pública de datos debe excluir costos unitarios, CPPM y valor total de i
 
 ## Próximos hitos
 
-1. Cerrar GITHUB-001: sincronizar documentación y aprobar la política de publicación.
+1. Cerrar GITHUB-001: completar revisión documental, validación técnica del PR y aprobación humana de la publicación.
 2. Definir contenido definitivo de INVENTORY OVERVIEW y después completar conciliación KPI/revisión visual de PBI-004.
 3. Preparar el framework multiagente y un Orchestrator mínimo + Inventory Agent ejecutable.
 4. Desarrollar el motor CPPM cronológico y automatizar pruebas VAL, sin bloquear el MVP de Control Tower.
