@@ -57,7 +57,9 @@ erDiagram
       string SKU FK
       string ProveedorID FK
       string ReferenciaDetalleRecepcionID
+      string ReferenciaRecepcionID
       string LoteProveedor
+      date FechaRecepcion
     }
     MOVIMIENTOS_INVENTARIO {
       string MovimientoID PK
@@ -70,7 +72,10 @@ erDiagram
       string UnidadMedidaID FK
       string ResponsableID FK
       string MovimientoRelacionadoID FK
+      string ReferenciaID
+      string EfectoStock
       decimal Cantidad
+      string Observaciones
     }
     TIPOS_MOVIMIENTO {
       string TipoMovimientoID PK
@@ -108,7 +113,7 @@ erDiagram
 - **ProductosPlantas** mantiene atributos botánicos separados de la ficha comercial. El vínculo es opcional para productos no vegetales y permite que una planta se relacione con varios SKU.
 - **Categorias** tiene una relación autorreferente para representar familias y subcategorías.
 - **Lotes** identifica las partidas asociadas a un SKU y conserva referencias de recepción y, cuando corresponde, del lote del proveedor.
-- **MovimientosInventario** registra eventos físicos. El saldo se reconstruye a partir de movimientos; no se mantiene como un saldo acumulado editable.
+- **MovimientosInventario** registra eventos de inventario. El saldo se reconstruye a partir de movimientos; no se mantiene como un saldo acumulado editable.
 - **TiposMovimiento** determina la naturaleza y el efecto físico del movimiento. La cantidad se registra positiva.
 - **EstadosInventario** y **Ubicaciones** permiten distinguir stock físico de stock disponible.
 - **Responsables** normaliza la referencia al actor que ejecuta o autoriza operaciones.
