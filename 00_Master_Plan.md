@@ -77,7 +77,7 @@ Especificación funcional/técnica vigente para inventario y valorización. CPPM
 
 ### INV-002 v1.4 — Reconstrucción de inventario
 
-Estado registrado: implementado y probado funcionalmente. Versión funcional 1.4, correspondiente a la 14.ª iteración acumulada del archivo (no equivale a 14 versiones formales publicadas). Se preservan cuatro consultas Power Query:
+Estado registrado: implementado y probado funcionalmente. El archivo se identifica como v1.4; sin embargo, la hoja `LEEME` conserva la leyenda v1.3. Esta discrepancia de identificación debe normalizarse en el archivo maestro. Se preservan cuatro consultas Power Query:
 - `qMovimientosFirmados`
 - `qSaldoInventario`
 - `qTrazabilidadSaldo`
@@ -150,7 +150,3 @@ El repositorio público solo puede contener documentación depurada, código sin
 | 1.1 | 01-12-2026 | Sincronización con Modelo v1.5, DM-INV-001 v1.2, INV-002 v1.4, INV-003 v2.0 y estado PBI-004; política de publicación pública |
 | 1.2 | 01-12-2026 | Identidad principal Supply Chain Control+; Smart Nursery como caso demostrativo; incorporación explícita de Data Architecture & Business Logic |
 
-
-### Nota de versionado INV-002
-
-La identificación funcional vigente es **v1.4** y el archivo corresponde a la **14.ª iteración acumulada** registrada del trabajo. La numeración semántica (mayor.menor) identifica versiones funcionales; el contador de iteraciones refleja ciclos de revisión/desarrollo y no debe interpretarse como cantidad de releases formales.
