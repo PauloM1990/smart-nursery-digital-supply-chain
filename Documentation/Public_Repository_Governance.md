@@ -59,3 +59,7 @@ If restricted content or a secret is published:
 The project uses synthetic case-study data. Master workbooks, operational datasets, PBIX source files, inventory valuation, and CPPM details are excluded from public publication unless a specific sanitized artifact is explicitly approved.
 
 This policy governs future publication. It does not certify that all historical Git objects, caches, forks, clones, or third-party archives have been erased.
+
+## 7. Verified branch protection baseline
+
+At the time of the GITHUB-001 review, the active ruleset for the default branch `main` was verified with: pull requests required before merge, at least one approving review, required status checks with strict up-to-date-branch enforcement, and force-pushes blocked. The configured required check context is `Secret and publication checks`. Bypass is disabled for the current user. The execution status of that check must be verified on the current pull-request head before integration; branch protection does not replace content review or maintainer approval.
