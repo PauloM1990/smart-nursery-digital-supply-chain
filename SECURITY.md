@@ -11,7 +11,7 @@ Do not publish credentials, access tokens, private keys, personal data, confiden
 If you discover an exposed credential or other security-sensitive information:
 1. Revoke or rotate the credential immediately, where applicable.
 2. Avoid quoting or redistributing the exposed value.
-3. Report the issue privately to the repository maintainer through GitHub's private vulnerability reporting feature, if enabled, or GitHub Support where appropriate.
+3. Report the issue privately to the repository maintainer. GitHub's private vulnerability reporting feature may be used if it is enabled for this repository; its availability must be checked in repository security settings. If unavailable, use an appropriate private contact channel or GitHub Support.
 4. Include the affected path, commit or reference, and the nature of the exposure without reproducing the secret.
 
 ## Publication safeguards
