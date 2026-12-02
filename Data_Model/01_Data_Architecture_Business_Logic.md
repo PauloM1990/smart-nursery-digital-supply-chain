@@ -32,7 +32,7 @@ El libro aprobado contiene 17 hojas:
 - RevisionModelo
 - Responsables
 
-Incluye 100 SKU iniciales, diccionario de datos, 16 relaciones documentadas y 24 reglas de negocio. La aprobación del modelo se registró el 17-11-2026. Las hojas de inventario transaccional definen estructuras; no implican que el modelo maestro por sí solo contenga transacciones operativas reales.
+Incluye 100 SKU iniciales, diccionario de datos, 15 relaciones documentadas y 23 reglas de negocio. La aprobación del modelo se registró el 17-11-2026. Las hojas de inventario transaccional definen estructuras; no implican que el modelo maestro por sí solo contenga transacciones operativas reales.
 
 ## 3. Principios de modelado
 
@@ -100,7 +100,7 @@ El modelo también contiene casos de prueba, diccionario de datos, relaciones, r
 
 ## 5. Relaciones documentadas
 
-La hoja `Relaciones` registra 16 relaciones. Las relaciones estructurales principales incluyen:
+La hoja `Relaciones` registra 15 relaciones. Este total incluye referencias a entidades externas de integración que no forman parte de las 17 hojas del libro, como `DetalleRecepcionCompra` y `Proveedores`. Las relaciones estructurales principales incluyen:
 
 - Categorias → Categorias: relación padre/subcategoría autorreferente 1:N.
 - Categorias → Productos: una categoría puede clasificar múltiples SKU.
@@ -131,7 +131,7 @@ Las cardinalidades y reglas completas deben consultarse en la hoja Relaciones de
 11. Estado y ubicación determinan la disponibilidad, sin confundirla con existencia física.
 12. Los agentes IA solo podrán escribir cuando existan permisos, validaciones, auditoría y reversión diseñados.
 
-El libro aprobado contiene 24 reglas en total; esta lista destaca los principios de mayor impacto arquitectónico y no sustituye el registro íntegro de reglas.
+El libro aprobado contiene 23 reglas (RN-001 a RN-023) en total; esta lista destaca los principios de mayor impacto arquitectónico y no sustituye el registro íntegro de reglas.
 
 ## 7. Cómo se construyó la solución en Excel
 
