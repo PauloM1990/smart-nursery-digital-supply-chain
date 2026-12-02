@@ -1,8 +1,8 @@
 # 00_Master_Plan — Supply Chain Control+ | Data Architecture, Intelligence & Automation
 
 - **Caso demostrativo:** Smart Nursery Digital Supply Chain
-- **Versión:** 1.2
-- **Fecha de actualización:** 01-12-2026
+- **Versión:** 1.3
+- **Fecha de actualización:** 02-12-2026
 - **Estado:** Prototipo en construcción; modelo de datos aprobado, inventario de apertura completado para escenario simulado y Control Tower en desarrollo.
 - **Línea base:** Modelo de Datos aprobado v1.5; especificación DM-INV-001 v1.2.
 
@@ -22,7 +22,7 @@ Todos los datos del escenario Vivero Rincón Verde son sintéticos. Ninguna mét
 
 ## 2. Data Architecture & Business Logic
 
-El modelo de datos es un entregable central, no un soporte secundario del inventario. La línea base aprobada v1.5 contiene 17 hojas, 100 SKU iniciales, diccionario de datos, 16 relaciones documentadas, 24 reglas de negocio y casos de prueba/revisión del diseño.
+El modelo de datos es un entregable central, no un soporte secundario del inventario. La línea base aprobada v1.5 contiene 17 hojas, 100 SKU iniciales, diccionario de datos, 15 relaciones explícitas y 23 reglas de negocio (RN-001 a RN-023) y casos de prueba/revisión del diseño.
 
 El libro Excel aprobado materializa el trabajo de modelado mediante tablas estructuradas, claves, referencias, dominios controlados, diccionario, relaciones y reglas. No es una planilla plana.
 
@@ -149,4 +149,5 @@ El repositorio público solo puede contener documentación depurada, código sin
 | 1.0 | Noviembre 2026 | Plan inicial y alcance del prototipo |
 | 1.1 | 01-12-2026 | Sincronización con Modelo v1.5, DM-INV-001 v1.2, INV-002 v1.4, INV-003 v2.0 y estado PBI-004; política de publicación pública |
 | 1.2 | 01-12-2026 | Identidad principal Supply Chain Control+; Smart Nursery como caso demostrativo; incorporación explícita de Data Architecture & Business Logic |
+| 1.3 | 02-12-2026 | Corrección de los conteos del modelo v1.5 según las hojas Relaciones y ReglasNegocio; sincronización de fecha de actualización |
 
