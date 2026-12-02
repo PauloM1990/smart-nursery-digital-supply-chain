@@ -1,202 +1,153 @@
+# 00_Master_Plan — Supply Chain Control+ | Data Architecture, Intelligence & Automation
 
-# 00_Master_Plan — Smart Nursery | Digital Supply Chain
+- **Caso demostrativo:** Smart Nursery Digital Supply Chain
+- **Versión:** 1.3
+- **Fecha de actualización:** 02-12-2026
+- **Estado:** Prototipo en construcción; modelo de datos aprobado, inventario de apertura completado para escenario simulado y Control Tower en desarrollo.
+- **Línea base:** Modelo de Datos aprobado v1.5; especificación DM-INV-001 v1.2.
 
-- **Versión:** 1.0
-- **Fecha de inicio:** noviembre de 2026
-- **Horizonte inicial:** noviembre de 2026
-- **Estado:** Diseño y construcción del prototipo
+## 1. Propósito, identidad y alcance
 
-## 1. Propósito
+Supply Chain Control+ es un proyecto de arquitectura y transformación de Supply Chain. Smart Nursery Digital Supply Chain es el caso demostrativo utilizado para diseñar y validar la solución en un contexto de vivero y tienda de jardinería.
 
-Construir un prototipo funcional y replicable de una Control Tower logística para un vivero y negocio de jardinería, utilizando datos ficticios pero coherentes, Excel, Power BI, Python cuando aporte valor, n8n y agentes de IA.
+El proyecto integra seis pilares:
+1. Data Architecture & Business Logic.
+2. Excel Data Model.
+3. Inventory & Valuation.
+4. Power BI Control Tower.
+5. Automation & AI Agents.
+6. Engineering & Governance.
 
-El proyecto debe demostrar capacidades de diseño de procesos, Supply Chain, análisis de datos, visualización, automatización y toma de decisiones asistida por IA. Debe poder compartirse públicamente con documentación y recursos que permitan a otra persona reproducirlo.
+Todos los datos del escenario Vivero Rincón Verde son sintéticos. Ninguna métrica, valorización o recomendación debe presentarse como resultado real de una empresa.
 
-**Transparencia:** todos los datos iniciales serán simulados. Las métricas y recomendaciones demostrarán el funcionamiento del prototipo; no deben presentarse como resultados de una empresa real.
+## 2. Data Architecture & Business Logic
 
-## 2. Alcance del negocio simulado
+El modelo de datos es un entregable central, no un soporte secundario del inventario. La línea base aprobada v1.5 contiene 17 hojas, 100 SKU iniciales, diccionario de datos, 15 relaciones explícitas y 23 reglas de negocio (RN-001 a RN-023) y casos de prueba/revisión del diseño.
 
-Vivero y tienda de jardinería con ventas de:
+El libro Excel aprobado materializa el trabajo de modelado mediante tablas estructuradas, claves, referencias, dominios controlados, diccionario, relaciones y reglas. No es una planilla plana.
 
-- Plantas ornamentales y de interior.
-- Árboles y arbustos.
-- Tierra, sustratos y compost.
-- Fertilizantes y semillas.
-- Maceteros y accesorios.
+### 2.1 Entidades principales
 
-### Procesos considerados
+- Productos: presentación comercial vendible, identificada por ProductoID y SKU único.
+- ProductosPlantas: atributos descriptivos de especie/tipo botánico, separados de los datos comerciales.
+- Categorias: jerarquía de familias y subcategorías.
+- UnidadesMedida: catálogo normalizado de unidades y dimensiones.
+- Lotes: identidad y referencias de lote/recepción.
+- MovimientosInventario: libro transaccional de entradas, salidas y movimientos lógicos.
+- TiposMovimiento: naturaleza y efecto de cada movimiento.
+- EstadosInventario: condición de inventario y aptitud comercial.
+- Ubicaciones: localización física y habilitación de disponibilidad.
+- IncidenciasInventario: seguimiento de condiciones que requieren revisión.
+- Responsables: catálogo normalizado de actores.
 
-1. Gestión de catálogo y productos.
-2. Recepción de compras y abastecimiento.
-3. Almacenamiento y movimientos de inventario.
-4. Recepción y gestión de pedidos.
-5. Preparación, picking y despacho.
-6. Transporte y entrega de última milla.
-7. Atención de clientes, reclamos y devoluciones.
-8. Control de costos y desempeño.
+### 2.2 Decisiones de modelado
 
-No se presupone la existencia de ERP o WMS. La primera fuente de datos será una planilla Excel diseñada para el proyecto.
+- Cada presentación comercial vendible constituye un SKU.
+- ProductoID es clave interna estable; SKU es clave única de negocio.
+- Productos y ProductosPlantas se mantienen separados; una planta puede relacionarse con varios SKU.
+- Cada SKU pertenece a una categoría específica dentro de una jerarquía.
+- Cada SKU define su unidad de inventario; conversiones de compra/venta se diseñan por SKU en módulos posteriores.
+- MovimientosInventario es la fuente transaccional de verdad; los saldos se reconstruyen por movimientos y fecha de corte.
+- Cantidades positivas; el efecto físico se deriva del tipo de movimiento.
+- Transferencias y reclasificaciones se representan con pares salida/entrada relacionados.
+- La disponibilidad depende tanto del estado vendible como de la ubicación habilitada.
+- Las escrituras de agentes requieren permisos, validaciones, auditoría y reversión diseñados previamente.
 
-## 3. Arquitectura objetivo
+La documentación pública de detalle se encuentra en `Data_Model/01_Data_Architecture_Business_Logic.md`. El libro Excel maestro no se publica.
 
-1. **Fuente:** Excel con tablas estructuradas y relaciones definidas.
-2. **Preparación:** Power Query; Python para generación, validación o análisis cuando sea conveniente.
-3. **Modelo analítico:** modelo relacional en Power BI.
-4. **Visualización:** Power BI Desktop y medidas DAX.
-5. **Automatización:** n8n para flujos, alertas e integración.
-6. **IA:** modelos vía API cuando se requiera ejecución automatizada. ChatGPT se utilizará para diseño, desarrollo, pruebas y documentación.
-7. **Versionamiento y publicación:** GitHub con README, datos de ejemplo, diccionario y recursos reproducibles.
+## 3. Arquitectura tecnológica
 
-No contratar licencias ni servicios pagados antes de validar que son necesarios. La suscripción de ChatGPT no incluye automáticamente créditos de API. La publicación y colaboración en Power BI pueden requerir licencias específicas.
+1. Excel como primera materialización estructurada del modelo.
+2. Power Query para reconstrucción, trazabilidad y controles.
+3. Power BI para modelo semántico, DAX y visualización.
+4. Python para generación/validación cuando aporte valor.
+5. n8n para automatización e integración, pendiente de implementación.
+6. Agentes IA especializados coordinados por un Orchestrator, con permisos y autonomía explícitos.
+7. GitHub como memoria técnica, versionamiento, pruebas y cambios revisables.
 
-## 4. Modelo de datos: diseño antes de poblar
+## 4. Líneas base y entregables de inventario
 
-El modelo debe evitar datos mezclados en una misma celda y permitir rastrear cada transacción.
+### Modelo de Datos v1.5
 
-### Entidades y tablas iniciales propuestas
+Línea base aprobada. Los cambios estructurales deben versionarse y no introducirse retroactivamente en entregables ya aprobados.
 
-- **Productos:** SKU, nombre, categoría, unidad, costo, precio, proveedor principal y atributos relevantes.
-- **Categorías.**
-- **Clientes.**
-- **Pedidos:** identificador único, cliente, fecha/hora, canal, dirección/comuna, promesa de entrega y estado actual.
-- **DetallePedido:** pedido, SKU, cantidad, precio y descuento.
-- **Proveedores.**
-- **Compras.**
-- **DetalleCompra.**
-- **MovimientosInventario:** SKU, tipo de movimiento, cantidad, fecha/hora, documento de referencia y ubicación.
-- **Lotes:** SKU, lote, fecha de recepción, cantidad inicial y saldo, cuando aplique.
-- **Despachos:** pedido, transportista, fechas, costo, distancia y resultado.
-- **EventosPedido o timestamps por etapa:** pedido recibido, validado, picking iniciado/completado, preparado, despachado y entregado.
-- **ReclamosDevoluciones.**
-- **Costos:** categorías y componentes de costo.
-- **Dimensiones:** fecha, canal, ubicación, transportista y estado cuando corresponda.
+### DM-INV-001 v1.2
 
-### Reglas de modelamiento
+Especificación funcional/técnica vigente para inventario y valorización. CPPM se define por SKU + LoteID; la cantidad física se reconstruye desde movimientos y los costos deben tener trazabilidad y validación. La política tributaria y otros componentes de costo mantienen decisiones pendientes.
 
-Relaciones, granularidad, claves y reglas de negocio se deben documentar antes de generar el dataset.
+### INV-002 v1.4 — Reconstrucción de inventario
 
-- Un pedido puede tener varias líneas.
-- Una línea corresponde a un SKU.
-- Los movimientos de inventario deben permitir reconstruir el stock, no limitarse a una columna de stock actual.
-- Para medir antigüedad real, usar lotes o fechas de recepción.
+Estado registrado: implementado y probado funcionalmente. El archivo se identifica como v1.4; sin embargo, la hoja `LEEME` conserva la leyenda v1.3. Esta discrepancia de identificación debe normalizarse en el archivo maestro. Se preservan cuatro consultas Power Query:
+- `qMovimientosFirmados`
+- `qSaldoInventario`
+- `qTrazabilidadSaldo`
+- `qControlInventario`
 
-## 5. Control Tower: seis vistas
+El libro registra TC-INV-001 a TC-INV-017 como cerradas. No repetir estas pruebas sin una incidencia concreta y evidencia nueva. La implementación es analítica sobre datos de prueba; no equivale a bloqueo transaccional en un sistema operacional.
 
-### 5.1 Resumen ejecutivo
+### INV-003 v2.0 — Saldo de apertura y valorización
 
-Ventas, pedidos, ticket promedio, margen bruto, pedidos pendientes, OTIF, stock disponible, quiebres, costo logístico y reclamos.
+Completado para una fotografía de apertura simulada al **17-11-2026 23:59:59**:
+- 100 SKU y 100 lotes técnicos.
+- 120 movimientos fuente consolidados en 118 posiciones.
+- Cantidad física: 2.778,97.
+- Stock disponible: 2.254,97.
+- La valorización es sintética y se conserva fuera del repositorio público; no publicar importes ni detalle CPPM.
+- Diferencia de conciliación física vs económica: 0; controles de integridad y conciliación registrados OK.
 
-### 5.2 Pedidos y operaciones
+**Limitaciones:** apertura MOV-011 solamente; no es un motor CPPM cronológico para movimientos posteriores. Los cinco escenarios CPPM son pruebas técnicas aisladas. Los costos indirectos no están incorporados. La recuperabilidad y tratamiento tributario del IVA siguen pendientes de validación profesional. Los datos y valores son sintéticos y no contienen trazabilidad histórica real de proveedores/recepciones.
 
-Ciclo: venta recibida → revisión operacional → picking → preparación → despacho → entrega.
+## 5. Power BI / Control Tower
 
-Considerar también bloqueado y cancelado. Medir tiempos por etapa, aging, pedidos detenidos, promesas en riesgo y atrasos.
+- **PBI-001:** completado según seguimiento del proyecto.
+- **PBI-002:** relaciones del modelo completadas y validadas.
+- **PBI-003:** seis medidas DAX completadas y conciliadas contra INV-003: 118 posiciones, 100 SKU, 100 lotes, stock físico y stock disponible. La medida económica detallada se mantiene fuera de la documentación pública.
+- **PBI-004:** en curso. La página INVENTORY OVERVIEW contiene dos gráficos (stock físico por categoría y ubicación), tabla de detalle y cuatro segmentaciones (categoría, producto, ubicación y estado). El usuario confirmó que filtros e interacciones funcionan.
 
-### 5.3 Inventario y almacenamiento
+Pendiente en PBI-004: definir el contenido final del panel; luego conciliar los KPI presentados y realizar revisión visual conjunta. No declarar terminado el entregable hasta cerrar esos puntos. La suma de cantidades de SKU con unidades diferentes (UN, kg y L) requiere cautela y no debe interpretarse como magnitud homogénea.
 
-Stock inicial, entradas, salidas, ajustes, disponible, comprometido, stock de seguridad, punto de reposición, quiebres, rotación, aging, valorización, capital inmovilizado y vencimientos cuando aplique.
+## 6. Agentes y automatización
 
-### 5.4 Compras y abastecimiento
+La arquitectura multiagente está formalizada como objetivo, no como despliegue existente. Se contempla Orchestrator, Inventory Agent, Valuation Agent, Power BI/Control Tower Agent, Data Quality Agent y Documentation/GitHub Agent. Agentes adicionales de procurement, pedidos, experiencia cliente y logística podrán incorporarse posteriormente.
 
-Rotación, cobertura, lead time y variabilidad de proveedores, mínimos de compra y recomendaciones de reposición.
+Niveles de autonomía:
+- Lectura y análisis en fuentes autorizadas.
+- Desarrollo controlado en ramas y entornos versionados.
+- Cambios productivos, publicación de reportes y automatizaciones con efectos externos: aprobación humana previa.
 
-**Fórmulas base:**
+Primer agente ejecutable recomendado: Orchestrator mínimo + Inventory Agent. El Valuation Agent puede desarrollar el motor CPPM cronológico y pruebas VAL en paralelo, sin bloquear el MVP del panel. n8n se incorpora cuando existan contratos de ejecución definidos.
 
-- Rotación = costo de ventas / inventario promedio.
-- Cobertura (días) = stock disponible / demanda diaria promedio.
-- Punto de reposición = demanda durante lead time + stock de seguridad.
+## 7. GitHub y publicación
 
-### 5.5 Costos y última milla
+GitHub es el repositorio común de documentación, código, pruebas, decisiones y evidencias. Los cambios se preparan en ramas y se integran mediante revisión. No sobrescribir líneas base aprobadas.
 
-Costo por pedido, unidad, comuna, transportista, kilómetro y entrega exitosa; sobrecostos, devoluciones y comparación de proveedores.
+El repositorio público solo puede contener documentación depurada, código sin secretos y datasets sintéticos especialmente preparados. No publicar costos unitarios, CPPM, valor total de inventario, datos personales, información confidencial de proveedores/clientes, credenciales, tokens, claves API ni archivos internos maestros. La capa pública de datos debe excluir costos unitarios, CPPM y valor total de inventario.
 
-### 5.6 Clientes y servicio
+## 8. Criterios de calidad
 
-Entregas pendientes o atrasadas, pedidos incompletos, reclamos, devoluciones, fallas, OTIF, satisfacción y causas recurrentes.
+- Granularidad, claves y relaciones documentadas.
+- Movimientos y saldos conciliables.
+- Controles visibles; no convertir faltantes o errores en cero.
+- KPI con definición, unidad, filtros y limitaciones.
+- Recomendaciones IA trazables a evidencia.
+- Separación entre datos sintéticos y reales.
+- Cambios versionados y revisables.
+- Aprobación humana para acciones productivas.
 
-**Regla de control:** definir formalmente numerador, denominador, filtros y exclusiones de cada KPI. No calcular indicadores sin datos suficientes ni ocultar limitaciones.
+## 9. Próxima secuencia
 
-## 6. Agentes IA propuestos
+1. Completar GITHUB-001: sincronización documental, registro de decisiones/sesiones y política pública.
+2. Definir contenido final de INVENTORY OVERVIEW; después, conciliación KPI y revisión visual final para cerrar PBI-004.
+3. Implementar framework multiagente y primer agente ejecutable.
+4. Desarrollar motor CPPM cronológico y automatización de pruebas VAL.
+5. Integrar n8n cuando estén definidos los contratos de ejecución.
 
-1. **Procurement Agent:** analiza rotación, cobertura, quiebres, demanda y lead times; recomienda qué, cuándo y cuánto reponer.
-2. **Order Management Agent:** detecta pedidos detenidos, atrasos, tiempos anómalos y entregas pendientes.
-3. **Customer Experience Agent:** agrupa reclamos, identifica causas y determina clientes/pedidos afectados.
-4. **Cost & Logistics Agent:** detecta sobrecostos, desviaciones y diferencias de desempeño entre transportistas.
-5. **Supply Chain Analyst Agent:** realiza diagnóstico transversal y explica relaciones entre abastecimiento, inventario, operación, costo y servicio.
+## 10. Historial de versiones
 
-### Arquitectura de decisión
+| Versión | Fecha | Cambio |
+|---|---|---|
+| 1.0 | Noviembre 2026 | Plan inicial y alcance del prototipo |
+| 1.1 | 01-12-2026 | Sincronización con Modelo v1.5, DM-INV-001 v1.2, INV-002 v1.4, INV-003 v2.0 y estado PBI-004; política de publicación pública |
+| 1.2 | 01-12-2026 | Identidad principal Supply Chain Control+; Smart Nursery como caso demostrativo; incorporación explícita de Data Architecture & Business Logic |
+| 1.3 | 02-12-2026 | Corrección de los conteos del modelo v1.5 según las hojas Relaciones y ReglasNegocio; sincronización de fecha de actualización |
 
-Reglas y alertas → diagnóstico asistido por IA → recomendación → revisión humana.
-
-Inicialmente los agentes serán de solo lectura y recomendación. No deben autorizar compras, modificar inventario ni ejecutar acciones irreversibles.
-
-Las recomendaciones deben ser trazables y mostrar datos que las sustentan: SKU/pedido, stock, demanda, cobertura, lead time, riesgo, impacto y acción sugerida.
-
-Los agentes no aprenden solos: necesitan instrucciones, fuentes controladas, historial, reglas y evaluación.
-
-## 7. Entregables públicos esperados
-
-- Archivo Excel con tablas de ejemplo.
-- Dataset de demostración exportable (CSV).
-- Diccionario de datos y reglas de negocio.
-- Modelo Power BI (.pbix) y documentación de medidas.
-- Scripts Python, si se utilizan.
-- Flujos n8n exportables, si se implementan.
-- Diagrama de arquitectura.
-- README con instrucciones reproducibles.
-- Capturas o demostración del prototipo.
-
-No publicar credenciales, claves API, datos personales ni secretos de conexión.
-
-## 8. Plan inicial de noviembre
-
-### 10–15 noviembre: modelo y datos
-
-- Definir granularidad, entidades, claves y relaciones.
-- Crear diccionario de datos.
-- Construir las tablas Excel.
-- Generar datos ficticios con reglas coherentes.
-- Validar integridad y consistencia.
-
-### 16–22 noviembre: Control Tower
-
-- Cargar y transformar datos.
-- Construir modelo Power BI.
-- Crear medidas DAX y seis vistas.
-- Validar KPI y casos de prueba.
-- Preparar publicación técnica de LinkedIn prevista para el 21–23 de noviembre, solo si existe una demostración suficientemente funcional.
-
-### 23–29 noviembre: agentes y automatización
-
-- Priorizar uno o dos casos de uso.
-- Diseñar reglas y alertas.
-- Probar agentes con datos ficticios.
-- Documentar flujos y limitaciones.
-- Preparar repositorio reproducible.
-
-### 30 noviembre: revisión
-
-- Revisar entregables, documentación y aprendizajes.
-- Definir siguiente iteración.
-
-## 9. Criterios de calidad y control
-
-- Cada tabla tiene granularidad y clave definidas.
-- No existen identificadores duplicados donde se exige unicidad.
-- Las relaciones no generan duplicaciones indebidas.
-- Los movimientos concilian con el inventario calculado.
-- Los estados y timestamps siguen un flujo operacional posible.
-- Los KPI tienen fórmula, definición, unidad y limitaciones documentadas.
-- Los datos simulados se identifican claramente.
-- Las recomendaciones de IA citan evidencia disponible y explicitan incertidumbre.
-- Las acciones automatizadas requieren aprobación humana en esta etapa.
-
-## 10. Forma de trabajo
-
-Trabajar por entregables pequeños y verificables. No avanzar a visualizaciones ni agentes antes de validar la fuente de datos.
-
-Registrar decisiones, cambios de alcance, problemas y próximos pasos en este documento o en el registro de decisiones del repositorio.
-
-**Primer entregable inmediato:** modelo relacional inicial, diccionario de datos y estructura Excel.
-
-**Próxima decisión técnica:** confirmar granularidad y campos de cada tabla antes de generar registros ficticios.

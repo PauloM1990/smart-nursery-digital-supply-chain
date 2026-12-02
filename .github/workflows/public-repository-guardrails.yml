@@ -1,0 +1,89 @@
+name: Public Repository Guardrails
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, "docs/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  publication-guardrails:
+    name: Secret and publication checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Scan for secrets with Gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Check prohibited publication artifacts
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_REF: ${{ github.event.pull_request.base.sha }}
+          HEAD_REF: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_AFTER: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+
+          if [[ "$EVENT_NAME" == "pull_request" ]]; then
+            BASE="$BASE_REF"
+            HEAD="$HEAD_REF"
+          else
+            BASE="$PUSH_BEFORE"
+            HEAD="$PUSH_AFTER"
+          fi
+
+          if [[ -z "$BASE" || "$BASE" =~ ^0+$ ]]; then
+            echo "No valid comparison base is available; refusing to skip the publication check."
+            exit 1
+          fi
+
+          git fetch --no-tags origin "$BASE" "$HEAD"
+          mapfile -d '' changed_files < <(git diff --name-only --diff-filter=ACMR -z "$BASE...$HEAD")
+
+          forbidden=0
+          for file in "${changed_files[@]}"; do
+            lower="${file,,}"
+            case "$lower" in
+              *.xlsx|*.xlsm|*.xlsb|*.xls|*.pbix|*.pbit|*.parquet|*.sqlite|*.sqlite3|*.db)
+                echo "::error file=$file::Prohibited operational or binary artifact type."
+                forbidden=1
+                ;;
+            esac
+
+            if [[ "$file" == Data/* || "$file" == Data/** ]]; then
+              case "$lower" in
+                *.md|*.yml|*.yaml|*.json)
+                  ;;
+                *)
+                  echo "::error file=$file::Files under Data/ require explicit review and are blocked by default."
+                  forbidden=1
+                  ;;
+              esac
+            fi
+
+            if git cat-file -e "$HEAD:$file" 2>/dev/null; then
+              size=$(git cat-file -s "$HEAD:$file")
+              if (( size > 10485760 )); then
+                echo "::error file=$file::File exceeds the 10 MiB publication limit."
+                forbidden=1
+              fi
+            fi
+          done
+
+          if (( forbidden != 0 )); then
+            echo "Publication guardrails failed. Remove the prohibited artifact or request a documented policy exception."
+            exit 1
+          fi
+
+          echo "Publication artifact checks passed."

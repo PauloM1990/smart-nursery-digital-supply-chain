@@ -1,75 +1,102 @@
+# Supply Chain Control+ | Data Architecture, Intelligence & Automation
 
-# Smart Nursery – Digital Supply Chain
+**Caso demostrativo:** Smart Nursery Digital Supply Chain
 
-## Descripción
+Supply Chain Control+ es un proyecto de arquitectura y transformación de Supply Chain que integra modelado de datos, lógica de negocio, inventario, valorización, analítica, automatización y agentes de IA. Smart Nursery es el caso demostrativo utilizado para diseñar y probar la solución.
 
-Smart Nursery es un proyecto de diseño y construcción de un prototipo funcional y replicable de control de la cadena de suministro para el vivero Rincón Verde. Este con las particularidades propias de un vivero y el manejo de activos como plantas e insumos. 
+> **Transparencia:** los datos, movimientos, costos, valores y resultados del escenario Vivero Rincón Verde son sintéticos. No representan una operación ni resultados financieros de una empresa real.
 
-El proyecto busca integrar modelamiento de datos, análisis operacional, visualización, automatización de procesos y agentes de inteligencia artificial. 
+## Objetivo
 
-Su objetivo principal es demostrar cómo se pueden mejorar la visibilidad, el control y la toma de decisiones de una operación logística mediante el uso de herramientas digitales.
+Construir una solución técnica reproducible que demuestre cómo una arquitectura de datos y reglas operacionales bien definidas se convierten en procesos de inventario trazables, analítica y decisiones asistidas.
 
-## Objetivos
+## Pilares del proyecto
 
-- Diseñar un modelo de datos operacional y relacional.
-- Construir una fuente de datos estructurada en Excel.
-- Desarrollar una Control Tower en Power BI.
-- Automatizar procesos mediante n8n.
-- Diseñar agentes IA para análisis y recomendaciones operacionales.
-- Documentar la arquitectura, las decisiones y las pruebas.
-- Crear un proyecto reproducible y demostrable como caso profesional.
+1. **Data Architecture & Business Logic:** entidades, claves, relaciones, granularidad, catálogos, diccionario de datos y reglas de negocio.
+2. **Excel Data Model:** materialización inicial del modelo relacional y sus controles en tablas estructuradas.
+3. **Inventory & Valuation:** reconstrucción de movimientos, trazabilidad, saldo de apertura y evolución hacia valorización CPPM.
+4. **Power BI Control Tower:** modelo semántico, medidas DAX, KPI y visualización operacional.
+5. **Automation & AI Agents:** automatización y agentes especializados con permisos y supervisión humana.
+6. **Engineering & Governance:** GitHub, versionamiento, pruebas, documentación y decisiones.
 
-## Alcance del negocio simulado
+## Estado del proyecto — 2 de diciembre de 2026
 
-El escenario considera un vivero con las siguientes categorías:
+| Componente | Estado | Alcance confirmado |
+|---|---|---|
+| Modelo de Datos v1.5 | Aprobado | 17 hojas, 100 SKU iniciales, diccionario, 15 relaciones y 23 reglas |
+| DM-INV-001 v1.2 | Especificación vigente | Diseño de inventario y valorización |
+| INV-002 v1.4 | Implementado y probado según registro del libro | Cuatro consultas Power Query; pruebas TC-INV-001 a TC-INV-017 registradas como cerradas. La hoja LEEME del libro conserva una referencia v1.3, discrepancia documental pendiente de corregir en el artefacto fuente |
+| INV-003 v2.0 | Completado para apertura simulada | 118 posiciones consolidadas al corte 17-11-2026 23:59:59; conciliaciones de apertura OK |
+| PBI-001 a PBI-003 | Completados | Modelo/relaciones y seis medidas DAX validadas |
+| PBI-004 | En curso | Página INVENTORY OVERVIEW funcional en filtros e interacciones; conciliación KPI y revisión visual final pendientes |
+| Motor CPPM cronológico | No implementado | Hay cinco escenarios técnicos aislados, no un motor operativo completo |
+| Agentes IA | Arquitectura definida | Agentes aún no desplegados |
+| n8n | Pendiente | Se incorporará tras definir contratos de ejecución de agentes |
 
-- Plantas ornamentales y de interior.
-- Árboles y arbustos.
-- Tierra, sustratos y compost.
-- Fertilizantes y semillas.
-- Maceteros y accesorios.
+## Data Architecture & Business Logic
 
-Los procesos contemplados incluyen abastecimiento, inventario, pedidos, preparación, despacho, última milla, atención al cliente y control de costos.
+El modelo de datos es uno de los activos centrales del proyecto. La línea base aprobada v1.5 define el catálogo comercial a nivel de SKU/presentación, la separación entre productos y atributos botánicos, categorías jerárquicas, unidades de medida, lotes, movimientos, estados, ubicaciones, incidencias y responsables.
 
-## Arquitectura prevista
+El trabajo incluye claves, relaciones, granularidad, diccionario de datos, reglas de negocio, casos de prueba y revisión del modelo. Excel fue la primera materialización estructurada de esa arquitectura, no una simple planilla plana.
 
-1. Excel: fuente inicial de datos.
-2. Power Query y Python: preparación y validación de información.
-3. Power BI: modelo analítico y Control Tower.
-4. n8n: automatización y orquestación de procesos.
-5. Agentes IA: análisis y recomendaciones trazables.
-6. GitHub: documentación y control de versiones.
+**Documento técnico:** [Data Architecture & Business Logic](Data_Model/01_Data_Architecture_Business_Logic.md).
 
-## Principios del proyecto
+## Alcance de inventario y valorización
 
-- Los datos utilizados serán ficticios y coherentes.
-- Las reglas generales de Supply Chain se distinguirán de las adaptaciones del vivero.
-- Las decisiones dependientes de sistemas o políticas de empresas reales se documentarán como tales.
-- Los agentes iniciales operarán bajo supervisión humana.
-- Se priorizarán herramientas gratuitas o de libre acceso.
-- No se contratarán servicios pagados sin una necesidad técnica justificada.
+INV-003 consolida 100 SKU, 100 lotes técnicos, 120 movimientos fuente y 118 posiciones de apertura. Las cantidades y valorizaciones corresponden exclusivamente a un escenario sintético de demostración; los importes detallados se mantienen fuera de este repositorio público.
 
-## Estado actual
+La apertura es una fotografía al corte indicado. No debe confundirse con reconstrucción cronológica de períodos posteriores ni con el motor CPPM completo. La política de recuperabilidad del IVA y la incorporación de costos indirectos permanecen pendientes.
 
-**Etapa 0 – Preparación y gobierno del proyecto.**
+## Arquitectura y herramientas
 
-Repositorio creado y estructura documental inicial en preparación.
-
-Los componentes funcionales se desarrollarán y validarán progresivamente. La existencia de una carpeta no implica que su componente esté implementado.
+- Excel: primera materialización estructurada del modelo.
+- Power Query: reconstrucción, trazabilidad y controles de inventario.
+- Power BI: modelo semántico, DAX y Control Tower.
+- Python: generación, validación o análisis cuando aporte valor.
+- n8n: automatización futura.
+- Agentes IA: análisis y recomendaciones con evidencia y supervisión humana.
+- GitHub: documentación, versionamiento, pruebas y cambios revisables.
 
 ## Estructura del repositorio
 
-- `Documentation/`: documentación general.
-- `Data_Model/`: modelo de datos y diccionario.
-- `Data/`: datasets de demostración.
-- `Excel/`: archivos fuente.
-- `Power_BI/`: modelo y Control Tower.
+- `00_Master_Plan.md`: dirección, estado y próximos hitos.
+- `01_Metodologia_Trabajo.md`: ciclo de trabajo y criterios de cierre.
+- `02_Registro_Decisiones.md`: decisiones arquitectónicas y de gobierno.
+- `03_Registro_Sesiones.md`: historial y continuidad.
+- `Data_Model/`: arquitectura de datos y lógica de negocio.
+- `Excel/`: fuentes y libros de trabajo.
+- `Data/`: datasets demostrativos.
+- `Power_BI/`: modelo, medidas y reportes.
 - `AI_Agents/`: diseño y evaluación de agentes.
-- `Automations/`: flujos e integraciones n8n.
-- `Testing/`: pruebas y validaciones.
-- `Releases/`: versiones y entregas.
-- `Evidence/`: evidencias del desarrollo.
+- `Automations/`: flujos e integraciones.
+- `Testing/`: pruebas y evidencias.
+- `Evidence/`: evidencias de validación.
+- `Releases/`: entregas publicables.
 
-## Transparencia
+Las carpetas que contienen únicamente un README de orientación no acreditan que el componente esté implementado.
 
-Este repositorio documentará el diseño, desarrollo, pruebas y limitaciones del prototipo. Los resultados simulados no representan indicadores ni resultados de una empresa real.
+## Principios de control
+
+1. Distinguir diseñado, implementado, probado, validado, aprobado y desplegado.
+2. Preservar líneas base aprobadas; desarrollar en ramas y revisar mediante pull request.
+3. Los agentes iniciales serán de lectura, análisis y recomendación. Los cambios productivos requieren aprobación humana.
+4. Los indicadores deben mostrar definición, granularidad, filtros, unidad y limitaciones.
+5. No presentar datos sintéticos como resultados reales.
+
+## Política de publicación
+
+Este repositorio es público. Solo deben publicarse documentación técnica depurada, código sin secretos y datasets sintéticos preparados para demostración. No publicar libros maestros internos, costos unitarios, detalle CPPM, valor total de inventario, datos personales, información de proveedores/clientes, credenciales, tokens, claves API, conexiones ni evidencias que los expongan. La documentación pública debe limitarse a resultados agregados no sensibles y a datos sintéticos depurados.
+
+La capa pública de datos debe excluir costos unitarios, CPPM y valor total de inventario. Los archivos de trabajo completos se conservan fuera del repositorio público. Antes de cada publicación se debe revisar el contenido y el historial Git; borrar un archivo en un commit posterior no elimina su exposición histórica.
+
+## Próximos hitos
+
+1. Cerrar GITHUB-001: completar revisión documental, validación técnica del PR y aprobación humana de la publicación.
+2. Definir contenido definitivo de INVENTORY OVERVIEW y después completar conciliación KPI/revisión visual de PBI-004.
+3. Preparar el framework multiagente y un Orchestrator mínimo + Inventory Agent ejecutable.
+4. Desarrollar el motor CPPM cronológico y automatizar pruebas VAL, sin bloquear el MVP de Control Tower.
+5. Incorporar n8n cuando estén definidos los contratos de ejecución de agentes.
+
+## Licencia y uso
+
+No se concede una licencia de reutilización específica mediante este README. Los terceros deben respetar los derechos aplicables hasta que se incorpore una licencia expresa.

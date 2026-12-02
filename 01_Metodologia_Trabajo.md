@@ -1,13 +1,13 @@
 
 # 01 — Metodología de Trabajo
 
-**Proyecto:** Smart Nursery – Digital Supply Chain  
+**Proyecto:** Supply Chain Control+  
 **Versión:** 1.0  
 **Estado:** Vigente
 
 ## 1. Objetivo
 
-Establecer una metodología de trabajo incremental, trazable y verificable para diseñar, desarrollar y documentar Smart Nursery – Digital Supply Chain.
+Establecer una metodología de trabajo incremental, trazable y verificable para diseñar, desarrollar y documentar Supply Chain Control+, utilizando Smart Nursery Digital Supply Chain como caso demostrativo.
 
 El proyecto se construirá mediante entregables pequeños, evitando avanzar a etapas posteriores sin validar los componentes que las sustentan.
 
@@ -16,7 +16,7 @@ El proyecto se construirá mediante entregables pequeños, evitando avanzar a et
 - **Desarrollo incremental:** construir un MVP pequeño y verificable.
 - **Automatización como objetivo principal:** la Control Tower será una capa de visibilidad y control; el valor funcional central estará en la automatización de procesos.
 - **Datos ficticios y lógica coherente:** los datos simulados deben representar escenarios operacionales plausibles.
-- **Excel como primera fuente:** evaluar Airtable o SQL posteriormente, solo cuando exista una necesidad técnica concreta.
+- **Excel como primera materialización estructurada:** utilizarlo para implementar y validar el modelo inicial; esto no implica que el libro sea la fuente transaccional definitiva. Evaluar Airtable o SQL posteriormente, solo cuando exista una necesidad técnica concreta.
 - **Trazabilidad:** registrar decisiones, pruebas, evidencias y pendientes.
 - **Supervisión humana:** los agentes iniciales serán de lectura y recomendación.
 - **Control de costos:** priorizar herramientas gratuitas o de libre acceso y documentar sus limitaciones.
@@ -104,7 +104,7 @@ Al finalizar cada sesión de trabajo se debe:
 
 ## 9. Continuidad entre conversaciones
 
-Los archivos del proyecto y el repositorio GitHub constituyen la memoria oficial de Smart Nursery.
+Los archivos del proyecto y el repositorio GitHub constituyen la memoria oficial de Supply Chain Control+. Smart Nursery Digital Supply Chain se mantiene como caso demostrativo.
 
 Al iniciar una nueva conversación de trabajo se debe utilizar el Master Plan y el documento de continuidad vigentes para recuperar el contexto.
 

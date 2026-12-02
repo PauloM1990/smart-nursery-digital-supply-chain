@@ -1,118 +1,113 @@
-
 # 03 — Registro de Sesiones
 
-**Proyecto:** Smart Nursery – Digital Supply Chain  
-**Versión:** 1.0  
-**Última actualización:** 13-11-2026
+**Proyecto:** Supply Chain Control+  
+**Caso demostrativo:** Smart Nursery Digital Supply Chain  
+**Versión:** 1.3  
+**Última actualización:** 02-12-2026
 
-Este documento registra las sesiones de trabajo, actividades realizadas, entregables verificables, decisiones y pendientes del proyecto.
-
-El registro distingue entre preparación documental, diseño e implementación funcional. Crear la estructura de una carpeta no significa que su componente esté desarrollado.
-
----
+Este registro distingue preparación documental, diseño e implementación funcional. Crear una carpeta no significa que el componente esté desarrollado.
 
 ## SES-001 — Preparación y gobierno del proyecto
 
 - **Fecha:** 10–13 de noviembre de 2026
 - **Etapa:** Etapa 0 – Preparación y gobierno
-- **Estado:** En curso
+- **Estado:** Completada como preparación documental
 
 ### Objetivo
-
-Preparar la estructura de trabajo, documentación y repositorio independiente de Smart Nursery.
+Preparar estructura de trabajo, documentación y repositorio independiente.
 
 ### Actividades realizadas
-
-- Definición del alcance y propósito del proyecto.
-- Consolidación del Master Plan.
-- Definición de la metodología incremental y verificable.
-- Establecimiento de criterios de trazabilidad y supervisión humana.
+- Definición de alcance y propósito.
+- Consolidación del Master Plan inicial.
+- Definición de metodología incremental y verificable.
+- Establecimiento de trazabilidad y supervisión humana.
 - Separación de Smart Nursery respecto de Personal Operating System.
-- Creación de cuenta GitHub y repositorio privado.
-- Creación de la estructura inicial de carpetas.
-- Preparación de los documentos principales del repositorio.
+- Creación del repositorio y estructura inicial.
 
-### Entregables y ubicación
+### Entregables
+README, Master Plan, metodología, registro de decisiones, registro de sesiones y carpetas de trabajo.
 
-- `README.md`: portada y descripción general del proyecto.
-- `00_Master_Plan.md`: planificación y alcance.
-- `01_Metodologia_Trabajo.md`: metodología de desarrollo.
-- `02_Registro_Decisiones.md`: decisiones iniciales.
-- `03_Registro_Sesiones.md`: historial de trabajo.
-- Carpetas iniciales:
-  - `Documentation/`
-  - `Data_Model/`
-  - `Data/`
-  - `Excel/`
-  - `Power_BI/`
-  - `AI_Agents/`
-  - `Automations/`
-  - `Testing/`
-  - `Releases/`
-  - `Evidence/`
+### Validación y alcance
+La validación corresponde a preparación documental. No acredita por sí misma tablas, datasets, dashboards, flujos n8n ni agentes IA.
 
-### Decisiones relevantes
+## SES-002 — Auditoría y sincronización documental GITHUB-001
 
-- Excel será la fuente inicial de datos.
-- Los datos serán ficticios y coherentes.
-- GitHub será el repositorio oficial de documentación y versiones.
-- Los agentes iniciales serán de lectura y recomendación.
-- La automatización será el foco funcional principal.
-- El desarrollo avanzará mediante entregables pequeños y verificables.
+- **Fecha:** 01–02 de diciembre de 2026
+- **Etapa:** Gobierno, trazabilidad y publicación
+- **Estado:** En curso; documentación actualizada en rama de trabajo y Pull Request abierto como Draft, pendiente de revisión humana e integración.
 
-### Validación
+### Objetivo
+Inventariar el repositorio, contrastar documentación con los entregables vigentes y establecer una política segura de publicación.
 
-- Repositorio GitHub creado.
-- Estructura inicial de carpetas creada mediante archivos README.
-- Documentos principales preparados para su incorporación al repositorio.
+### Actividades realizadas
+- Confirmado acceso al repositorio público `PauloM1990/smart-nursery-digital-supply-chain`.
+- Inspeccionado el árbol de la rama `main`.
+- Identificados 14 archivos en el inventario realizado: cuatro documentos raíz y diez README de orientación distribuidos en diez carpetas.
+- Confirmado que no había libros Excel, datasets, archivos Power BI, código, flujos n8n, pruebas automatizadas ni evidencias en el árbol inspeccionado.
+- Contrastados los documentos iniciales con Modelo de Datos v1.5, DM-INV-001 v1.2, INV-002 v1.4, INV-003 v2.0 y el seguimiento PBI del libro INV-003.
+- Creada la rama `docs/github-001-audit-sync` desde `main`.
+- Actualizados README, Master Plan, metodología, decisiones y registro de sesiones; agregada documentación pública de arquitectura de datos y lógica de negocio.
+- Ajustada la documentación pública para no incluir importes económicos ni el KPI monetario detallado.
+- Revisado y actualizado el texto descriptivo del Pull Request para reflejar las versiones documentales y las validaciones disponibles.
+- Revisado el ruleset activo de protección de `main`, con aprobación obligatoria, check requerido y bloqueo de force push.
 
-**Alcance de esta validación:** corresponde a preparación y organización documental. No acredita la implementación de tablas, datasets, dashboards, flujos n8n ni agentes IA.
+### Estado técnico contrastado
+- Modelo de Datos v1.5: aprobado.
+- INV-002 v1.4: cuatro consultas Power Query confirmadas funcionales por el responsable; TC-INV-001 a TC-INV-017 registradas como cerradas en el libro vigente. La hoja `LEEME` conserva la leyenda v1.3; no se afirma una iteración acumulada sin evidencia documental.
+- INV-003 v2.0: fotografía de apertura simulada conciliada al 17-11-2026 23:59:59; 120 movimientos fuente, 118 posiciones consolidadas.
+- PBI-001, PBI-002 y PBI-003: completados según seguimiento.
+- PBI-004: primera página INVENTORY OVERVIEW funcional en interacciones; conciliación KPI y revisión visual final pendientes.
+- Motor CPPM cronológico, agentes desplegados y flujos n8n: no implementados.
+
+### Hallazgos del repositorio
+La estructura inicial contenía carpetas con README de orientación solamente. La documentación raíz estaba en versión 1.0 y describía el proyecto en etapa inicial, sin reflejar INV-002, INV-003 ni PBI-004.
+
+### Política pública propuesta
+Mantener documentación técnica depurada, código sin secretos y datasets sintéticos preparados. Excluir libros maestros internos, costos unitarios, CPPM, valor total de inventario, datos personales/confidenciales y credenciales. Revisar el historial Git antes de publicar.
+
+### Estado del Pull Request y controles
+- PR #1 abierto desde `docs/github-001-audit-sync` hacia `main`, en estado Draft y sin fusionar.
+- En la captura del 02-12-2026 se muestran 13 commits, 10 archivos modificados y dos comprobaciones exitosas.
+- La revisión y aprobación humana siguen pendientes; los checks exitosos no equivalen a una aprobación.
+- El ruleset `Protect main - Supply Chain Control` está activo. Requiere una aprobación, el check `Secret and publication checks`, política estricta de checks y bloqueo de force push; el bypass del usuario conectado figura como `never`.
+
+### Salvaguardas y limitaciones
+- No se incorporan archivos maestros Excel, datasets operacionales, PBIX, credenciales ni importes económicos detallados.
+- Las búsquedas heurísticas de patrones de secretos y el escaneo Gitleaks son controles distintos. Las comprobaciones CI observadas finalizaron correctamente; no sustituyen la revisión humana del diferencial.
+- GitHub Secret Scanning, Code Scanning y Dependabot alerts no se han verificado en esta revisión.
+- La reescritura de la rama no garantiza purga de objetos internos/cachés de GitHub, forks o clones externos.
 
 ### Pendientes
-
-- Confirmar la incorporación de todos los documentos principales a GitHub.
-- Revisar coherencia entre Master Plan, metodología y registros.
-- Comenzar el diseño del modelo relacional.
-- Definir granularidad, claves primarias y foráneas.
-- Construir el diccionario de datos inicial.
-- Diseñar el diagrama entidad-relación.
+- Completar la revisión de los documentos actualizados en la rama.
+- Revalidar los checks CI sobre el HEAD vigente al cerrar la revisión.
+- Completar la revisión del historial Git y de los controles de publicación antes de recomendar la publicación de artefactos adicionales.
+- Crear una capa pública de datos sintéticos sin costos unitarios, CPPM ni valor total.
+- Solicitar aprobación e integrar mediante Pull Request solo después de completar la revisión humana.
 
 ### Próximo paso
-
-**SES-002 — Diseño del modelo de datos y definición de entidades.**
-
----
+Continuar la revisión individual de los archivos modificados del PR #1. No incorporar archivos Excel maestros en el repositorio público ni fusionar el PR antes de completar la revisión y obtener la aprobación requerida.
 
 ## Plantilla para próximas sesiones
 
 ### SES-XXX — Nombre de la sesión
-
 - **Fecha:**
 - **Etapa:**
 - **Estado:** Planificada / En curso / Completada
 
 #### Objetivo
-
 #### Actividades realizadas
-
 #### Entregables y ubicación
-
 #### Decisiones relevantes
-
 #### Pruebas y validaciones
-
 #### Evidencias
-
 #### Problemas y limitaciones
-
 #### Pendientes
-
 #### Próximo paso
-
----
 
 ## Historial de actualizaciones
 
 | Fecha | Actualización |
 |---|---|
-| 13-11-2026 | Creación del registro inicial de sesiones |
+| 13-11-2026 | Creación del registro inicial |
+| 01-12-2026 | Auditoría GITHUB-001, sincronización documental y posicionamiento de Data Architecture como pilar explícito |
+| 02-12-2026 | Actualización del estado de revisión, versiones de referencia, protección de main y seguimiento del PR #1 |
