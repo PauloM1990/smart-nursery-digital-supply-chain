@@ -2,8 +2,8 @@
 
 **Proyecto:** Supply Chain Control+  
 **Caso demostrativo:** Smart Nursery Digital Supply Chain  
-**Versión:** 1.2  
-**Última actualización:** 01-12-2026
+**Versión:** 1.3  
+**Última actualización:** 02-12-2026
 
 Este registro distingue preparación documental, diseño e implementación funcional. Crear una carpeta no significa que el componente esté desarrollado.
 
@@ -32,27 +32,28 @@ La validación corresponde a preparación documental. No acredita por sí misma 
 
 ## SES-002 — Auditoría y sincronización documental GITHUB-001
 
-- **Fecha:** 01-12-2026
+- **Fecha:** 01–02 de diciembre de 2026
 - **Etapa:** Gobierno, trazabilidad y publicación
-- **Estado:** En curso; cambios preparados en rama de trabajo, pendientes de revisión e integración.
+- **Estado:** En curso; documentación actualizada en rama de trabajo y Pull Request abierto como Draft, pendiente de revisión humana e integración.
 
 ### Objetivo
 Inventariar el repositorio, contrastar documentación con los entregables vigentes y establecer una política segura de publicación.
 
 ### Actividades realizadas
 - Confirmado acceso al repositorio público `PauloM1990/smart-nursery-digital-supply-chain`.
-- Inspeccionado el árbol completo de la rama `main`.
-- Identificados 14 archivos: cuatro documentos raíz y diez README de orientación distribuidos en diez carpetas.
-- Confirmado que no hay libros Excel, datasets, archivos Power BI, código, flujos n8n, pruebas automatizadas ni evidencias en el árbol inspeccionado.
-- Contrastados los documentos iniciales con Modelo de Datos v1.5, DM-INV-001 v1.2, INV-002 v1.3, INV-003 v2.0 y el seguimiento PBI del libro INV-003.
+- Inspeccionado el árbol de la rama `main`.
+- Identificados 14 archivos en el inventario realizado: cuatro documentos raíz y diez README de orientación distribuidos en diez carpetas.
+- Confirmado que no había libros Excel, datasets, archivos Power BI, código, flujos n8n, pruebas automatizadas ni evidencias en el árbol inspeccionado.
+- Contrastados los documentos iniciales con Modelo de Datos v1.5, DM-INV-001 v1.2, INV-002 v1.4, INV-003 v2.0 y el seguimiento PBI del libro INV-003.
 - Creada la rama `docs/github-001-audit-sync` desde `main`.
-- Actualizados README, Master Plan, decisiones y sesiones; agregada documentación pública de arquitectura de datos y lógica de negocio.
+- Actualizados README, Master Plan, metodología, decisiones y registro de sesiones; agregada documentación pública de arquitectura de datos y lógica de negocio.
 - Ajustada la documentación pública para no incluir importes económicos ni el KPI monetario detallado.
-- Verificado que la rama de trabajo está 12 commits por delante y 1 por detrás de main; requiere reconciliar la divergencia antes de integrar.
+- Revisado y actualizado el texto descriptivo del Pull Request para reflejar las versiones documentales y las validaciones disponibles.
+- Revisado el ruleset activo de protección de `main`, con aprobación obligatoria, check requerido y bloqueo de force push.
 
 ### Estado técnico contrastado
 - Modelo de Datos v1.5: aprobado.
-- INV-002 v1.4 (14.ª iteración acumulada): cuatro consultas Power Query confirmadas funcionales por el responsable; TC-INV-001 a TC-INV-017 registradas como cerradas en el libro vigente.
+- INV-002 v1.4: cuatro consultas Power Query confirmadas funcionales por el responsable; TC-INV-001 a TC-INV-017 registradas como cerradas en el libro vigente. La hoja `LEEME` conserva la leyenda v1.3; no se afirma una iteración acumulada sin evidencia documental.
 - INV-003 v2.0: fotografía de apertura simulada conciliada al 17-11-2026 23:59:59; 120 movimientos fuente, 118 posiciones consolidadas.
 - PBI-001, PBI-002 y PBI-003: completados según seguimiento.
 - PBI-004: primera página INVENTORY OVERVIEW funcional en interacciones; conciliación KPI y revisión visual final pendientes.
@@ -64,14 +65,27 @@ La estructura inicial contenía carpetas con README de orientación solamente. L
 ### Política pública propuesta
 Mantener documentación técnica depurada, código sin secretos y datasets sintéticos preparados. Excluir libros maestros internos, costos unitarios, CPPM, valor total de inventario, datos personales/confidenciales y credenciales. Revisar el historial Git antes de publicar.
 
+### Estado del Pull Request y controles
+- PR #1 abierto desde `docs/github-001-audit-sync` hacia `main`, en estado Draft y sin fusionar.
+- En la captura del 02-12-2026 se muestran 13 commits, 10 archivos modificados y dos comprobaciones exitosas.
+- La revisión y aprobación humana siguen pendientes; los checks exitosos no equivalen a una aprobación.
+- El ruleset `Protect main - Supply Chain Control` está activo. Requiere una aprobación, el check `Secret and publication checks`, política estricta de checks y bloqueo de force push; el bypass del usuario conectado figura como `never`.
+
+### Salvaguardas y limitaciones
+- No se incorporan archivos maestros Excel, datasets operacionales, PBIX, credenciales ni importes económicos detallados.
+- Las búsquedas heurísticas de patrones de secretos y el escaneo Gitleaks son controles distintos. Las comprobaciones CI observadas finalizaron correctamente; no sustituyen la revisión humana del diferencial.
+- GitHub Secret Scanning, Code Scanning y Dependabot alerts no se han verificado en esta revisión.
+- La reescritura de la rama no garantiza purga de objetos internos/cachés de GitHub, forks o clones externos.
+
 ### Pendientes
-- Revisar los documentos actualizados en la rama.
-- Completar inspección de historial Git y seguridad de secretos antes de recomendar publicación de artefactos adicionales.
+- Completar la revisión de los documentos actualizados en la rama.
+- Revalidar los checks CI sobre el HEAD vigente al cerrar la revisión.
+- Completar la revisión del historial Git y de los controles de publicación antes de recomendar la publicación de artefactos adicionales.
 - Crear una capa pública de datos sintéticos sin costos unitarios, CPPM ni valor total.
-- Integrar los cambios mediante Pull Request después de revisión.
+- Solicitar aprobación e integrar mediante Pull Request solo después de completar la revisión humana.
 
 ### Próximo paso
-Revisar el Pull Request de GITHUB-001 y aprobar su integración; no incorporar archivos Excel maestros en el repositorio público.
+Continuar la revisión individual de los archivos modificados del PR #1. No incorporar archivos Excel maestros en el repositorio público ni fusionar el PR antes de completar la revisión y obtener la aprobación requerida.
 
 ## Plantilla para próximas sesiones
 
@@ -96,3 +110,4 @@ Revisar el Pull Request de GITHUB-001 y aprobar su integración; no incorporar a
 |---|---|
 | 13-11-2026 | Creación del registro inicial |
 | 01-12-2026 | Auditoría GITHUB-001, sincronización documental y posicionamiento de Data Architecture como pilar explícito |
+| 02-12-2026 | Actualización del estado de revisión, versiones de referencia, protección de main y seguimiento del PR #1 |
