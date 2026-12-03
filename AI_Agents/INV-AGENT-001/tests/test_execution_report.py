@@ -32,6 +32,11 @@ def make_result():
         movement_count=120, position_count=118,
         physical_quantity_total=Decimal("2778.97"),
         available_quantity_total=Decimal("2254.97"),
+        positions=[SimpleNamespace(
+            sku="SYN-SKU-001", lot_id="SYN-LOT-001", inventory_status_id="DISP",
+            location_id="BOD-01", unit_of_measure_id="UN",
+            physical_quantity=Decimal("2.50"), available_quantity=Decimal("2.50"),
+        )],
     )
 
 
@@ -46,6 +51,7 @@ def test_report_contains_sources_hashes_metrics_and_scope():
     assert report.metrics.position_count == 118
     assert report.sources[0].read_only_verified is True
     assert report.metrics.valuation_calculated is False
+    assert report.positions[0].physical_quantity == "2.50"
     assert len(report.sources) == 2
 
 
