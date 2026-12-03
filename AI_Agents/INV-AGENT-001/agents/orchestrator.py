@@ -9,6 +9,7 @@ from agents.inventory_agent.history import list_reports, load_report, save_repor
 def main() -> int:
     parser = argparse.ArgumentParser(description="INV-AGENT-001 read-only inventory execution")
     parser.add_argument("--input", default="examples/opening_balance_request.json")
+    parser.add_argument("--execution-id", help="Override the execution ID from the request payload")
     parser.add_argument("--model", help="Approved Modelo de Datos v1.5 workbook")
     parser.add_argument("--opening", help="Approved INV-003 v2.2 workbook")
     parser.add_argument("--history-dir", help="Optional local directory for append-only execution reports")
@@ -27,6 +28,8 @@ def main() -> int:
         return 0
 
     payload = json.loads(Path(args.input).read_text(encoding="utf-8"))
+    if args.execution_id:
+        payload["execution_id"] = args.execution_id
     agent = InventoryAgent()
     request = agent.validate_request(payload)
     if bool(args.model) != bool(args.opening):
