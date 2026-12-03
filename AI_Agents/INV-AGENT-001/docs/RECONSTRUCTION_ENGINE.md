@@ -17,5 +17,8 @@ Unique movement ID; required identifiers/reference; datetime and cut-off; MOV-01
 ## Output
 Positions grouped by SKU + lot + inventory status + location. Unit of measure is a consistency attribute. Physical quantity is kept separate from availability. Availability equals physical quantity only when both RN-016 flags are affirmative.
 
+## Time interpretation
+Source Excel timestamps are naive datetimes; the request cut-off must carry an explicit timezone/offset. The current implementation compares the source wall-clock value with the cut-off wall-clock value after removing the offset. Confirm the inventory-local timezone convention before operational or cross-timezone use.
+
 ## Limitations
 This is an opening-balance loader, not a chronological processor for receipts, dispatches, transfers, reclassifications, shrinkage disposals or compensating movements. No inference of missing master data; no valuation, IVA or CPPM. Read-only only.

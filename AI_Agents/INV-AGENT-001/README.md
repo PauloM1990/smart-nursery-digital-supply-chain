@@ -1,6 +1,6 @@
 # INV-AGENT-001 — Inventory Agent
 
-**Estado:** motor determinista de saldo de apertura implementado en modo solo lectura. **Versión:** 0.3.1. **Alcance:** apertura MOV-011.
+**Estado:** motor determinista de saldo de apertura implementado en modo solo lectura. **Versión:** 0.4.0. **Alcance:** apertura MOV-011.
 
 ## Capacidades
 - Contrato Pydantic estricto y adaptadores Excel de solo lectura.
