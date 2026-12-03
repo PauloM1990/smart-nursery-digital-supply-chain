@@ -17,7 +17,7 @@ from typing import Any
 from agents.inventory_agent.history import verify_history
 
 _MANIFEST_VERSION = 1
-_BACKUP_ID = re.compile(r"^backup_\\d{8}T\\d{6}Z$")
+_BACKUP_ID = re.compile(r"^backup_\d{8}T\d{6}Z$")
 _SHA256 = re.compile(r"^[0-9a-f]{64}$")
 
 
@@ -54,7 +54,7 @@ def _history_statuses(source_dir: Path) -> dict[str, str]:
 
 
 def _json_bytes(value: dict[str, Any]) -> bytes:
-    return (json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2) + "\\n").encode("utf-8")
+    return (json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
 
 
 def verify_backup(backup_dir: str | Path) -> dict[str, Any]:
@@ -199,7 +199,7 @@ def create_backup(
         }
         manifest_bytes = _json_bytes(manifest)
         (staging / "manifest.json").write_bytes(manifest_bytes)
-        (staging / "manifest.sha256").write_text(_sha256(manifest_bytes) + "\\n", encoding="ascii")
+        (staging / "manifest.sha256").write_text(_sha256(manifest_bytes) + "\n", encoding="ascii")
 
         verification = verify_backup(staging)
         verification["verified_at"] = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
