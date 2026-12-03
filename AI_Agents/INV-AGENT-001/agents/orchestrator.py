@@ -31,26 +31,9 @@ def main() -> int:
         }, indent=2))
         return 0
 
-    result = agent.execute_opening_balance(payload, args.model, args.opening)
-    print(json.dumps({
-        "status": "RECONSTRUCTION_COMPLETED",
-        "execution_id": request.execution_id,
-        "as_of": result.as_of.isoformat(),
-        "movement_count": result.movement_count,
-        "position_count": result.position_count,
-        "physical_quantity_total": str(result.physical_quantity_total),
-        "available_quantity_total": str(result.available_quantity_total),
-        "positions": [{
-            "sku": p.sku,
-            "lot_id": p.lot_id,
-            "inventory_status_id": p.inventory_status_id,
-            "location_id": p.location_id,
-            "unit_of_measure_id": p.unit_of_measure_id,
-            "physical_quantity": str(p.physical_quantity),
-            "available_quantity": str(p.available_quantity),
-        } for p in result.positions],
-        "note": "Read-only reconstruction from INV-003 opening movements; no valuation.",
-    }, indent=2))
+    report = agent.execute_opening_balance_report(payload, args.model, args.opening)
+    print(report.model_dump_json(indent=2))
+
     return 0
 
 

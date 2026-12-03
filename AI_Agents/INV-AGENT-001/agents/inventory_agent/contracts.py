@@ -101,6 +101,16 @@ class ExecutionSource(BaseModel):
     sha256_after: str | None = None
     read_only_verified: bool | None = None
 
+class ExecutionPosition(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    sku: str
+    lot_id: str
+    inventory_status_id: str
+    location_id: str
+    unit_of_measure_id: str
+    physical_quantity: str
+    available_quantity: str
+
 class ExecutionMetrics(BaseModel):
     model_config = ConfigDict(extra="forbid")
     movement_count: int = Field(ge=0)
@@ -123,6 +133,7 @@ class ExecutionReport(BaseModel):
     generated_at: datetime
     sources: list[ExecutionSource] = Field(min_length=1)
     metrics: ExecutionMetrics
+    positions: list[ExecutionPosition] = Field(default_factory=list)
     alerts: list[InventoryAlert] = Field(default_factory=list)
     notes: list[str] = Field(default_factory=list)
 

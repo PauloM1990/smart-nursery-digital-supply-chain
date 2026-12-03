@@ -2,7 +2,7 @@
 from datetime import datetime, timezone
 
 from .contracts import (
-    ExecutionMetrics, ExecutionReport, ExecutionSource, ExecutionStatus,
+    ExecutionMetrics, ExecutionPosition, ExecutionReport, ExecutionSource, ExecutionStatus,
     InventoryAgentInput, InventoryAlert, Scenario,
 )
 from .excel_adapter import WorkbookSnapshot
@@ -20,6 +20,8 @@ def build_opening_execution_report(
     """Create a report without recalculating, persisting, or mutating source data."""
     if request.scenario is not Scenario.OPENING_BALANCE:
         raise ValueError("Execution report builder supports OPENING_BALANCE only")
+    if len(request.source_manifest.sources) != 2:
+        raise ValueError("OPENING_BALANCE report requires exactly two manifest sources")
     timestamp = generated_at or datetime.now(timezone.utc)
     if timestamp.tzinfo is None or timestamp.utcoffset() is None:
         raise ValueError("generated_at must include an explicit timezone or UTC offset")
@@ -55,6 +57,11 @@ def build_opening_execution_report(
         as_of=request.as_of,
         generated_at=timestamp,
         sources=sources,
+        positions=[ExecutionPosition(
+            sku=p.sku, lot_id=p.lot_id, inventory_status_id=p.inventory_status_id,
+            location_id=p.location_id, unit_of_measure_id=p.unit_of_measure_id,
+            physical_quantity=str(p.physical_quantity), available_quantity=str(p.available_quantity),
+        ) for p in result.positions],
         metrics=ExecutionMetrics(
             movement_count=result.movement_count,
             position_count=result.position_count,
