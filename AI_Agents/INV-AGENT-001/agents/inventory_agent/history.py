@@ -16,9 +16,8 @@ def _report_path(history_dir: str | Path, execution_id: str) -> Path:
 
 def save_report(history_dir: str | Path, report: ExecutionReport) -> Path:
     """Create one immutable report file; duplicate execution IDs are rejected."""
-    directory = Path(history_dir)
-    directory.mkdir(parents=True, exist_ok=True)
-    destination = _report_path(directory, report.execution_id)
+    destination = _report_path(history_dir, report.execution_id)
+    destination.parent.mkdir(parents=True, exist_ok=True)
     serialized = json.dumps(report.model_dump(mode="json"), ensure_ascii=False, indent=2) + "\n"
     try:
         with destination.open("x", encoding="utf-8", newline="\n") as stream:

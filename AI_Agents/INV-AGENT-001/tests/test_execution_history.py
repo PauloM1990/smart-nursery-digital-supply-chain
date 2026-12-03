@@ -95,3 +95,20 @@ def test_cli_lists_and_gets_reports(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(sys, "argv", ["orchestrator", "--history-dir", str(tmp_path), "--history-get", report.execution_id])
     assert orchestrator.main() == 0
     assert json.loads(capsys.readouterr().out)[0]["execution_id"] == report.execution_id
+
+
+def test_cli_execution_id_override_is_used_for_contract_validation(tmp_path, monkeypatch, capsys):
+    from agents import orchestrator
+    request = {
+        "execution_id": "ORIGINAL-ID", "scenario": "OPENING_BALANCE",
+        "as_of": "2026-11-17T23:59:59-03:00",
+        "sources": {"data_model": "v1.5"},
+        "source_manifest": {"sources": [{"name": "Model", "version": "v1.5", "source_key": "MODEL"}]},
+    }
+    input_file = tmp_path / "request.json"
+    input_file.write_text(json.dumps(request), encoding="utf-8")
+    monkeypatch.setattr(sys, "argv", [
+        "orchestrator", "--input", str(input_file), "--execution-id", "OVERRIDE-ID"
+    ])
+    assert orchestrator.main() == 0
+    assert json.loads(capsys.readouterr().out)["execution_id"] == "OVERRIDE-ID"
