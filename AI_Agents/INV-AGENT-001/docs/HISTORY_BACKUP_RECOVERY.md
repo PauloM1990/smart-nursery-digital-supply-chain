@@ -1,6 +1,6 @@
 # Backup and Recovery — Execution History
 
-**Estado:** procedimiento operativo propuesto; requiere aprobación del responsable antes de adoptarse como política productiva.  
+**Estado:** política inicial aprobada para el proyecto; la implementación de respaldos continúa siendo manual hasta su desarrollo y aprobación.  
 **Alcance:** archivos locales JSON de Execution History de INV-AGENT-001.  
 **Modo del agente:** solo lectura respecto de fuentes de inventario; este procedimiento es una tarea administrativa externa y no habilita al agente a modificar reportes existentes.
 
@@ -12,23 +12,37 @@
 - Conservar reportes válidos, heredados no verificados y archivos corruptos como evidencia; no descartar automáticamente ninguna entrada.
 - Toda restauración debe ser ejecutada y aprobada por una persona responsable, fuera de una ejecución normal del agente.
 
-## 2. Responsabilidades y parámetros pendientes
+## 2. Responsabilidades y política inicial aprobada
 
-Antes de usarlo en operación, el responsable debe aprobar y documentar:
+El responsable titular es el único responsable designado actualmente. No existe suplente designado; esta condición deberá revisarse si se incorpora otra persona a la operación.
+
+| Rol | Asignación actual |
+|---|---|
+| Responsable titular | Usuario responsable del proyecto |
+| Suplente | No designado; pendiente si se incorpora otro responsable |
+| Aprobación de respaldos | Responsable titular |
+| Autorización de restauraciones | Responsable titular |
+| Ejecución de recuperación | Responsable titular |
+
+Los siguientes parámetros quedan aprobados como política inicial del proyecto:
 
 | Parámetro | Decisión requerida |
 |---|---|
-| Ubicación primaria | Directorio autorizado, propietario y permisos |
-| Ubicación secundaria | Medio o repositorio separado del equipo/directorio primario |
-| Frecuencia de respaldo | Definir según volumen y tolerancia a pérdida |
-| Retención | Plazo y responsable de eliminación conforme a política |
-| RPO | Pérdida máxima de historial aceptable |
-| RTO | Tiempo objetivo de recuperación |
-| Responsable titular/suplente | Personas autorizadas para respaldar y restaurar |
-| Cifrado y acceso | Controles para datos en reposo y transporte |
-| Evidencia | Registro de fecha, operador, origen, destino y resultado |
+| Parámetro | Política inicial |
+|---|---|
+| Ubicación primaria | Directorio autorizado del historial del agente; ruta exacta, propietario y permisos por definir |
+| Ubicación secundaria | Almacenamiento separado del equipo/directorio primario; medio y ubicación exactos por definir |
+| Frecuencia de respaldo | Diaria y después de cada ejecución relevante |
+| Retención | 90 días |
+| RPO | Máximo 24 horas de historial |
+| RTO | 4 horas hábiles |
+| Integridad | SHA-256 por archivo y manifiesto externo |
+| Responsable titular | Usuario responsable del proyecto |
+| Suplente | No designado por la estructura actual |
+| Cifrado y acceso | Acceso restringido; mecanismo de cifrado y permisos concretos por definir |
+| Evidencia | Registro de fecha/hora, operador, origen, destino, resultado y excepciones |
 
-No se fijan valores por defecto para frecuencia, retención, RPO o RTO: deben definirse según la operación y política de la organización.
+La política fija objetivos iniciales. La selección del medio secundario, las rutas exactas, los permisos, el cifrado y el mecanismo para acreditar cada respaldo deben definirse antes de considerar implementado el proceso.
 
 ## 3. Procedimiento de respaldo
 
@@ -41,7 +55,7 @@ No se fijan valores por defecto para frecuencia, retención, RPO o RTO: deben de
 7. Verificar el manifiesto contra el respaldo y registrar el resultado. Mantener los respaldos separados de las credenciales y limitar el acceso.
 8. Registrar el identificador del respaldo, fecha, operador, ubicación, resultado de verificación y cualquier excepción.
 
-El paso de copia y la generación/verificación del manifiesto son tareas administrativas manuales en esta versión. INV-AGENT-001 no crea respaldos automáticamente.
+El paso de copia y la generación/verificación del manifiesto son tareas administrativas manuales en esta versión. INV-AGENT-001 no crea respaldos automáticamente. La frecuencia y los objetivos RPO/RTO son compromisos de política, no capacidades automatizadas ni métricas ya demostradas.
 
 ## 4. Evaluación ante incidente
 
