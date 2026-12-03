@@ -15,9 +15,7 @@ Reconstructs a read-only physical inventory snapshot from INV-003 v2.2 `Movimien
 Unique movement ID; required identifiers/reference; datetime and cut-off; MOV-011-only scope and Entrada nature/effect; positive finite quantity; SKU exists; lot exists and belongs to SKU; status, location and responsible exist; movement unit matches product inventory unit.
 
 ## Output
-Positions grouped by SKU + lot + inventory status + location + unit. Physical quantity is kept separate from availability. Availability equals physical quantity only when both RN-016 flags are affirmative.
+Positions grouped by SKU + lot + inventory status + location. Unit of measure is a consistency attribute. Physical quantity is kept separate from availability. Availability equals physical quantity only when both RN-016 flags are affirmative.
 
 ## Limitations
-This is an opening-balance loader, not a chronological processor for receipts, dispatches, transfers, reclassifications, shrinkage disposals or compensating movements. No inference of missing master data; no valuation, IVA or CPPM. No comparison or aggregation with the consolidated reference sheet in this increment. Read-only only.
-
-Agent-specific tests cover physical versus available stock, duplicate IDs, SKU/lot mismatch, non-positive quantity and stock-effect mismatch; they do not rerun the closed INV-002 acceptance suite.
+This is an opening-balance loader, not a chronological processor for receipts, dispatches, transfers, reclassifications, shrinkage disposals or compensating movements. No inference of missing master data; no valuation, IVA or CPPM. Read-only only.
