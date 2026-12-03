@@ -80,7 +80,7 @@ def verify_backup(backup_dir: str | Path) -> dict[str, Any]:
     backup_id = manifest["backup_id"]
     if not isinstance(backup_id, str) or not _BACKUP_ID.fullmatch(backup_id):
         raise ValueError("Invalid backup_id")
-    if root.name != backup_id:
+    if root.name not in {backup_id, backup_id + ".partial"}:
         raise ValueError("Backup directory name does not match backup_id")
     entries = manifest["files"]
     if not isinstance(entries, list) or manifest["file_count"] != len(entries):
@@ -201,7 +201,7 @@ def create_backup(
         (staging / "manifest.json").write_bytes(manifest_bytes)
         (staging / "manifest.sha256").write_text(_sha256(manifest_bytes) + "\\n", encoding="ascii")
 
-        verification = verify_backup(staging.rename(destination_root / "_staging" / f"{backup_id}"))
+        verification = verify_backup(staging)
         verification["verified_at"] = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
         (staging_root / f"{backup_id}.partial" / "verification.json").write_bytes(_json_bytes(verification))
         completed_staging = staging_root / f"{backup_id}.partial"
