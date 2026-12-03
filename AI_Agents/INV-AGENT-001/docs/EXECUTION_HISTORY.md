@@ -22,6 +22,17 @@ python -m agents.orchestrator --history-dir ./execution_history --history-list
 python -m agents.orchestrator --history-dir ./execution_history --history-get SYN-RUN-001
 ```
 
+## Validación integral automatizada
+La prueba `tests/test_execution_history_e2e.py` genera dos libros Excel sintéticos temporales con las hojas y cabeceras exigidas por el adaptador. Luego ejecuta el CLI dos veces con IDs distintos y verifica:
+- Dos reportes JSON persistidos, sin sobrescritura.
+- Listado del historial y recuperación individual por cada ID.
+- Métricas y posición reconstruida coherentes con el único movimiento sintético MOV-011.
+- Modo `READ_ONLY`, valorización desactivada y `read_only_verified=True` para ambas fuentes.
+- Hash SHA-256 de cada libro idéntico antes y después de ambas ejecuciones.
+- Reintento con un ID ya existente rechazado y bytes del primer reporte preservados.
+
+La prueba utiliza exclusivamente workbooks creados en `tmp_path`; no abre ni modifica los archivos oficiales y no ejecuta la conciliación de apertura.
+
 ## Reglas de integridad
 - Un `execution_id` solo puede crearse una vez dentro del mismo directorio.
 - Un duplicado produce error; no se actualiza ni reemplaza el reporte existente.

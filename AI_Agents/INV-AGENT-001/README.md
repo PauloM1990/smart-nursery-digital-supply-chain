@@ -10,7 +10,7 @@
 - Ejecución CLI opcional sobre los libros aprobados, sin modificarlos.
 - Reporte estructurado con métricas, hashes, alertas y posiciones.
 - Historial local append-only opcional: un JSON por ejecución, sin sobrescritura.
-- Pruebas unitarias del motor, fachada, reporte, historial y CI.
+- Pruebas unitarias y prueba integral sintética del flujo CLI/historial, además de CI.
 
 ## Ejecución local
 Desde `AI_Agents/INV-AGENT-001`:
@@ -46,6 +46,6 @@ Sin `--model` y `--opening`, el comando valida únicamente el contrato. Los dos 
 - No calcula valorización, IVA ni CPPM.
 - No suma la hoja consolidada ni incorpora movimientos de prueba INV-002.
 - La conciliación contra la referencia consolidada de INV-003 queda pendiente de ejecución independiente.
-- Los datos de apertura son sintéticos.
+- Los datos de apertura oficiales disponibles para pruebas de negocio son sintéticos; la prueba integral del historial crea fixtures sintéticos aislados.
 
 Ver `docs/RECONSTRUCTION_ENGINE.md`, `docs/ALERT_CATALOG.md`, `docs/EXECUTION_REPORT.md` y `docs/EXECUTION_HISTORY.md`.
