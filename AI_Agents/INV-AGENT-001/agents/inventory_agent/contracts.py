@@ -53,16 +53,35 @@ class Severity(str, Enum):
     ERROR = "ERROR"
     CRITICAL = "CRITICAL"
 
+class AlertCategory(str, Enum):
+    SOURCE_VALIDATION = "SOURCE_VALIDATION"
+    MASTER_DATA = "MASTER_DATA"
+    MOVEMENT_VALIDATION = "MOVEMENT_VALIDATION"
+    INVENTORY_CONTROL = "INVENTORY_CONTROL"
+    EXECUTION = "EXECUTION"
+
+class AlertStatus(str, Enum):
+    OPEN = "OPEN"
+    ACKNOWLEDGED = "ACKNOWLEDGED"
+    RESOLVED = "RESOLVED"
+    DISMISSED = "DISMISSED"
+
 class InventoryAlert(BaseModel):
+    """Structured alert; severity and execution blocking are independent."""
     model_config = ConfigDict(extra="forbid")
-    alert_id: str
-    rule_id: str
+    alert_id: str = Field(min_length=1)
+    rule_id: str = Field(min_length=1)
     severity: Severity
-    category: str
-    description: str
+    category: AlertCategory
+    description: str = Field(min_length=1)
     evidence: dict = Field(default_factory=dict)
-    recommendation: str
-    status: str = "OPEN"
+    recommendation: str = Field(min_length=1)
+    status: AlertStatus = AlertStatus.OPEN
+    blocking: bool = False
+    requires_human_review: bool = False
+    execution_id: str | None = None
+    detected_at: datetime | None = None
+    source_reference: str | None = None
     sku: str | None = None
     lot_id: str | None = None
 
