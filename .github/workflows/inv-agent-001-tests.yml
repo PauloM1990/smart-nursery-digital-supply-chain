@@ -1,0 +1,29 @@
+name: INV-AGENT-001 tests
+
+on:
+  push:
+    paths:
+      - 'AI_Agents/INV-AGENT-001/**'
+      - '.github/workflows/inv-agent-001-tests.yml'
+  pull_request:
+    paths:
+      - 'AI_Agents/INV-AGENT-001/**'
+      - '.github/workflows/inv-agent-001-tests.yml'
+
+jobs:
+  contract-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: AI_Agents/INV-AGENT-001
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: python -m pip install -e '.[dev]'
+      - name: Run contract tests
+        run: pytest -q
+      - name: Validate example request
+        run: python -m agents.orchestrator --input examples/opening_balance_request.json

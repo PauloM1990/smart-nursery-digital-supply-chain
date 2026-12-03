@@ -15,12 +15,11 @@
 - Los datos de apertura son sintéticos.
 
 ## Ejecución local
-Desde la raíz del repositorio:
-
 ```bash
-python -m pip install -e AI_Agents/INV-AGENT-001[dev]
-pytest AI_Agents/INV-AGENT-001/tests
-python AI_Agents/INV-AGENT-001/agents/orchestrator.py --input AI_Agents/INV-AGENT-001/examples/opening_balance_request.json
+cd AI_Agents/INV-AGENT-001
+python -m pip install -e '.[dev]'
+pytest
+python -m agents.orchestrator --input examples/opening_balance_request.json
 ```
 
 Esta versión solo valida el contrato; aún no lee libros ni reconstruye saldos.
