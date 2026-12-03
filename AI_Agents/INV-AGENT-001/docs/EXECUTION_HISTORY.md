@@ -36,6 +36,10 @@ python -m agents.orchestrator --history-dir ./execution_history --history-check
 ## Validación automatizada
 Las pruebas cubren persistencia y duplicados, compatibilidad con reportes heredados, alteración de contenido detectada por checksum, reporte corrupto, consulta y verificación CLI sin modificar archivos. La prueba integral `tests/test_execution_history_e2e.py` genera libros Excel sintéticos temporales y verifica dos ejecuciones read-only con hashes de fuente antes/después. No abre ni modifica los archivos oficiales y no ejecuta la conciliación de apertura.
 
+## Respaldo y recuperación
+
+El procedimiento operativo propuesto, sus controles, responsabilidades pendientes y límites están documentados en [HISTORY_BACKUP_RECOVERY.md](HISTORY_BACKUP_RECOVERY.md). El respaldo y la restauración siguen siendo tareas administrativas manuales; no hay comandos automáticos de backup/restore. La restauración requiere aprobación humana y debe realizarse primero en una ubicación nueva, sin sobrescribir el historial original.
+
 ## Límites y seguridad
 - Persistencia local opcional; no se conecta a bases de datos ni servicios externos.
 - No escribe ni modifica libros Excel, ERP, POS ni fuentes maestras.
