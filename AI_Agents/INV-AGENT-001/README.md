@@ -10,7 +10,7 @@
 - Ejecución CLI opcional sobre los libros aprobados, sin modificarlos.
 - Reporte estructurado con métricas, hashes, alertas y posiciones.
 - Historial local append-only opcional: un JSON por ejecución, sin sobrescritura.
-- Pruebas unitarias del motor, fachada, reporte, historial y CI.
+- Pruebas unitarias del motor, fachada, reporte, historial, CLI y CI.
 
 ## Ejecución local
 Desde `AI_Agents/INV-AGENT-001`:
@@ -21,11 +21,12 @@ pytest -q
 python -m agents.orchestrator --input examples/opening_balance_request.json
 ```
 
-Para ejecutar la reconstrucción y guardar el reporte:
+Para ejecutar la reconstrucción y guardar el reporte con un ID único:
 
 ```bash
+RUN_ID="RUN-$(python -c 'import uuid; print(uuid.uuid4().hex)')"
 python -m agents.orchestrator --input examples/opening_balance_request.json \
-  --model /ruta/Modelo_de_Datos_Aprobado_v1.5.xlsx \
+  --execution-id "$RUN_ID" --model /ruta/Modelo_de_Datos_Aprobado_v1.5.xlsx \
   --opening /ruta/INV-003_v2.2.xlsx --history-dir ./execution_history
 ```
 
@@ -33,10 +34,10 @@ Consultar historial:
 
 ```bash
 python -m agents.orchestrator --history-dir ./execution_history --history-list
-python -m agents.orchestrator --history-dir ./execution_history --history-get SYN-RUN-001
+python -m agents.orchestrator --history-dir ./execution_history --history-get "$RUN_ID"
 ```
 
-Sin `--model` y `--opening`, el comando valida únicamente el contrato. Los dos argumentos deben suministrarse juntos. Sin `--history-dir`, los reportes no se persisten.
+Sin `--model` y `--opening`, el comando valida únicamente el contrato. Los dos argumentos deben suministrarse juntos. Sin `--history-dir`, los reportes no se persisten. Cada reporte persistido debe tener un ID nuevo.
 
 ## Límites
 - No escribe en Excel, ERP, POS, bases de datos ni APIs.
