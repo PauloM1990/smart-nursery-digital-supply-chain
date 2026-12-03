@@ -36,4 +36,4 @@ Sin `--model` y `--opening`, el comando valida únicamente el contrato. Los dos 
 - La conciliación contra la referencia consolidada de INV-003 queda pendiente de ejecución independiente.
 - Los datos de apertura son sintéticos.
 
-Ver `docs/RECONSTRUCTION_ENGINE.md`.
+Ver `docs/RECONSTRUCTION_ENGINE.md`, `docs/ALERT_CATALOG.md` y `docs/EXECUTION_REPORT.md`.

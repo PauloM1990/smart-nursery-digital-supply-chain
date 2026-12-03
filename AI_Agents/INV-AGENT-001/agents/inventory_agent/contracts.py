@@ -85,6 +85,47 @@ class InventoryAlert(BaseModel):
     sku: str | None = None
     lot_id: str | None = None
 
+
+class ExecutionStatus(str, Enum):
+    COMPLETED = "COMPLETED"
+    COMPLETED_WITH_WARNINGS = "COMPLETED_WITH_WARNINGS"
+    BLOCKED = "BLOCKED"
+    FAILED = "FAILED"
+
+class ExecutionSource(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    name: str = Field(min_length=1)
+    version: str = Field(min_length=1)
+    source_key: str = Field(min_length=1)
+    sha256_before: str | None = None
+    sha256_after: str | None = None
+    read_only_verified: bool | None = None
+
+class ExecutionMetrics(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    movement_count: int = Field(ge=0)
+    position_count: int = Field(ge=0)
+    physical_quantity_total: str
+    available_quantity_total: str
+    valuation_calculated: Literal[False] = False
+
+class ExecutionReport(BaseModel):
+    """Auditable summary of one read-only Inventory Agent execution."""
+    model_config = ConfigDict(extra="forbid")
+    report_version: str = "1.0"
+    agent_id: Literal["INV-AGENT-001"] = "INV-AGENT-001"
+    agent_version: str
+    execution_id: str
+    execution_mode: ExecutionMode
+    scenario: Scenario
+    status: ExecutionStatus
+    as_of: datetime
+    generated_at: datetime
+    sources: list[ExecutionSource] = Field(min_length=1)
+    metrics: ExecutionMetrics
+    alerts: list[InventoryAlert] = Field(default_factory=list)
+    notes: list[str] = Field(default_factory=list)
+
 class InventoryPosition(BaseModel):
     model_config = ConfigDict(extra="forbid")
     sku: str
