@@ -50,4 +50,4 @@ Sin `--model` y `--opening`, el comando valida únicamente el contrato. Los dos 
 - La conciliación contra la referencia consolidada de INV-003 queda pendiente de ejecución independiente.
 - La prueba integral del historial crea fixtures sintéticos aislados.
 
-Ver `docs/RECONSTRUCTION_ENGINE.md`, `docs/ALERT_CATALOG.md`, `docs/EXECUTION_REPORT.md`, `docs/EXECUTION_HISTORY.md` y `docs/HISTORY_BACKUP_RECOVERY.md`.
+Ver `docs/HISTORY_BACKUP_TECHNICAL_DESIGN.md`, `docs/RECONSTRUCTION_ENGINE.md`, `docs/ALERT_CATALOG.md`, `docs/EXECUTION_REPORT.md`, `docs/EXECUTION_HISTORY.md` y `docs/HISTORY_BACKUP_RECOVERY.md`.
