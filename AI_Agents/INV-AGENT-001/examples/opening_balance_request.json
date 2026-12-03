@@ -1,0 +1,42 @@
+{
+  "execution_id": "INV-RUN-000001",
+  "scenario": "OPENING_BALANCE",
+  "as_of": "2026-11-17T23:59:59-03:00",
+  "sources": {
+    "data_model": "v1.5",
+    "inventory_reconstruction": "v1.5",
+    "inventory_opening": "v2.2",
+    "inventory_specification": "v1.2"
+  },
+  "source_manifest": {
+    "sources": [
+      {
+        "name": "Approved data model",
+        "version": "v1.5",
+        "source_key": "DATA_MODEL_V1_5"
+      },
+      {
+        "name": "Inventory reconstruction",
+        "version": "v1.5",
+        "source_key": "INV_002_V1_5"
+      },
+      {
+        "name": "Opening balance",
+        "version": "v2.2",
+        "source_key": "INV_003_V2_2"
+      },
+      {
+        "name": "Inventory specification",
+        "version": "v1.2",
+        "source_key": "DM_INV_001_V1_2"
+      }
+    ]
+  },
+  "options": {
+    "reconstruct_stock": true,
+    "validate_references": true,
+    "check_negative_stock": true,
+    "check_traceability": true,
+    "analyze_valuation": false
+  }
+}
