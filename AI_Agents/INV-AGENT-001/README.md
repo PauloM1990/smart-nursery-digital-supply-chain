@@ -1,20 +1,21 @@
 # INV-AGENT-001 — Inventory Agent
 
-**Estado:** framework inicial con contratos y adaptadores Excel de solo lectura. **Versión:** 0.2.0. **Modo:** solo lectura.
+**Estado:** motor determinista de saldo de apertura implementado en modo solo lectura. **Versión:** 0.3.0. **Alcance:** apertura MOV-011.
 
-## Alcance
-- Contrato de solicitud Pydantic estricto.
-- Modelos iniciales de alertas y posiciones.
-- Orchestrator mínimo.
-- Adaptadores Excel con contratos explícitos de hojas/encabezados.
-- Pruebas de contratos y adaptadores.
+## Capacidades
+- Contrato Pydantic estricto y adaptadores Excel de solo lectura.
+- Validación de claves maestras y trazabilidad básica de apertura.
+- Reconstrucción física por SKU + lote + estado + ubicación + unidad.
+- Cálculo separado de stock disponible conforme a RN-016.
+- Pruebas unitarias del motor y CI.
 
 ## Límites
 - No escribe en Excel, ERP, POS, bases de datos ni APIs.
-- No modifica fuentes oficiales ni incluye datos internos, costos o hashes privados.
-- No calcula saldos, disponibilidad, valorización ni CPPM.
-- INV-003 es la fuente diferenciada de movimientos de apertura; no se agregan movimientos de prueba de INV-002.
-- Los datos de apertura del proyecto son sintéticos.
+- No modifica fuentes oficiales ni publica datos de inventario, costos o hashes privados.
+- Solo procesa MOV-011; aún no procesa movimientos cronológicos posteriores.
+- No calcula valorización, IVA ni CPPM.
+- No suma la hoja consolidada ni incorpora movimientos de prueba INV-002.
+- Los datos de apertura son sintéticos.
 
 ## Ejecución local
 ```bash
@@ -24,4 +25,4 @@ pytest -q
 python -m agents.orchestrator --input examples/opening_balance_request.json
 ```
 
-Los adaptadores reciben rutas de archivos en tiempo de ejecución. Nunca se versionan libros fuente ni datos de inventario.
+Ver `docs/RECONSTRUCTION_ENGINE.md`.

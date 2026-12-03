@@ -1,20 +1,14 @@
 [build-system]
 requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
-
 [project]
 name = "supply-chain-control-plus-inventory-agent"
-version = "0.2.0"
-description = "Read-only Inventory Agent framework"
+version = "0.3.0"
+description = "Read-only Inventory Agent with deterministic opening-balance reconstruction"
 requires-python = ">=3.10"
-dependencies = [
-    "pydantic>=2.7,<3",
-    "openpyxl>=3.1,<4",
-]
-
+dependencies = ["pydantic>=2.7,<3", "openpyxl>=3.1,<4"]
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
-
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
