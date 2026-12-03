@@ -5,10 +5,12 @@
 ## Diseño
 - Cada reporte se guarda como un archivo JSON independiente, nombrado por `execution_id`.
 - El almacenamiento se activa explícitamente con `--history-dir`; sin ese argumento, la ejecución no persiste reportes.
+- Cada nuevo archivo usa un sobre versionado que contiene el reporte y su huella SHA-256 calculada sobre una serialización canónica.
+- La lectura valida el contrato y verifica la huella; un cambio en el contenido se detecta y se rechaza.
 - La creación usa modo exclusivo. Si el identificador ya existe, se rechaza la operación y el archivo anterior permanece intacto.
-- Los reportes se validan nuevamente contra el contrato `ExecutionReport` al leerlos.
+- `--history-check` inspecciona todas las entradas JSON sin modificarlas y reporta `VERIFIED`, `LEGACY_UNCHECKSUMMED` o `CORRUPT`.
+- Los archivos antiguos en formato JSON directo siguen siendo legibles, pero se marcan como heredados y sin verificación criptográfica.
 - La consulta permite listar reportes o recuperar uno por `execution_id`.
-- Los archivos de historial son artefactos de auditoría local; no se editan ni eliminan desde la interfaz del agente.
 
 ## Uso
 Desde `AI_Agents/INV-AGENT-001`:
@@ -20,31 +22,24 @@ python -m agents.orchestrator --input examples/opening_balance_request.json \
 
 python -m agents.orchestrator --history-dir ./execution_history --history-list
 python -m agents.orchestrator --history-dir ./execution_history --history-get SYN-RUN-001
+python -m agents.orchestrator --history-dir ./execution_history --history-check
 ```
 
-## Validación integral automatizada
-La prueba `tests/test_execution_history_e2e.py` genera dos libros Excel sintéticos temporales con las hojas y cabeceras exigidas por el adaptador. Luego ejecuta el CLI dos veces con IDs distintos y verifica:
-- Dos reportes JSON persistidos, sin sobrescritura.
-- Listado del historial y recuperación individual por cada ID.
-- Métricas y posición reconstruida coherentes con el único movimiento sintético MOV-011.
-- Modo `READ_ONLY`, valorización desactivada y `read_only_verified=True` para ambas fuentes.
-- Hash SHA-256 de cada libro idéntico antes y después de ambas ejecuciones.
-- Reintento con un ID ya existente rechazado y bytes del primer reporte preservados.
+## Integridad y recuperación
+- `VERIFIED`: el formato es reconocido, el reporte cumple el contrato y el SHA-256 coincide.
+- `LEGACY_UNCHECKSUMMED`: reporte anterior al sobre versionado; el contrato se valida, pero no hay huella histórica que permita detectar modificaciones previas.
+- `CORRUPT`: JSON ilegible, formato no soportado, campos inválidos, discrepancia entre nombre e ID, o huella que no coincide. `--history-check` devuelve código de salida 1 si detecta una entrada corrupta.
+- La verificación es de solo lectura: no borra, reescribe, mueve ni intenta reparar archivos.
+- Procedimiento recomendado ante corrupción: detener el uso del reporte afectado; conservar una copia exacta del archivo y sus metadatos; revisar el resultado de `--history-check`; recuperar una copia conocida desde el respaldo aprobado bajo control del responsable; volver a ejecutar `--history-check` y documentar la intervención. No regenerar ni sobrescribir el reporte original con el mismo ID.
+- La huella SHA-256 detecta alteraciones accidentales o no coordinadas del contenido, pero no es una firma digital: un actor con permisos de escritura puede reemplazar el reporte y recalcular la huella. Para resistencia frente a administradores o manipulación deliberada se requerirá almacenamiento externo/inmutable y gestión de claves, fuera del alcance actual.
 
-La prueba utiliza exclusivamente workbooks creados en `tmp_path`; no abre ni modifica los archivos oficiales y no ejecuta la conciliación de apertura.
-
-## Reglas de integridad
-- Un `execution_id` solo puede crearse una vez dentro del mismo directorio.
-- Un duplicado produce error; no se actualiza ni reemplaza el reporte existente.
-- Cada ejecución nueva debe usar un nuevo `execution_id`.
-- El identificador admite caracteres alfanuméricos, punto, guion y guion bajo, con máximo 128 caracteres.
-- Los reportes conservan contenido completo: métricas, posiciones, alertas, fechas, versiones y hashes declarados.
-- Las rutas locales de los archivos fuente no forman parte del reporte ni del historial.
+## Validación automatizada
+Las pruebas cubren persistencia y duplicados, compatibilidad con reportes heredados, alteración de contenido detectada por checksum, reporte corrupto, consulta y verificación CLI sin modificar archivos. La prueba integral `tests/test_execution_history_e2e.py` genera libros Excel sintéticos temporales y verifica dos ejecuciones read-only con hashes de fuente antes/después. No abre ni modifica los archivos oficiales y no ejecuta la conciliación de apertura.
 
 ## Límites y seguridad
 - Persistencia local opcional; no se conecta a bases de datos ni servicios externos.
 - No escribe ni modifica libros Excel, ERP, POS ni fuentes maestras.
-- No implementa borrado, actualización, retención automática, cifrado ni bloqueo multiusuario.
+- No implementa borrado, actualización, retención automática, cifrado, firma digital ni bloqueo multiusuario.
 - El directorio de historial requiere permisos adecuados y respaldo según la política del proyecto.
 - El historial no convierte una ejecución en validación funcional aprobada ni en conciliación de inventario.
 - No cambia el alcance del agente: saldo de apertura MOV-011, solo lectura, sin valorización/IVA/CPPM.

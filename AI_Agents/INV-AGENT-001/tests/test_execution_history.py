@@ -5,7 +5,7 @@ import json
 import sys
 import pytest
 from agents.inventory_agent.contracts import InventoryAgentInput
-from agents.inventory_agent.history import list_reports, load_report, save_report
+from agents.inventory_agent.history import list_reports, load_report, save_report, verify_history
 from agents.inventory_agent.report import build_opening_execution_report
 
 
@@ -42,6 +42,7 @@ def test_save_and_load_report_without_source_paths(tmp_path):
     assert path.name == "HISTORY-RUN-001.json"
     assert loaded.model_dump(mode="json") == report.model_dump(mode="json")
     assert "private-source.xlsx" not in path.read_text(encoding="utf-8")
+    assert verify_history(tmp_path / "history")[0]["status"] == "VERIFIED"
 
 
 def test_duplicate_execution_id_is_rejected_without_overwrite(tmp_path):
@@ -112,3 +113,40 @@ def test_cli_execution_id_override_is_used_for_contract_validation(tmp_path, mon
     ])
     assert orchestrator.main() == 0
     assert json.loads(capsys.readouterr().out)["execution_id"] == "OVERRIDE-ID"
+
+
+def test_modified_report_payload_is_detected(tmp_path):
+    report = make_report()
+    path = save_report(tmp_path, report)
+    envelope = json.loads(path.read_text(encoding="utf-8"))
+    envelope["report"]["metrics"]["movement_count"] = 999
+    path.write_text(json.dumps(envelope), encoding="utf-8")
+    result = verify_history(tmp_path)
+    assert result[0]["status"] == "CORRUPT"
+    assert "SHA-256" in result[0]["detail"]
+    with pytest.raises(ValueError, match="SHA-256"):
+        load_report(tmp_path, report.execution_id)
+
+
+def test_legacy_report_is_readable_but_flagged_unchecked(tmp_path):
+    report = make_report()
+    path = tmp_path / f"{report.execution_id}.json"
+    path.write_text(json.dumps(report.model_dump(mode="json")), encoding="utf-8")
+    assert load_report(tmp_path, report.execution_id).execution_id == report.execution_id
+    assert verify_history(tmp_path)[0]["status"] == "LEGACY_UNCHECKSUMMED"
+
+
+def test_history_check_cli_reports_corruption_without_modifying_files(tmp_path, monkeypatch, capsys):
+    from agents import orchestrator
+    report = make_report()
+    path = save_report(tmp_path, report)
+    original = path.read_bytes()
+    data = json.loads(original)
+    data["report"]["metrics"]["movement_count"] = 777
+    path.write_text(json.dumps(data), encoding="utf-8")
+    damaged = path.read_bytes()
+    monkeypatch.setattr(sys, "argv", ["orchestrator", "--history-dir", str(tmp_path), "--history-check"])
+    assert orchestrator.main() == 1
+    output = json.loads(capsys.readouterr().out)
+    assert output[0]["status"] == "CORRUPT"
+    assert path.read_bytes() == damaged

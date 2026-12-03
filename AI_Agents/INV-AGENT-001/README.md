@@ -9,8 +9,8 @@
 - Cálculo separado de stock disponible conforme a RN-016.
 - Ejecución CLI opcional sobre los libros aprobados, sin modificarlos.
 - Reporte estructurado con métricas, hashes, alertas y posiciones.
-- Historial local append-only opcional: un JSON por ejecución, sin sobrescritura.
-- Pruebas unitarias y prueba integral sintética del flujo CLI/historial, además de CI.
+- Historial local append-only opcional con huella SHA-256, verificación de integridad y consulta de reportes heredados.
+- Pruebas unitarias y pruebas integrales sintéticas, además de CI.
 
 ## Ejecución local
 Desde `AI_Agents/INV-AGENT-001`:
@@ -29,11 +29,12 @@ python -m agents.orchestrator --input examples/opening_balance_request.json \
   --opening /ruta/INV-003_v2.2.xlsx --history-dir ./execution_history
 ```
 
-Consultar historial:
+Consultar y verificar historial:
 
 ```bash
 python -m agents.orchestrator --history-dir ./execution_history --history-list
 python -m agents.orchestrator --history-dir ./execution_history --history-get SYN-RUN-001
+python -m agents.orchestrator --history-dir ./execution_history --history-check
 ```
 
 Sin `--model` y `--opening`, el comando valida únicamente el contrato. Los dos argumentos deben suministrarse juntos. Sin `--history-dir`, los reportes no se persisten.
@@ -41,11 +42,12 @@ Sin `--model` y `--opening`, el comando valida únicamente el contrato. Los dos 
 ## Límites
 - No escribe en Excel, ERP, POS, bases de datos ni APIs.
 - No modifica fuentes oficiales ni publica datos de inventario, costos o hashes privados.
-- El historial local no actualiza ni elimina reportes; rechaza identificadores duplicados.
+- El historial rechaza IDs duplicados y detecta alteraciones mediante SHA-256; la verificación no repara archivos.
+- Los reportes históricos sin checksum siguen siendo legibles y se identifican como heredados no verificados.
 - Solo procesa MOV-011; aún no procesa movimientos cronológicos posteriores.
 - No calcula valorización, IVA ni CPPM.
 - No suma la hoja consolidada ni incorpora movimientos de prueba INV-002.
 - La conciliación contra la referencia consolidada de INV-003 queda pendiente de ejecución independiente.
-- Los datos de apertura oficiales disponibles para pruebas de negocio son sintéticos; la prueba integral del historial crea fixtures sintéticos aislados.
+- La prueba integral del historial crea fixtures sintéticos aislados.
 
 Ver `docs/RECONSTRUCTION_ENGINE.md`, `docs/ALERT_CATALOG.md`, `docs/EXECUTION_REPORT.md` y `docs/EXECUTION_HISTORY.md`.
