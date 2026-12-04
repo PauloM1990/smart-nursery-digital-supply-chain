@@ -1,8 +1,8 @@
 # 00_Master_Plan — Supply Chain Control+ | Data Architecture, Intelligence & Automation
 
 - **Caso demostrativo:** Smart Nursery Digital Supply Chain
-- **Versión:** 1.3
-- **Fecha de actualización:** 02-12-2026
+- **Versión:** 1.4
+- **Fecha de actualización:** 04-12-2026
 - **Estado:** Prototipo en construcción; modelo de datos aprobado, inventario de apertura completado para escenario simulado y Control Tower en desarrollo.
 - **Línea base:** Modelo de Datos aprobado v1.5; especificación DM-INV-001 v1.2.
 
@@ -75,27 +75,23 @@ Línea base aprobada. Los cambios estructurales deben versionarse y no introduci
 
 Especificación funcional/técnica vigente para inventario y valorización. CPPM se define por SKU + LoteID; la cantidad física se reconstruye desde movimientos y los costos deben tener trazabilidad y validación. La política tributaria y otros componentes de costo mantienen decisiones pendientes.
 
-### INV-002 v1.4 — Reconstrucción de inventario
+### INV-002 v1.7 — Reconstrucción de inventario
 
-Estado registrado: implementado y probado funcionalmente. El archivo se identifica como v1.4; sin embargo, la hoja `LEEME` conserva la leyenda v1.3. Esta discrepancia de identificación debe normalizarse en el archivo maestro. Se preservan cuatro consultas Power Query:
-- `qMovimientosFirmados`
-- `qSaldoInventario`
-- `qTrazabilidadSaldo`
-- `qControlInventario`
+Validación funcional reportada: cuatro consultas originales, qControlIncidencias y tres auxiliares. TC-INV-018 verifica rechazo manual y detección analítica de responsable inexistente. Trazabilidad y conciliación temporal verificadas en sesión; limpieza final del libro pendiente de confirmar. Idempotencia preventiva y bloqueo transaccional diferidos con aprobación humana para el MVP. Se preservan las 17 pruebas históricas.
 
-El libro registra TC-INV-001 a TC-INV-017 como cerradas. No repetir estas pruebas sin una incidencia concreta y evidencia nueva. La implementación es analítica sobre datos de prueba; no equivale a bloqueo transaccional en un sistema operacional.
-
-### INV-003 v2.0 — Saldo de apertura y valorización
+### INV-003 v2.2 — Saldo de apertura y valorización
 
 Completado para una fotografía de apertura simulada al **17-11-2026 23:59:59**:
 - 100 SKU y 100 lotes técnicos.
 - 120 movimientos fuente consolidados en 118 posiciones.
-- Cantidad física: 2.778,97.
-- Stock disponible: 2.254,97.
 - La valorización es sintética y se conserva fuera del repositorio público; no publicar importes ni detalle CPPM.
 - Diferencia de conciliación física vs económica: 0; controles de integridad y conciliación registrados OK.
 
 **Limitaciones:** apertura MOV-011 solamente; no es un motor CPPM cronológico para movimientos posteriores. Los cinco escenarios CPPM son pruebas técnicas aisladas. Los costos indirectos no están incorporados. La recuperabilidad y tratamiento tributario del IVA siguen pendientes de validación profesional. Los datos y valores son sintéticos y no contienen trazabilidad histórica real de proveedores/recepciones.
+
+### INV-004 v1.0 — Conciliación de apertura
+
+Reconstrucción independiente reportada sin diferencias contra la referencia de apertura. Conciliar la salida del agente por SKU, lote, estado, ubicación y unidad; no sumar unidades heterogéneas. Ejecución del agente pendiente. INV-005 será el escenario cronológico sintético, separado de las pruebas históricas.
 
 ## 5. Power BI / Control Tower
 
@@ -115,7 +111,7 @@ Niveles de autonomía:
 - Desarrollo controlado en ramas y entornos versionados.
 - Cambios productivos, publicación de reportes y automatizaciones con efectos externos: aprobación humana previa.
 
-Primer agente ejecutable recomendado: Orchestrator mínimo + Inventory Agent. El Valuation Agent puede desarrollar el motor CPPM cronológico y pruebas VAL en paralelo, sin bloquear el MVP del panel. n8n se incorpora cuando existan contratos de ejecución definidos.
+Inventory Agent v0.4.0 y Orchestrator mínimo implementados en rama feature/INV-AGENT-001-initial-framework; solo lectura y MOV-011. Historial local y utilidad de backup implementados; restauración Dropbox y conciliación independiente pendientes. No desplegados. El Valuation Agent puede desarrollar el motor CPPM cronológico y pruebas VAL en paralelo, sin bloquear el MVP del panel. n8n se incorpora cuando existan contratos de ejecución definidos.
 
 ## 7. GitHub y publicación
 
@@ -136,11 +132,13 @@ El repositorio público solo puede contener documentación depurada, código sin
 
 ## 9. Próxima secuencia
 
-1. Completar GITHUB-001: sincronización documental, registro de decisiones/sesiones y política pública.
-2. Definir contenido final de INVENTORY OVERVIEW; después, conciliación KPI y revisión visual final para cerrar PBI-004.
-3. Implementar framework multiagente y primer agente ejecutable.
-4. Desarrollar motor CPPM cronológico y automatización de pruebas VAL.
-5. Integrar n8n cuando estén definidos los contratos de ejecución.
+1. Validar Inventory Agent localmente contra INV-004.
+2. Diseñar INV-005 y ampliar cobertura cronológica de agentes.
+3. Completar PBI-004 y evaluar PBIP/TMDL, pruebas DAX y actualización mediante API según licencias y permisos.
+4. Desarrollar CPPM-MVP y pruebas VAL; motor completo posterior.
+5. Integrar n8n con contratos y aprobación humana.
+
+PR #1 GITHUB-001 fusionado el 02-12-2026. TEST-OPS-001 de backup/restauración sintética pendiente.
 
 ## 10. Historial de versiones
 
@@ -150,4 +148,4 @@ El repositorio público solo puede contener documentación depurada, código sin
 | 1.1 | 01-12-2026 | Sincronización con Modelo v1.5, DM-INV-001 v1.2, INV-002 v1.4, INV-003 v2.0 y estado PBI-004; política de publicación pública |
 | 1.2 | 01-12-2026 | Identidad principal Supply Chain Control+; Smart Nursery como caso demostrativo; incorporación explícita de Data Architecture & Business Logic |
 | 1.3 | 02-12-2026 | Corrección de los conteos del modelo v1.5 según las hojas Relaciones y ReglasNegocio; sincronización de fecha de actualización |
-
+| 1.4 | 04-12-2026 | Continuidad INV-002/003/004, agentes y automatización Power BI |
