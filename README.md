@@ -19,19 +19,23 @@ Construir una solución técnica reproducible que demuestre cómo una arquitectu
 5. **Automation & AI Agents:** automatización y agentes especializados con permisos y supervisión humana.
 6. **Engineering & Governance:** GitHub, versionamiento, pruebas, documentación y decisiones.
 
-## Estado del proyecto — 2 de diciembre de 2026
+## Estado del proyecto — 4 de diciembre de 2026
 
 | Componente | Estado | Alcance confirmado |
 |---|---|---|
 | Modelo de Datos v1.5 | Aprobado | 17 hojas, 100 SKU iniciales, diccionario, 15 relaciones y 23 reglas |
 | DM-INV-001 v1.2 | Especificación vigente | Diseño de inventario y valorización |
-| INV-002 v1.4 | Implementado y probado según registro del libro | Cuatro consultas Power Query; pruebas TC-INV-001 a TC-INV-017 registradas como cerradas. La hoja LEEME del libro conserva una referencia v1.3, discrepancia documental pendiente de corregir en el artefacto fuente |
-| INV-003 v2.0 | Completado para apertura simulada | 118 posiciones consolidadas al corte 17-11-2026 23:59:59; conciliaciones de apertura OK |
+| INV-002 v1.7 | Validación funcional reportada | Cinco consultas funcionales y tres auxiliares; TC-INV-018 detecta responsable inexistente. Limpieza final del libro pendiente de confirmar. |
+| INV-003 v2.2 | Completado para apertura simulada | 118 posiciones consolidadas al corte 17-11-2026 23:59:59; conciliaciones de apertura OK |
+| INV-004 v1.0 | Conciliación independiente reportada sin diferencias | Comparación del Inventory Agent pendiente. |
 | PBI-001 a PBI-003 | Completados | Modelo/relaciones y seis medidas DAX validadas |
-| PBI-004 | En curso | Página INVENTORY OVERVIEW funcional en filtros e interacciones; conciliación KPI y revisión visual final pendientes |
-| Motor CPPM cronológico | No implementado | Hay cinco escenarios técnicos aislados, no un motor operativo completo |
-| Agentes IA | Arquitectura definida | Agentes aún no desplegados |
-| n8n | Pendiente | Se incorporará tras definir contratos de ejecución de agentes |
+| PBI-004 | Completado en el piloto local | Inventario de apertura conciliado y revisado en Power BI Desktop. Stock por unidad y detalle por lote de apertura. |
+| PBI-AUTO-001 | Inventario y verificación local completados | Definiciones PBIP revisadas y comparación repetible del informe y el modelo. |
+| CPPM-MVP | Prototipo local probado | Eventos sintéticos y traspaso desde Inventory Agent verificados. El motor cronológico general queda fuera de este alcance. |
+| Agentes IA | Inventory Agent v0.4.0 implementado en rama feature | Solo apertura MOV-011; no desplegado; conciliación pendiente |
+| n8n | Piloto manual local verificado | Apertura, revisión humana simulada, recálculo versionado, reintento sin duplicados y restauración del historial. |
+
+La [Control Tower](Power_BI/README.md) y el [piloto de automatización](Automations/README.md) documentan el alcance de las pruebas locales.
 
 ## Data Architecture & Business Logic
 
@@ -53,7 +57,7 @@ La apertura es una fotografía al corte indicado. No debe confundirse con recons
 - Power Query: reconstrucción, trazabilidad y controles de inventario.
 - Power BI: modelo semántico, DAX y Control Tower.
 - Python: generación, validación o análisis cuando aporte valor.
-- n8n: automatización futura.
+- n8n: orquestación manual del piloto sintético, con aprobación registrada para el recálculo.
 - Agentes IA: análisis y recomendaciones con evidencia y supervisión humana.
 - GitHub: documentación, versionamiento, pruebas y cambios revisables.
 
@@ -91,11 +95,11 @@ La capa pública de datos debe excluir costos unitarios, CPPM y valor total de i
 
 ## Próximos hitos
 
-1. Cerrar GITHUB-001: completar revisión documental, validación técnica del PR y aprobación humana de la publicación.
-2. Definir contenido definitivo de INVENTORY OVERVIEW y después completar conciliación KPI/revisión visual de PBI-004.
-3. Preparar el framework multiagente y un Orchestrator mínimo + Inventory Agent ejecutable.
-4. Desarrollar el motor CPPM cronológico y automatizar pruebas VAL, sin bloquear el MVP de Control Tower.
-5. Incorporar n8n cuando estén definidos los contratos de ejecución de agentes.
+1. Validar Inventory Agent contra INV-004 en entorno local privado.
+2. Diseñar INV-005: operaciones sintéticas cronológicas y excepciones.
+3. Consolidar casos de aceptación para la Control Tower y el CPPM-MVP usando las líneas base ya verificadas.
+4. Revisar las reglas operativas de valorización y los permisos del circuito de aprobación.
+5. Evaluar una ampliación controlada del piloto n8n con trazabilidad y criterios de recuperación.
 
 ## Licencia y uso
 
