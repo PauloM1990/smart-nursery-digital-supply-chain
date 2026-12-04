@@ -2,8 +2,8 @@
 
 **Proyecto:** Supply Chain Control+  
 **Caso demostrativo:** Smart Nursery Digital Supply Chain  
-**Versión:** 1.3  
-**Última actualización:** 02-12-2026
+**Versión:** 1.4  
+**Última actualización:** 04-12-2026
 
 Este registro distingue preparación documental, diseño e implementación funcional. Crear una carpeta no significa que el componente esté desarrollado.
 
@@ -87,6 +87,17 @@ Mantener documentación técnica depurada, código sin secretos y datasets sint�
 ### Próximo paso
 Continuar la revisión individual de los archivos modificados del PR #1. No incorporar archivos Excel maestros en el repositorio público ni fusionar el PR antes de completar la revisión y obtener la aprobación requerida.
 
+## SES-003 — Continuidad inventario y automatización
+- **Fecha:** 04-12-2026
+- **Estado:** En curso.
+- PR #1 verificado fusionado el 02-12-2026; SES-002 conserva su registro histórico.
+- INV-002 v1.7: resultados funcionales reportados por el usuario, TC-INV-018 detecta responsable inexistente; limpieza final pendiente de confirmar. DEC-010 y DEC-011 aprobadas.
+- INV-003 v2.2 e INV-004 v1.0: conciliación independiente reportada sin diferencias; ejecución del agente pendiente.
+- Inventory Agent v0.4.0 en rama feature, alcance MOV-011 y solo lectura; no se verificó CI del HEAD en esta sesión.
+- PBI-001 a PBI-003 completados según registro; PBI-004 conserva visuales y filtros funcionales, conciliación KPI y revisión visual pendientes.
+- Próximos pasos: ejecución privada del agente, INV-005 sintético, evaluación PBIP y automatización; TEST-OPS-001 pendiente.
+- No publicar libros, datos de inventario detallados, costos, reportes privados ni credenciales.
+
 ## Plantilla para próximas sesiones
 
 ### SES-XXX — Nombre de la sesión
@@ -111,3 +122,4 @@ Continuar la revisión individual de los archivos modificados del PR #1. No inco
 | 13-11-2026 | Creación del registro inicial |
 | 01-12-2026 | Auditoría GITHUB-001, sincronización documental y posicionamiento de Data Architecture como pilar explícito |
 | 02-12-2026 | Actualización del estado de revisión, versiones de referencia, protección de main y seguimiento del PR #1 |
+| 04-12-2026 | Continuidad inventario, decisiones MVP y automatización |
