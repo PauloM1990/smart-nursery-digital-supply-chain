@@ -1,9 +1,9 @@
 # 00_Master_Plan — Supply Chain Control+ | Data Architecture, Intelligence & Automation
 
 - **Caso demostrativo:** Smart Nursery Digital Supply Chain
-- **Versión:** 1.4
+- **Versión:** 1.5
 - **Fecha de actualización:** 04-12-2026
-- **Estado:** Prototipo en construcción; modelo de datos aprobado, inventario de apertura completado para escenario simulado y Control Tower en desarrollo.
+- **Estado:** Modelo de datos aprobado. Apertura simulada completada y Control Tower de apertura, CPPM-MVP y automatización n8n verificados en el piloto local.
 - **Línea base:** Modelo de Datos aprobado v1.5; especificación DM-INV-001 v1.2.
 
 ## 1. Propósito, identidad y alcance
@@ -61,7 +61,7 @@ La documentación pública de detalle se encuentra en `Data_Model/01_Data_Archit
 2. Power Query para reconstrucción, trazabilidad y controles.
 3. Power BI para modelo semántico, DAX y visualización.
 4. Python para generación/validación cuando aporte valor.
-5. n8n para automatización e integración, pendiente de implementación.
+5. n8n para orquestar manualmente la ejecución y el recálculo del piloto sintético.
 6. Agentes IA especializados coordinados por un Orchestrator, con permisos y autonomía explícitos.
 7. GitHub como memoria técnica, versionamiento, pruebas y cambios revisables.
 
@@ -87,7 +87,7 @@ Completado para una fotografía de apertura simulada al **17-11-2026 23:59:59**:
 - La valorización es sintética y se conserva fuera del repositorio público; no publicar importes ni detalle CPPM.
 - Diferencia de conciliación física vs económica: 0; controles de integridad y conciliación registrados OK.
 
-**Limitaciones:** apertura MOV-011 solamente; no es un motor CPPM cronológico para movimientos posteriores. Los cinco escenarios CPPM son pruebas técnicas aisladas. Los costos indirectos no están incorporados. La recuperabilidad y tratamiento tributario del IVA siguen pendientes de validación profesional. Los datos y valores son sintéticos y no contienen trazabilidad histórica real de proveedores/recepciones.
+**Limitaciones:** INV-003 cubre la apertura MOV-011. El CPPM-MVP posterior usa una secuencia sintética acotada. Los costos indirectos y el tratamiento tributario del IVA permanecen pendientes. La evidencia corresponde a un escenario demostrativo.
 
 ### INV-004 v1.0 — Conciliación de apertura
 
@@ -98,9 +98,8 @@ Reconstrucción independiente reportada sin diferencias contra la referencia de 
 - **PBI-001:** completado según seguimiento del proyecto.
 - **PBI-002:** relaciones del modelo completadas y validadas.
 - **PBI-003:** seis medidas DAX completadas y conciliadas contra INV-003: 118 posiciones, 100 SKU, 100 lotes, stock físico y stock disponible. La medida económica detallada se mantiene fuera de la documentación pública.
-- **PBI-004:** en curso. La página INVENTORY OVERVIEW contiene dos gráficos (stock físico por categoría y ubicación), tabla de detalle y cuatro segmentaciones (categoría, producto, ubicación y estado). El usuario confirmó que filtros e interacciones funcionan.
-
-Pendiente en PBI-004: definir el contenido final del panel; luego conciliar los KPI presentados y realizar revisión visual conjunta. No declarar terminado el entregable hasta cerrar esos puntos. La suma de cantidades de SKU con unidades diferentes (UN, kg y L) requiere cautela y no debe interpretarse como magnitud homogénea.
+- **PBI-004:** completado para la apertura sintética. Se conciliaron los KPI contra INV-003 v2.2 y se verificó el rediseño en Power BI Desktop. El detalle usa el lote de apertura. El resumen de stock físico y disponible y los gráficos distinguen UN, kg y L. Las tablas tienen desactivado el total general de cantidades.
+- **PBI-AUTO-001:** verificación local de la estructura PBIP, el modelo semántico y los visuales, con una línea base para comparar cambios. Las referencias del modelo a las fuentes requieren control de versiones antes de cambiar su conexión.
 
 ## 6. Agentes y automatización
 
@@ -111,7 +110,12 @@ Niveles de autonomía:
 - Desarrollo controlado en ramas y entornos versionados.
 - Cambios productivos, publicación de reportes y automatizaciones con efectos externos: aprobación humana previa.
 
-Inventory Agent v0.4.0 y Orchestrator mínimo implementados en rama feature/INV-AGENT-001-initial-framework; solo lectura y MOV-011. Historial local y utilidad de backup implementados; restauración Dropbox y conciliación independiente pendientes. No desplegados. El Valuation Agent puede desarrollar el motor CPPM cronológico y pruebas VAL en paralelo, sin bloquear el MVP del panel. n8n se incorpora cuando existan contratos de ejecución definidos.
+- **Inventory Agent v0.4.0:** rama `feature/INV-AGENT-001-initial-framework`, apertura MOV-011 en solo lectura. El intercambio se probó con archivos sintéticos. La conciliación independiente contra INV-004 sobre la línea base aprobada sigue como control separado.
+- **CPPM-MVP y Valuation Agent:** prototipo local probado con recepción, venta, devolución, transferencia y merma sintéticas. Conserva la trazabilidad por SKU y lote. Un costo faltante queda pendiente. El criterio de asignación de diferencias de redondeo del piloto requiere aprobación para su uso operativo.
+- **N8N-001 a N8N-005:** verificación local de la apertura, revisión humana simulada, recálculo versionado y reintento sin duplicados. Los dos flujos se probaron en una sola base. El recálculo se bloquea sin una aprobación registrada y conserva las cantidades físicas.
+- **N8N-006:** respaldo y restauración local de la base sintética y de las definiciones de los dos flujos. Se verificaron las huellas SHA-256, los vínculos entre registros y la reutilización de la revisión recuperada.
+
+El [resumen de automatización](Automations/README.md) detalla el alcance del piloto. La implementación operativa requiere revisar permisos, políticas y controles de aceptación.
 
 ## 7. GitHub y publicación
 
@@ -134,11 +138,11 @@ El repositorio público solo puede contener documentación depurada, código sin
 
 1. Validar Inventory Agent localmente contra INV-004.
 2. Diseñar INV-005 y ampliar cobertura cronológica de agentes.
-3. Completar PBI-004 y evaluar PBIP/TMDL, pruebas DAX y actualización mediante API según licencias y permisos.
-4. Desarrollar CPPM-MVP y pruebas VAL; motor completo posterior.
-5. Integrar n8n con contratos y aprobación humana.
+3. Consolidar pruebas de aceptación y regresión de PBIP y Control Tower antes de cambiar fuentes o publicar el informe.
+4. Revisar la política de redondeo y los criterios de resolución de costos antes de ampliar el CPPM-MVP.
+5. Preparar una ampliación controlada de n8n, con identidad del aprobador, permisos y criterios de operación.
 
-PR #1 GITHUB-001 fusionado el 02-12-2026. TEST-OPS-001 de backup/restauración sintética pendiente.
+PR #1 GITHUB-001 fusionado el 02-12-2026. La evidencia N8N-006 corresponde al historial local del piloto. TEST-OPS-001 de Dropbox se sigue como control separado.
 
 ## 10. Historial de versiones
 
@@ -149,3 +153,4 @@ PR #1 GITHUB-001 fusionado el 02-12-2026. TEST-OPS-001 de backup/restauración s
 | 1.2 | 01-12-2026 | Identidad principal Supply Chain Control+; Smart Nursery como caso demostrativo; incorporación explícita de Data Architecture & Business Logic |
 | 1.3 | 02-12-2026 | Corrección de los conteos del modelo v1.5 según las hojas Relaciones y ReglasNegocio; sincronización de fecha de actualización |
 | 1.4 | 04-12-2026 | Continuidad INV-002/003/004, agentes y automatización Power BI |
+| 1.5 | 04-12-2026 | Cierre PBI-004, verificación PBIP, CPPM-MVP y piloto n8n con recuperación local |

@@ -98,6 +98,15 @@ Continuar la revisión individual de los archivos modificados del PR #1. No inco
 - Próximos pasos: ejecución privada del agente, INV-005 sintético, evaluación PBIP y automatización; TEST-OPS-001 pendiente.
 - No publicar libros, datos de inventario detallados, costos, reportes privados ni credenciales.
 
+## SES-004 — Control Tower y piloto de valorización automatizada
+- **Fecha:** 04-12-2026
+- **Estado:** Pruebas locales completadas para el alcance sintético.
+- **Power BI:** PBI-004 se cerró con conciliación de apertura contra INV-003 v2.2, revisión visual, detalle por lote de apertura y cantidades separadas por unidad. PBI-AUTO-001 dejó una línea base de verificación del PBIP.
+- **CPPM-MVP:** se comprobó el traspaso de un reporte de apertura sintético del Inventory Agent al prototipo de valorización y se probó la secuencia de cinco tipos de evento. El criterio de redondeo evaluado en el piloto queda sujeto a aprobación operativa.
+- **n8n:** se probaron apertura, autorización simulada y recálculo en una base local. Los reintentos reutilizan el resultado, y el recálculo conserva el original y las cantidades físicas.
+- **Recuperación:** N8N-006 restauró el historial de prueba con los vínculos entre ejecución, decisión y revisión. Se rechazaron archivos alterados, vínculos rotos y destinos existentes. Esta prueba corresponde al almacenamiento local del piloto.
+- **Continuidad:** preparar criterios de aceptación y permisos para un piloto ampliado. La conciliación independiente del Inventory Agent contra INV-004 y los controles de Dropbox se siguen aparte.
+
 ## Plantilla para próximas sesiones
 
 ### SES-XXX — Nombre de la sesión
@@ -123,3 +132,4 @@ Continuar la revisión individual de los archivos modificados del PR #1. No inco
 | 01-12-2026 | Auditoría GITHUB-001, sincronización documental y posicionamiento de Data Architecture como pilar explícito |
 | 02-12-2026 | Actualización del estado de revisión, versiones de referencia, protección de main y seguimiento del PR #1 |
 | 04-12-2026 | Continuidad inventario, decisiones MVP y automatización |
+| 04-12-2026 | SES-004, cierre de Control Tower y verificación del piloto integrado |

@@ -29,10 +29,13 @@ Construir una solución técnica reproducible que demuestre cómo una arquitectu
 | INV-003 v2.2 | Completado para apertura simulada | 118 posiciones consolidadas al corte 17-11-2026 23:59:59; conciliaciones de apertura OK |
 | INV-004 v1.0 | Conciliación independiente reportada sin diferencias | Comparación del Inventory Agent pendiente. |
 | PBI-001 a PBI-003 | Completados | Modelo/relaciones y seis medidas DAX validadas |
-| PBI-004 | En curso | Página INVENTORY OVERVIEW funcional en filtros e interacciones; conciliación KPI y revisión visual final pendientes |
-| Motor CPPM cronológico | No implementado | Hay cinco escenarios técnicos aislados, no un motor operativo completo |
+| PBI-004 | Completado en el piloto local | Inventario de apertura conciliado y revisado en Power BI Desktop. Stock por unidad y detalle por lote de apertura. |
+| PBI-AUTO-001 | Inventario y verificación local completados | Definiciones PBIP revisadas y comparación repetible del informe y el modelo. |
+| CPPM-MVP | Prototipo local probado | Eventos sintéticos y traspaso desde Inventory Agent verificados. El motor cronológico general queda fuera de este alcance. |
 | Agentes IA | Inventory Agent v0.4.0 implementado en rama feature | Solo apertura MOV-011; no desplegado; conciliación pendiente |
-| n8n | Pendiente | Se incorporará tras definir contratos de ejecución de agentes |
+| n8n | Piloto manual local verificado | Apertura, revisión humana simulada, recálculo versionado, reintento sin duplicados y restauración del historial. |
+
+La [Control Tower](Power_BI/README.md) y el [piloto de automatización](Automations/README.md) documentan el alcance de las pruebas locales.
 
 ## Data Architecture & Business Logic
 
@@ -54,7 +57,7 @@ La apertura es una fotografía al corte indicado. No debe confundirse con recons
 - Power Query: reconstrucción, trazabilidad y controles de inventario.
 - Power BI: modelo semántico, DAX y Control Tower.
 - Python: generación, validación o análisis cuando aporte valor.
-- n8n: automatización futura.
+- n8n: orquestación manual del piloto sintético, con aprobación registrada para el recálculo.
 - Agentes IA: análisis y recomendaciones con evidencia y supervisión humana.
 - GitHub: documentación, versionamiento, pruebas y cambios revisables.
 
@@ -94,9 +97,9 @@ La capa pública de datos debe excluir costos unitarios, CPPM y valor total de i
 
 1. Validar Inventory Agent contra INV-004 en entorno local privado.
 2. Diseñar INV-005: operaciones sintéticas cronológicas y excepciones.
-3. Completar PBI-004; evaluar PBIP/TMDL y automatización de pruebas DAX.
-4. Ampliar agentes y CPPM-MVP sin bloquear Control Tower.
-5. Incorporar n8n con contratos, permisos y aprobación humana.
+3. Consolidar casos de aceptación para la Control Tower y el CPPM-MVP usando las líneas base ya verificadas.
+4. Revisar las reglas operativas de valorización y los permisos del circuito de aprobación.
+5. Evaluar una ampliación controlada del piloto n8n con trazabilidad y criterios de recuperación.
 
 ## Licencia y uso
 
