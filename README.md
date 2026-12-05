@@ -1,5 +1,9 @@
 # Supply Chain Control+ | Data Architecture, Intelligence & Automation
 
+**[Ver el proyecto en cinco minutos: problema, demostración y guía de ejecución](Portfolio/README.md)**
+
+Caso de logística y transformación de procesos desarrollado con apoyo de IA. Una prueba pública permite cambiar la demanda de un pedido y observar cómo cambia la recomendación de abastecimiento. Incluye datos sintéticos, resultados esperados y criterios de supervisión humana.
+
 **Caso demostrativo:** Smart Nursery Digital Supply Chain
 
 Supply Chain Control+ es un proyecto de arquitectura y transformación de Supply Chain que integra modelado de datos, lógica de negocio, inventario, valorización, analítica, automatización y agentes de IA. Smart Nursery es el caso demostrativo utilizado para diseñar y probar la solución.
