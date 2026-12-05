@@ -19,7 +19,11 @@ Construir una solución técnica reproducible que demuestre cómo una arquitectu
 5. **Automation & AI Agents:** automatización y agentes especializados con permisos y supervisión humana.
 6. **Engineering & Governance:** GitHub, versionamiento, pruebas, documentación y decisiones.
 
-## Estado del proyecto — 2 de diciembre de 2026
+## Avance verificado el 5 de diciembre de 2026
+
+El Control Tower local incorpora seis vistas operativas. El flujo manual de n8n pasó una prueba de cuatro lecturas para detectar atrasos, evitar avisos duplicados y registrar su resolución. La prueba de decisión OC-009 contrastó cuatro escenarios de demanda web con existencias y una compra atrasada. [Resultados y alcance](AI_Agents/OC-009-decision-conjunta.md).
+
+## Línea base histórica — 2 de diciembre de 2026
 
 | Componente | Estado | Alcance confirmado |
 |---|---|---|
@@ -53,7 +57,7 @@ La apertura es una fotografía al corte indicado. No debe confundirse con recons
 - Power Query: reconstrucción, trazabilidad y controles de inventario.
 - Power BI: modelo semántico, DAX y Control Tower.
 - Python: generación, validación o análisis cuando aporte valor.
-- n8n: automatización futura.
+- n8n: piloto local de reportes y seguimiento de incidencias.
 - Agentes IA: análisis y recomendaciones con evidencia y supervisión humana.
 - GitHub: documentación, versionamiento, pruebas y cambios revisables.
 
@@ -89,7 +93,7 @@ Este repositorio es público. Solo deben publicarse documentación técnica depu
 
 La capa pública de datos debe excluir costos unitarios, CPPM y valor total de inventario. Los archivos de trabajo completos se conservan fuera del repositorio público. Antes de cada publicación se debe revisar el contenido y el historial Git; borrar un archivo en un commit posterior no elimina su exposición histórica.
 
-## Próximos hitos
+## Hitos previstos en la línea base del 2 de diciembre
 
 1. Cerrar GITHUB-001: completar revisión documental, validación técnica del PR y aprobación humana de la publicación.
 2. Definir contenido definitivo de INVENTORY OVERVIEW y después completar conciliación KPI/revisión visual de PBI-004.

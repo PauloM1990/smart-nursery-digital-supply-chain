@@ -151,3 +151,8 @@ El repositorio público solo puede contener documentación depurada, código sin
 | 1.2 | 01-12-2026 | Identidad principal Supply Chain Control+; Smart Nursery como caso demostrativo; incorporación explícita de Data Architecture & Business Logic |
 | 1.3 | 02-12-2026 | Corrección de los conteos del modelo v1.5 según las hojas Relaciones y ReglasNegocio; sincronización de fecha de actualización |
 
+
+
+## Actualización del 5 de diciembre de 2026
+
+La actualización posterior a esta línea base incorpora seis vistas operativas de Power BI, un piloto manual de n8n y una prueba de decisión conjunta sobre la OC-009. [Ver prueba, resultados y alcance](AI_Agents/OC-009-decision-conjunta.md).
