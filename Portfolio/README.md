@@ -48,3 +48,15 @@ La IA apoyó el desarrollo. La lógica operativa proviene de decisiones del supe
 5. Elegir la evidencia de cierre. Un despacho se verifica con su salida; una entrega al cliente necesita una confirmación posterior.
 
 [Detalle de la prueba de compras](../AI_Agents/OC-009-decision-conjunta.md) · [Prueba unitaria](../AI_Agents/test_oc009.py) · [Política de publicación y uso](../README.md#licencia-y-uso)
+
+## Seguridad y permisos
+
+La prueba descargable calcula recomendaciones con datos sintéticos en el equipo de quien la ejecuta. No requiere credenciales ni conexión al vivero. Una copia se puede editar. Los cambios en esa copia no se trasladan al proyecto de origen. La redistribución y el uso de marca se rigen por la política del repositorio.
+
+| Situación | Control del piloto o condición para operar |
+|---|---|
+| Compartir el caso | El ejemplo público contiene reglas y cantidades de prueba. Los libros maestros, historiales de decisiones, credenciales y rutas de trabajo quedan fuera del ejemplo. Un archivo de Power BI puede contener datos importados incluso si están ocultos en pantalla. |
+| Un agente recomienda una compra o un cambio de promesa | El supervisor acepta, corrige o descarta la recomendación. Registrar su nombre en una prueba permite seguir la decisión. Para operar con varias personas hace falta verificar su identidad y autorizar el rol que puede aprobar. |
+| Llega una planilla o un pedido externo | Para integrarlo en producción, validar campos, tipos, cantidades e identificadores, tratar notas como datos y bloquear fórmulas inesperadas. Un comentario de un pedido nunca concede permiso para contactar clientes o modificar stock. |
+| Conectar n8n a una red | El servicio de prueba está pensado para uso local. Antes de exponerlo, exigir autenticación, conexión cifrada, permisos mínimos por integración y protección de credenciales. Mantener separadas las cuentas que consultan de las que pueden registrar movimientos. |
+| Se reintenta un despacho | La prueba WEB-005 verifica el reintento sin avisos duplicados y exige evidencia para el cierre. En operación conviene además respaldar y probar la recuperación del registro de decisiones, con acceso limitado y un plazo de conservación. |
