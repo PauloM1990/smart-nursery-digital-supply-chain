@@ -1,8 +1,29 @@
-# Supply Chain Control+ | Analítica de inventario y Power BI
+# Supply Chain Control+ | Gestión, analítica e inteligencia de Supply Chain
 
-¿Cómo comprobar cuánto stock había al cierre y rastrear los movimientos que explican ese saldo?
+Supply Chain Control+ es un prototipo técnico de apoyo a decisiones de compras, inventario, ventas y distribución, inspirado en la experiencia operacional de Vivero Rincón Verde. Su propósito es conectar datos, procesos y reglas de negocio con indicadores trazables, recomendaciones fundamentadas y revisión humana.
 
-Para el caso demostrativo de un vivero, reconstruí **120 movimientos de 100 SKU** y concilié **118 posiciones de inventario de apertura**. El modelo de datos, los libros de Excel y el tablero de Power BI permiten explorar el resultado. Los datos y los importes son sintéticos.
+La primera demostración pública de inventario reconstruye **120 movimientos de 100 SKU** y concilia **118 posiciones de apertura**. El desarrollo local amplía el análisis a compras, pedidos, reservas, despachos, ventas y conteos. Los datos e importes publicados son sintéticos o de ejemplo; no representan resultados de una implementación productiva.
+
+## Explorar el proyecto
+
+- **[Descargar el Control Tower de apertura](Power_BI/Control_Tower_Power_BI.zip)** · [Instrucciones de apertura](Power_BI/README.md).
+- **[Arquitectura y modelo de datos](Data_Model/01_Data_Architecture_Business_Logic.md)** · [Diagrama de relaciones](Data_Model/02_Entity_Relationship_Diagram.md).
+- **[Demostración de decisión supervisada en Python](https://github.com/PauloM1990/smart-nursery-digital-supply-chain/blob/avance/control-tower-decision-oc009/Portfolio/README.md)** · [Escenarios OC-009](https://github.com/PauloM1990/smart-nursery-digital-supply-chain/blob/avance/control-tower-decision-oc009/AI_Agents/OC-009-decision-conjunta.md) · [Prueba unitaria](https://github.com/PauloM1990/smart-nursery-digital-supply-chain/blob/avance/control-tower-decision-oc009/AI_Agents/test_oc009.py).
+- **[Prueba de despacho WEB-005](https://github.com/PauloM1990/smart-nursery-digital-supply-chain/blob/avance/control-tower-decision-oc009/Testing/WEB-005-ciclo-de-despacho.md)**: evidencia local del flujo de atención y cierre.
+
+Los enlaces a OC-009 y WEB-005 apuntan a la rama pública de avances `avance/control-tower-decision-oc009` (PR #3); los libros y el tablero de apertura están en la rama de entregables (PR #4). No se presenta la demostración de apertura como el tablero completo de seis vistas.
+
+## Avances documentados al 6 de diciembre de 2026
+
+| Componente | Alcance |
+|---|---|
+| Modelo de datos, Excel y Power Query | Libros sintéticos publicados; reconstrucción, trazabilidad y controles de apertura. |
+| Power BI | Tablero de apertura descargable; seis vistas operativas documentadas en pruebas locales. La actualización en otro equipo requiere configurar y validar las fuentes. |
+| Python e IA | Tres especialidades (Compras, Inventario y Distribución) implementadas mediante reglas deterministas con apoyo de IA; la prueba pública OC-009 permite explorar cuatro escenarios de demanda. No implica agentes autónomos ni conexión a un servicio de IA. |
+| n8n y SQLite | Pilotos locales manuales de valorización con revisión aprobada, recuperación de historial y seguimiento de incidencias sin avisos duplicados. No se acredita despliegue productivo. |
+| Despacho WEB-005 | Prueba local: una fecha por sí sola no cerró el caso; la guía, salida física y liberación de reserva permitieron confirmar el despacho. El indicador pasó de cuatro a tres pendientes entre dos cortes. |
+
+## Inventario de apertura
 
 [![Tablero de inventario de apertura con 118 posiciones, 100 SKU y 100 lotes con stock](Power_BI/Inventario_Apertura.png)](Power_BI/Inventario_Apertura.png)
 
@@ -72,8 +93,8 @@ La apertura es una fotografía al corte indicado. No debe confundirse con recons
 - Power Query: reconstrucción, trazabilidad y controles de inventario.
 - Power BI: modelo semántico, DAX y Control Tower.
 - Python: generación, validación o análisis cuando aporte valor.
-- n8n: automatización futura.
-- Agentes IA: análisis y recomendaciones con evidencia y supervisión humana.
+- n8n: pilotos locales de automatización y seguimiento; despliegue productivo pendiente.
+- Especialistas Python desarrollados con apoyo de IA: análisis por reglas deterministas, recomendaciones con evidencia y supervisión humana.
 - GitHub: documentación, versionamiento, pruebas y cambios revisables.
 
 ## Estructura del repositorio
