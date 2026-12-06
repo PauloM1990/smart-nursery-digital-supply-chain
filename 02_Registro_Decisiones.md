@@ -2,7 +2,7 @@
 
 **Proyecto:** Supply Chain Control+  
 **Caso demostrativo:** Smart Nursery Digital Supply Chain  
-**Versión:** 1.2  
+**Versión:** 1.3  
 **Estado:** Vigente
 
 Este documento registra decisiones relevantes, sus motivos e impacto. Las decisiones originales DEC-001 a DEC-007 se conservan.
@@ -75,6 +75,18 @@ Este documento registra decisiones relevantes, sus motivos e impacto. Las decisi
 - **Justificación:** El nombre principal representa una iniciativa de arquitectura y transformación de Supply Chain reutilizable; Smart Nursery identifica el contexto concreto donde se diseña y valida la solución.
 - **Impacto:** Actualizar README, Master Plan y documentación técnica para presentar Data Architecture & Business Logic, Excel Data Model, Inventory & Valuation, Power BI Control Tower, Automation & AI Agents y Engineering & Governance como pilares explícitos.
 - **Relación:** DEC-001, DEC-003, DEC-006 y DEC-008.
+
+### DEC-010 — Idempotencia preventiva diferida
+- **Fecha:** 04-12-2026
+- **Estado:** Aprobada por el responsable del proyecto.
+- **Decisión:** Para el MVP aceptar detección y exclusión analítica de duplicados; implementar prevención en la futura ingesta.
+- **Justificación e impacto:** Escenario sintético controlado; no elimina el requisito productivo. Alternativa diferida: prevención transaccional inmediata. Relación: DEC-005.
+
+### DEC-011 — Bloqueo transaccional diferido
+- **Fecha:** 04-12-2026
+- **Estado:** Aprobada por el responsable del proyecto.
+- **Decisión:** Aceptar validación analítica en MVP; implementar bloqueo en futura captura operacional.
+- **Justificación e impacto:** Separar demostración y operación productiva. Alternativa diferida: bloqueo inmediato. Relación: DEC-004 y DEC-005.
 
 ## Formato para nuevas decisiones
 

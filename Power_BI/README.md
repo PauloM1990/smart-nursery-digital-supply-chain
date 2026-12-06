@@ -34,3 +34,7 @@ El proyecto conserva las consultas originales del Escritorio. Para actualizar lo
 Las versiones de Excel publicadas en el repositorio son posteriores. Sustituir una fuente requiere validar sus tablas y volver a conciliar los indicadores.
 
 Versión del proyecto guardada el 6 de diciembre de 2026.
+
+## Verificación de la apertura sintética
+
+PBI-004 registró la revisión visual y la conciliación de indicadores contra INV-003 v2.2. Los gráficos distinguen UN, kg y L. El resumen y el detalle tienen desactivado el total general. PBI-AUTO-001 verificó la estructura PBIP y estableció una línea base para comparar el modelo semántico y el informe.
