@@ -10,6 +10,7 @@ Supply Chain Control+ es un proyecto de arquitectura y transformaciÃ³n de Supply
 
 Los tres libros contienen datos sintéticos. Los importes ilustran el funcionamiento del modelo. Descarga los archivos desde sus enlaces en GitHub.
 
+- [Descargar Control Tower para Power BI Desktop (ZIP)](Power_BI/Control_Tower_Power_BI.zip) · [Instrucciones de apertura](Power_BI/README.md)
 - [Modelo de datos aprobado v1.5](Excel/Modelo_de_Datos_Aprobado_v1.5.xlsx)
 - [INV-002 · Reconstrucción de inventario v1.7](Excel/Supply_Chain_Control_Plus_INV-002_Reconstruccion_Inventario_v1.7.xlsx)
 - [INV-003 · Saldo de apertura v2.2](Excel/Supply_Chain_Control_Plus_INV-003_Saldo_de_Apertura_v2.2_ACTUALIZADO.xlsx)
