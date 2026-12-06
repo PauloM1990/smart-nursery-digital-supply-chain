@@ -1,8 +1,12 @@
 # Supply Chain Control+ | Compras, inventario, ventas y despachos
 
-**[Descargar el Power BI de seis páginas](Power_BI/Control_Tower_Power_BI.zip)** · [Instrucciones y descripción de las páginas](Power_BI/README.md)
+Supply Chain Control+ conecta compras, inventario, ventas y despachos en un caso demostrativo de un vivero. El tablero de Power BI permite explorar seis vistas con datos sintéticos. El caso OC-009 muestra cómo usar el stock disponible, las reservas y las fechas de las órdenes de compra para decidir si se puede comprometer una entrega.
 
-El caso de un vivero permite seguir una orden de compra, revisar existencias al cierre de noviembre, detectar faltantes y contrastar las ventas con los pedidos despachados. La demostración incluye los datos sintéticos en el modelo. Extrae el ZIP, abre el archivo PBIP en Power BI Desktop y pulsa **Actualizar**.
+**[Explorar el tablero de seis páginas (ZIP)](Power_BI/Control_Tower_Power_BI.zip)** · **[Probar la decisión OC-009](https://github.com/PauloM1990/smart-nursery-digital-supply-chain/blob/avance/control-tower-decision-oc009/Portfolio/README.md#probar-la-regla-pública)**
+
+## Qué puedes probar
+
+**Power BI.** Extrae todo el ZIP, abre el archivo PBIP en Power BI Desktop y pulsa **Actualizar**. El modelo incorpora sus datos de ejemplo. [Guía de apertura y navegación](Power_BI/README.md).
 
 | Página | Qué permite revisar |
 |---|---|
@@ -12,6 +16,17 @@ El caso de un vivero permite seguir una orden de compra, revisar existencias al 
 | Alertas de stock | SKU sin stock o con saldo crítico, con desglose por categoría. |
 | Ventas de tienda | Tickets, venta neta del período y del día anterior, y ventas por categoría. |
 | Exactitud de inventario | Conteos, porcentaje de exactitud y posiciones por recontar, con detalle de lote y ubicación. |
+
+**Python · OC-009.** Ante un pedido de 120 L y una disponibilidad de 115,52 L, el evaluador calcula un faltante de 4,48 L. Recomienda priorizar el recuento y revisar una entrega parcial o alternativa antes de comprometer el despacho. Inventario aporta el saldo, Distribución revisa los compromisos y Compras evalúa la orden vencida. La decisión final corresponde al supervisor. [Ver los cuatro escenarios](https://github.com/PauloM1990/smart-nursery-digital-supply-chain/blob/avance/control-tower-decision-oc009/AI_Agents/OC-009-decision-conjunta.md) · [Abrir la prueba pública](https://github.com/PauloM1990/smart-nursery-digital-supply-chain/blob/avance/control-tower-decision-oc009/AI_Agents/test_oc009.py).
+
+## Arquitectura y estado al 6 de diciembre de 2026
+
+| Componente | Qué se construyó | Evidencia disponible |
+|---|---|---|
+| Excel y Power Query | Modelo relacional, reconstrucción de movimientos y conciliación de apertura | Tres libros públicos, con 17, 34 y 19 hojas |
+| Power BI | Tablero operativo de seis páginas e informe complementario de apertura | Ambos proyectos descargables. Solo el de apertura requiere configurar rutas de Excel para actualizar en otro equipo |
+| Python y SQLite | Reglas de Compras, Inventario y Distribución con revisión humana | Evaluador OC-009 y prueba públicos. Los especialistas completos y la memoria de revisión se probaron localmente |
+| Valorización y n8n | Piloto local de valorización con recálculo aprobado, dos flujos manuales y prueba de recuperación | [Adenda de continuidad v2.2](Documentation/Continuidad_v2.2.docx) |
 
 ### Inventario de apertura
 
@@ -51,7 +66,9 @@ Construir una solución técnica reproducible que demuestre cómo una arquitectu
 5. **Automation & AI Agents:** automatización y agentes especializados con permisos y supervisión humana.
 6. **Engineering & Governance:** GitHub, versionamiento, pruebas, documentación y decisiones.
 
-## Línea base histórica — 2 de diciembre de 2026
+<details>
+<summary>Línea base histórica del 2 de diciembre de 2026</summary>
+
 
 | Componente | Estado | Alcance confirmado |
 |---|---|---|
@@ -64,6 +81,8 @@ Construir una solución técnica reproducible que demuestre cómo una arquitectu
 | Motor CPPM cronológico | No implementado | Hay cinco escenarios técnicos aislados, no un motor operativo completo |
 | Agentes IA | Arquitectura definida | Agentes aún no desplegados |
 | n8n | Pendiente | Se incorporará tras definir contratos de ejecución de agentes |
+
+</details>
 
 ## Data Architecture & Business Logic
 
@@ -78,16 +97,6 @@ El trabajo incluye claves, relaciones, granularidad, diccionario de datos, regla
 INV-003 consolida 100 SKU, 100 lotes técnicos, 120 movimientos fuente y 118 posiciones de apertura. Las cantidades y valorizaciones corresponden exclusivamente a un escenario sintético de demostración; los importes de los tres libros publicados corresponden al caso sintético.
 
 La apertura es una fotografía al corte indicado. No debe confundirse con reconstrucción cronológica de períodos posteriores ni con el motor CPPM completo. La política de recuperabilidad del IVA y la incorporación de costos indirectos permanecen pendientes.
-
-## Arquitectura y herramientas
-
-- Excel: primera materialización estructurada del modelo.
-- Power Query: reconstrucción, trazabilidad y controles de inventario.
-- Power BI: modelo semántico, DAX y Control Tower.
-- Python: generación, validación o análisis cuando aporte valor.
-- n8n: automatización futura.
-- Agentes IA: análisis y recomendaciones con evidencia y supervisión humana.
-- GitHub: documentación, versionamiento, pruebas y cambios revisables.
 
 ## Estructura del repositorio
 
