@@ -1,16 +1,29 @@
-# Supply Chain Control+ | Analítica de inventario y Power BI
+# Supply Chain Control+ | Compras, inventario, ventas y despachos
 
-¿Cómo comprobar cuánto stock había al cierre y rastrear los movimientos que explican ese saldo?
+**[Descargar el Power BI de seis páginas](Power_BI/Control_Tower_Power_BI.zip)** · [Instrucciones y descripción de las páginas](Power_BI/README.md)
 
-Para el caso demostrativo de un vivero, reconstruí **120 movimientos de 100 SKU** y concilié **118 posiciones de inventario de apertura**. El modelo de datos, los libros de Excel y el tablero de Power BI permiten explorar el resultado. Los datos y los importes son sintéticos.
+El caso de un vivero permite seguir una orden de compra, revisar existencias al cierre de noviembre, detectar faltantes y contrastar las ventas con los pedidos despachados. La demostración incluye los datos sintéticos en el modelo. Extrae el ZIP, abre el archivo PBIP en Power BI Desktop y pulsa **Actualizar**.
 
-[![Tablero de inventario de apertura con 118 posiciones, 100 SKU y 100 lotes con stock](Power_BI/Inventario_Apertura.png)](Power_BI/Inventario_Apertura.png)
+| Página | Qué permite revisar |
+|---|---|
+| Compras | Órdenes emitidas, pendientes de recibir y vencidas, con fecha prometida y saldo por proveedor. |
+| Despachos web | Pedidos ingresados, despachados y por despachar, con su situación de entrega. |
+| Inventario al 30 de noviembre | Existencias por SKU y ubicación, posiciones y valor físico en pesos por estado. |
+| Alertas de stock | SKU sin stock o con saldo crítico, con desglose por categoría. |
+| Ventas de tienda | Tickets, venta neta del período y del día anterior, y ventas por categoría. |
+| Exactitud de inventario | Conteos, porcentaje de exactitud y posiciones por recontar, con detalle de lote y ubicación. |
 
-**[Descargar el tablero de Power BI](Power_BI/Control_Tower_Power_BI.zip)** · [Cómo abrirlo](Power_BI/README.md) · [Ver el diagrama del modelo de datos](Data_Model/02_Entity_Relationship_Diagram.md)
+### Inventario de apertura
+
+El informe complementario de apertura reconstruye 120 movimientos de 100 SKU y concilia 118 posiciones. [Descargar inventario de apertura (una página)](Power_BI/Inventario_de_Apertura.zip).
+
+[![Inventario de apertura con 118 posiciones, 100 SKU y 100 lotes](Power_BI/Inventario_Apertura.png)](Power_BI/Inventario_Apertura.png)
+
+[Ver el diagrama del modelo de datos](Data_Model/02_Entity_Relationship_Diagram.md)
 
 ## Archivos del caso demostrativo
 
-Los tres libros contienen datos sintéticos. Los importes ilustran el funcionamiento del modelo. Descarga los archivos desde sus enlaces en GitHub.
+Los tres libros contienen datos sintéticos y conservan las 17, 34 y 19 hojas de sus fuentes, respectivamente. Los importes ilustran el funcionamiento del modelo. Descarga los archivos desde sus enlaces en GitHub.
 
 - [Descargar Control Tower para Power BI Desktop (ZIP)](Power_BI/Control_Tower_Power_BI.zip) · [Instrucciones de apertura](Power_BI/README.md)
 - [Modelo de datos aprobado v1.5](Excel/Modelo_de_Datos_Aprobado_v1.5.xlsx)
@@ -23,7 +36,7 @@ Los tres libros contienen datos sintéticos. Los importes ilustran el funcionami
 - [Framework de agentes de IA v0.1](AI_Agents/Framework_v0.1.docx)
 - [Registro de transición de identidad v1.0](Documentation/Registro_Transicion_v1.0.docx)
 
-La adenda v2.2 del 4 de diciembre documenta el cierre de PBI-004 y la conciliación de KPI con INV-003 v2.2. La misma adenda documenta un piloto local de valorización y dos flujos manuales de n8n. Para actualizar las consultas del tablero en otro equipo hay que configurar los archivos de origen. La tabla del 2 de diciembre conserva la línea base anterior.
+La adenda v2.2 del 4 de diciembre documenta el cierre de PBI-004 y la conciliación de KPI con INV-003 v2.2. La misma adenda documenta un piloto local de valorización y dos flujos manuales de n8n. Para actualizar las consultas del informe de apertura en otro equipo hay que configurar los archivos de origen. La tabla del 2 de diciembre conserva la línea base anterior.
 
 ## Objetivo
 

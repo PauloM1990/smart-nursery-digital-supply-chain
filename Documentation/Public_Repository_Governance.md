@@ -74,4 +74,6 @@ The project owner authorized publication of the following demonstration workbook
 
 ## Approved Power BI demonstration
 
-The owner confirmed that the desktop Power BI project uses synthetic data and approved its publication on 2026-12-06. The downloadable project in Power_BI/Control_Tower_Power_BI.zip contains the report, semantic model and its imported demonstration data. SHA-256: 1fe32dbdde8719982bd6d95c0c0421348d8892bc4b1bb20432a6833691fdcbdb.
+The owner confirmed that the desktop Power BI project uses synthetic data and approved its publication on 2026-12-06. The downloadable project in Power_BI/Inventario_de_Apertura.zip contains the report, semantic model and its imported demonstration data. SHA-256: 1fe32dbdde8719982bd6d95c0c0421348d8892bc4b1bb20432a6833691fdcbdb.
+
+The six-page November public demonstration is distributed at Power_BI/Control_Tower_Power_BI.zip. It uses embedded demonstration data. Its SHA-256 is 058d9c10cdebebd3042b80923c24a3590fd4ae187616d855913da04a0742aea9.
