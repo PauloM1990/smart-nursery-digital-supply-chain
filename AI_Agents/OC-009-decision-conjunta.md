@@ -1,6 +1,6 @@
 # Decisión conjunta sobre una orden de compra atrasada
 
-**Prueba local · 5 de diciembre de 2026.** Datos sintéticos del vivero al cierre del 30 de noviembre. La pregunta de evaluación fue si una promesa de despacho cambia la prioridad de una compra atrasada.
+**Prueba local · 5 de diciembre de 2026.** Corte de prueba del 30 de noviembre con identificadores y cantidades preparados para proteger la información del vivero. La pregunta de evaluación fue si una promesa de despacho cambia la prioridad de una compra atrasada.
 
 ## Evidencia que recibe cada especialidad
 
