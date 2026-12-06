@@ -1,6 +1,8 @@
 # Supply Chain Control+ | Compras, inventario, ventas y despachos
 
-Supply Chain Control+ conecta compras, inventario, ventas y despachos en un caso demostrativo de un vivero. El tablero de Power BI permite explorar seis vistas con datos sintéticos. El caso OC-009 muestra cómo usar el stock disponible, las reservas y las fechas de las órdenes de compra para decidir si se puede comprometer una entrega.
+Supply Chain Control+ es un proyecto de arquitectura de datos y transformación de la cadena de suministro para el caso demostrativo del Vivero Rincón Verde. Integra el modelado de datos de compras, inventario, ventas y despachos en un tablero de Power BI con seis vistas y datos sintéticos.
+
+El caso OC-009 muestra cómo usar el stock disponible, las reservas y las fechas de las órdenes de compra para decidir si se puede comprometer una entrega.
 
 **[Explorar el tablero de seis páginas (ZIP)](Power_BI/Control_Tower_Power_BI.zip)** · **[Probar la decisión OC-009](https://github.com/PauloM1990/smart-nursery-digital-supply-chain/blob/avance/control-tower-decision-oc009/Portfolio/README.md#probar-la-regla-pública)**
 
