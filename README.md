@@ -1,27 +1,27 @@
-# Supply Chain Control+ | Data Architecture, Intelligence & Automation
+# Supply Chain Control+ | Analítica de inventario y Power BI
 
-**Caso demostrativo:** Smart Nursery Digital Supply Chain
+¿Cómo comprobar cuánto stock había al cierre y rastrear los movimientos que explican ese saldo?
 
-Supply Chain Control+ es un proyecto de arquitectura y transformación de Supply Chain que integra modelado de datos, lógica de negocio, inventario, valorización, analítica, automatización y agentes de IA. Smart Nursery es el caso demostrativo utilizado para diseñar y probar la solución.
+Para el caso demostrativo de un vivero, reconstruí **120 movimientos de 100 SKU** y concilié **118 posiciones de inventario de apertura**. El modelo de datos, los libros de Excel y el tablero de Power BI permiten explorar el resultado. Los datos y los importes son sintéticos.
 
-> **Transparencia:** los datos, movimientos, costos, valores y resultados del escenario Vivero Rincón Verde son sintéticos. No representan una operación ni resultados financieros de una empresa real.
+**[Descargar el tablero de Power BI](Power_BI/Control_Tower_Power_BI.zip)** · [Cómo abrirlo](Power_BI/README.md) · [Ver el diagrama del modelo de datos](Data_Model/02_Entity_Relationship_Diagram.md)
 
 ## Archivos del caso demostrativo
 
-Los tres libros contienen datos sint�ticos. Los importes ilustran el funcionamiento del modelo. Descarga los archivos desde sus enlaces en GitHub.
+Los tres libros contienen datos sintéticos. Los importes ilustran el funcionamiento del modelo. Descarga los archivos desde sus enlaces en GitHub.
 
-- [Descargar Control Tower para Power BI Desktop (ZIP)](Power_BI/Control_Tower_Power_BI.zip) � [Instrucciones de apertura](Power_BI/README.md)
+- [Descargar Control Tower para Power BI Desktop (ZIP)](Power_BI/Control_Tower_Power_BI.zip) · [Instrucciones de apertura](Power_BI/README.md)
 - [Modelo de datos aprobado v1.5](Excel/Modelo_de_Datos_Aprobado_v1.5.xlsx)
-- [INV-002 � Reconstrucci�n de inventario v1.7](Excel/Supply_Chain_Control_Plus_INV-002_Reconstruccion_Inventario_v1.7.xlsx)
-- [INV-003 � Saldo de apertura v2.2](Excel/Supply_Chain_Control_Plus_INV-003_Saldo_de_Apertura_v2.2_ACTUALIZADO.xlsx)
-- [DM-INV-001 � Especificaci�n de inventario y valorizaci�n v1.2](Documentation/DM-INV-001_v1.2.docx)
+- [INV-002 · Reconstrucción de inventario v1.7](Excel/Supply_Chain_Control_Plus_INV-002_Reconstruccion_Inventario_v1.7.xlsx)
+- [INV-003 · Saldo de apertura v2.2](Excel/Supply_Chain_Control_Plus_INV-003_Saldo_de_Apertura_v2.2_ACTUALIZADO.xlsx)
+- [DM-INV-001 · Especificación de inventario y valorización v1.2](Documentation/DM-INV-001_v1.2.docx)
 - [Plan Maestro v2.0](Documentation/Plan_Maestro_v2.0.docx)
 - [Adenda de continuidad v2.1](Documentation/Continuidad_v2.1.docx)
 - [Adenda de continuidad v2.2](Documentation/Continuidad_v2.2.docx)
 - [Framework de agentes de IA v0.1](AI_Agents/Framework_v0.1.docx)
-- [Registro de transici�n de identidad v1.0](Documentation/Registro_Transicion_v1.0.docx)
+- [Registro de transición de identidad v1.0](Documentation/Registro_Transicion_v1.0.docx)
 
-La adenda v2.2 del 4 de diciembre documenta el cierre de PBI-004 y la conciliaci�n de KPI con INV-003 v2.2. La tabla de estado del 2 de diciembre conserva la l�nea base anterior.
+La adenda v2.2 del 4 de diciembre documenta el cierre de PBI-004 y la conciliación de KPI con INV-003 v2.2. La misma adenda documenta un piloto local de valorización y dos flujos manuales de n8n. Para actualizar las consultas del tablero en otro equipo hay que configurar los archivos de origen. La tabla del 2 de diciembre conserva la línea base anterior.
 
 ## Objetivo
 
@@ -36,7 +36,7 @@ Construir una solución técnica reproducible que demuestre cómo una arquitectu
 5. **Automation & AI Agents:** automatización y agentes especializados con permisos y supervisión humana.
 6. **Engineering & Governance:** GitHub, versionamiento, pruebas, documentación y decisiones.
 
-## Estado del proyecto — 2 de diciembre de 2026
+## Línea base histórica — 2 de diciembre de 2026
 
 | Componente | Estado | Alcance confirmado |
 |---|---|---|
@@ -60,7 +60,7 @@ El trabajo incluye claves, relaciones, granularidad, diccionario de datos, regla
 
 ## Alcance de inventario y valorización
 
-INV-003 consolida 100 SKU, 100 lotes técnicos, 120 movimientos fuente y 118 posiciones de apertura. Las cantidades y valorizaciones corresponden exclusivamente a un escenario sintético de demostración; los importes detallados se mantienen fuera de este repositorio público.
+INV-003 consolida 100 SKU, 100 lotes técnicos, 120 movimientos fuente y 118 posiciones de apertura. Las cantidades y valorizaciones corresponden exclusivamente a un escenario sintético de demostración; los importes de los tres libros publicados corresponden al caso sintético.
 
 La apertura es una fotografía al corte indicado. No debe confundirse con reconstrucción cronológica de períodos posteriores ni con el motor CPPM completo. La política de recuperabilidad del IVA y la incorporación de costos indirectos permanecen pendientes.
 
@@ -104,9 +104,9 @@ Las carpetas que contienen únicamente un README de orientación no acreditan qu
 
 Este repositorio es público. Solo deben publicarse documentación técnica depurada, código sin secretos y datasets sintéticos preparados para demostración. No publicar libros maestros internos, costos unitarios, detalle CPPM, valor total de inventario, datos personales, información de proveedores/clientes, credenciales, tokens, claves API, conexiones ni evidencias que los expongan. La documentación pública debe limitarse a resultados agregados no sensibles y a datos sintéticos depurados.
 
-La capa pública de datos debe excluir costos unitarios, CPPM y valor total de inventario. Los archivos de trabajo completos se conservan fuera del repositorio público. Antes de cada publicación se debe revisar el contenido y el historial Git; borrar un archivo en un commit posterior no elimina su exposición histórica.
+Los tres libros y el proyecto de Power BI enlazados arriba cuentan con autorización específica para publicar sus datos sintéticos. Para otros archivos, la capa pública de datos debe excluir costos unitarios, CPPM y valor total de inventario. Los archivos de trabajo completos se conservan fuera del repositorio público. Antes de cada publicación se debe revisar el contenido y el historial Git; borrar un archivo en un commit posterior no elimina su exposición histórica.
 
-## Próximos hitos
+## Hitos previstos en la línea base del 2 de diciembre
 
 1. Cerrar GITHUB-001: completar revisión documental, validación técnica del PR y aprobación humana de la publicación.
 2. Definir contenido definitivo de INVENTORY OVERVIEW y después completar conciliación KPI/revisión visual de PBI-004.
