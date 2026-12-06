@@ -1,5 +1,4 @@
-# Data Model
+# Arquitectura del modelo
 
-Diseño y documentación del modelo de datos de Smart Nursery – Digital Supply Chain.
-
-Esta carpeta contiene entidades, relaciones, claves, diccionario de datos, reglas de negocio y diagramas del modelo de datos.
+- [Entidades, granularidad y reglas de negocio](01_Data_Architecture_Business_Logic.md)
+- [Diagrama de relaciones](02_Entity_Relationship_Diagram.md)

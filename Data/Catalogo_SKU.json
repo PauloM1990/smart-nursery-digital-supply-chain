@@ -1,0 +1,502 @@
+[
+  {
+    "SKU": "SKU-001",
+    "Producto": "Monstera – Maceta 14 cm",
+    "Categoría": "Plantas de interior"
+  },
+  {
+    "SKU": "SKU-002",
+    "Producto": "Monstera – Maceta 20 cm",
+    "Categoría": "Plantas de interior"
+  },
+  {
+    "SKU": "SKU-003",
+    "Producto": "Potus – Maceta 12 cm",
+    "Categoría": "Plantas de interior"
+  },
+  {
+    "SKU": "SKU-004",
+    "Producto": "Potus – Maceta 17 cm",
+    "Categoría": "Plantas de interior"
+  },
+  {
+    "SKU": "SKU-005",
+    "Producto": "Lengua de suegra – Maceta 14 cm",
+    "Categoría": "Plantas de interior"
+  },
+  {
+    "SKU": "SKU-006",
+    "Producto": "Lengua de suegra – Maceta 20 cm",
+    "Categoría": "Plantas de interior"
+  },
+  {
+    "SKU": "SKU-007",
+    "Producto": "Zamioculca – Maceta 14 cm",
+    "Categoría": "Plantas de interior"
+  },
+  {
+    "SKU": "SKU-008",
+    "Producto": "Zamioculca – Maceta 18 cm",
+    "Categoría": "Plantas de interior"
+  },
+  {
+    "SKU": "SKU-009",
+    "Producto": "Ficus elastica – Maceta 17 cm",
+    "Categoría": "Plantas de interior"
+  },
+  {
+    "SKU": "SKU-010",
+    "Producto": "Ficus elastica – Maceta 24 cm",
+    "Categoría": "Plantas de interior"
+  },
+  {
+    "SKU": "SKU-011",
+    "Producto": "Cuna de Moisés – Maceta 14 cm",
+    "Categoría": "Plantas de interior"
+  },
+  {
+    "SKU": "SKU-012",
+    "Producto": "Cuna de Moisés – Maceta 18 cm",
+    "Categoría": "Plantas de interior"
+  },
+  {
+    "SKU": "SKU-013",
+    "Producto": "Drácena marginata – Maceta 17 cm",
+    "Categoría": "Plantas de interior"
+  },
+  {
+    "SKU": "SKU-014",
+    "Producto": "Drácena marginata – Maceta 24 cm",
+    "Categoría": "Plantas de interior"
+  },
+  {
+    "SKU": "SKU-015",
+    "Producto": "Cinta – Maceta 12 cm",
+    "Categoría": "Plantas de interior"
+  },
+  {
+    "SKU": "SKU-016",
+    "Producto": "Cinta – Maceta 16 cm",
+    "Categoría": "Plantas de interior"
+  },
+  {
+    "SKU": "SKU-017",
+    "Producto": "Calatea orbifolia – Maceta 14 cm",
+    "Categoría": "Plantas de interior"
+  },
+  {
+    "SKU": "SKU-018",
+    "Producto": "Calatea orbifolia – Maceta 18 cm",
+    "Categoría": "Plantas de interior"
+  },
+  {
+    "SKU": "SKU-019",
+    "Producto": "Aloe vera – Maceta 14 cm",
+    "Categoría": "Plantas de interior"
+  },
+  {
+    "SKU": "SKU-020",
+    "Producto": "Aloe vera – Maceta 18 cm",
+    "Categoría": "Plantas de interior"
+  },
+  {
+    "SKU": "SKU-021",
+    "Producto": "Lavanda inglesa – Maceta 14 cm",
+    "Categoría": "Plantas ornamentales de exterior"
+  },
+  {
+    "SKU": "SKU-022",
+    "Producto": "Lavanda inglesa – Maceta 20 cm",
+    "Categoría": "Plantas ornamentales de exterior"
+  },
+  {
+    "SKU": "SKU-023",
+    "Producto": "Agapanto – Maceta 17 cm",
+    "Categoría": "Plantas ornamentales de exterior"
+  },
+  {
+    "SKU": "SKU-024",
+    "Producto": "Agapanto – Maceta 25 cm",
+    "Categoría": "Plantas ornamentales de exterior"
+  },
+  {
+    "SKU": "SKU-025",
+    "Producto": "Hortensia – Maceta 17 cm",
+    "Categoría": "Plantas ornamentales de exterior"
+  },
+  {
+    "SKU": "SKU-026",
+    "Producto": "Hortensia – Maceta 24 cm",
+    "Categoría": "Plantas ornamentales de exterior"
+  },
+  {
+    "SKU": "SKU-027",
+    "Producto": "Azalea japonesa – Maceta 17 cm",
+    "Categoría": "Plantas ornamentales de exterior"
+  },
+  {
+    "SKU": "SKU-028",
+    "Producto": "Azalea japonesa – Maceta 22 cm",
+    "Categoría": "Plantas ornamentales de exterior"
+  },
+  {
+    "SKU": "SKU-029",
+    "Producto": "Jazmín – Maceta 17 cm",
+    "Categoría": "Plantas ornamentales de exterior"
+  },
+  {
+    "SKU": "SKU-030",
+    "Producto": "Bugambilia – Maceta 20 cm",
+    "Categoría": "Plantas ornamentales de exterior"
+  },
+  {
+    "SKU": "SKU-031",
+    "Producto": "Geranio – Maceta 14 cm",
+    "Categoría": "Plantas ornamentales de exterior"
+  },
+  {
+    "SKU": "SKU-032",
+    "Producto": "Gazania – Maceta 12 cm",
+    "Categoría": "Plantas ornamentales de exterior"
+  },
+  {
+    "SKU": "SKU-033",
+    "Producto": "Romero – Maceta 14 cm",
+    "Categoría": "Plantas ornamentales de exterior"
+  },
+  {
+    "SKU": "SKU-034",
+    "Producto": "Salvia ornamental – Maceta 17 cm",
+    "Categoría": "Plantas ornamentales de exterior"
+  },
+  {
+    "SKU": "SKU-035",
+    "Producto": "Boj – Maceta 20 cm",
+    "Categoría": "Plantas ornamentales de exterior"
+  },
+  {
+    "SKU": "SKU-036",
+    "Producto": "Limonero – Maceta 25 L",
+    "Categoría": "Árboles y arbustos"
+  },
+  {
+    "SKU": "SKU-037",
+    "Producto": "Naranjo – Maceta 25 L",
+    "Categoría": "Árboles y arbustos"
+  },
+  {
+    "SKU": "SKU-038",
+    "Producto": "Olivo – Maceta 30 L",
+    "Categoría": "Árboles y arbustos"
+  },
+  {
+    "SKU": "SKU-039",
+    "Producto": "Arce japonés – Maceta 25 L",
+    "Categoría": "Árboles y arbustos"
+  },
+  {
+    "SKU": "SKU-040",
+    "Producto": "Magnolio – Maceta 30 L",
+    "Categoría": "Árboles y arbustos"
+  },
+  {
+    "SKU": "SKU-041",
+    "Producto": "Laurel – Maceta 20 L",
+    "Categoría": "Árboles y arbustos"
+  },
+  {
+    "SKU": "SKU-042",
+    "Producto": "Ciruelo ornamental – Maceta 25 L",
+    "Categoría": "Árboles y arbustos"
+  },
+  {
+    "SKU": "SKU-043",
+    "Producto": "Quillay – Maceta 30 L",
+    "Categoría": "Árboles y arbustos"
+  },
+  {
+    "SKU": "SKU-044",
+    "Producto": "Boldo – Maceta 25 L",
+    "Categoría": "Árboles y arbustos"
+  },
+  {
+    "SKU": "SKU-045",
+    "Producto": "Maqui – Maceta 20 L",
+    "Categoría": "Árboles y arbustos"
+  },
+  {
+    "SKU": "SKU-046",
+    "Producto": "Siete camisas – Maceta 20 L",
+    "Categoría": "Árboles y arbustos"
+  },
+  {
+    "SKU": "SKU-047",
+    "Producto": "Pitosporo – Maceta 20 L",
+    "Categoría": "Árboles y arbustos"
+  },
+  {
+    "SKU": "SKU-048",
+    "Producto": "Crespón – Maceta 25 L",
+    "Categoría": "Árboles y arbustos"
+  },
+  {
+    "SKU": "SKU-049",
+    "Producto": "Feijoa – Maceta 25 L",
+    "Categoría": "Árboles y arbustos"
+  },
+  {
+    "SKU": "SKU-050",
+    "Producto": "Metrosidero – Maceta 30 L",
+    "Categoría": "Árboles y arbustos"
+  },
+  {
+    "SKU": "SKU-051",
+    "Producto": "Tierra preparada universal 20 L",
+    "Categoría": "Tierra preparada"
+  },
+  {
+    "SKU": "SKU-052",
+    "Producto": "Tierra preparada universal 40 L",
+    "Categoría": "Tierra preparada"
+  },
+  {
+    "SKU": "SKU-053",
+    "Producto": "Sustrato para cactus y suculentas 5 L",
+    "Categoría": "Tierra preparada"
+  },
+  {
+    "SKU": "SKU-054",
+    "Producto": "Sustrato para plantas de interior 10 L",
+    "Categoría": "Tierra preparada"
+  },
+  {
+    "SKU": "SKU-055",
+    "Producto": "Sustrato para orquídeas 5 L",
+    "Categoría": "Tierra preparada"
+  },
+  {
+    "SKU": "SKU-056",
+    "Producto": "Turba rubia 10 L",
+    "Categoría": "Tierra preparada"
+  },
+  {
+    "SKU": "SKU-057",
+    "Producto": "Perlita a granel",
+    "Categoría": "Tierra preparada"
+  },
+  {
+    "SKU": "SKU-058",
+    "Producto": "Compost orgánico 20 L",
+    "Categoría": "Compost y mejoradores"
+  },
+  {
+    "SKU": "SKU-059",
+    "Producto": "Compost orgánico 40 L",
+    "Categoría": "Compost y mejoradores"
+  },
+  {
+    "SKU": "SKU-060",
+    "Producto": "Humus de lombriz 5 L",
+    "Categoría": "Compost y mejoradores"
+  },
+  {
+    "SKU": "SKU-061",
+    "Producto": "Humus de lombriz 20 L",
+    "Categoría": "Compost y mejoradores"
+  },
+  {
+    "SKU": "SKU-062",
+    "Producto": "Compost orgánico a granel",
+    "Categoría": "Compost y mejoradores"
+  },
+  {
+    "SKU": "SKU-063",
+    "Producto": "Fertilizante universal granulado 1 kg",
+    "Categoría": "Fertilizantes"
+  },
+  {
+    "SKU": "SKU-064",
+    "Producto": "Fertilizante para floración 500 g",
+    "Categoría": "Fertilizantes"
+  },
+  {
+    "SKU": "SKU-065",
+    "Producto": "Fertilizante para plantas verdes 500 ml",
+    "Categoría": "Fertilizantes"
+  },
+  {
+    "SKU": "SKU-066",
+    "Producto": "Fertilizante líquido universal 1 L",
+    "Categoría": "Fertilizantes"
+  },
+  {
+    "SKU": "SKU-067",
+    "Producto": "Fertilizante para cítricos 1 kg",
+    "Categoría": "Fertilizantes"
+  },
+  {
+    "SKU": "SKU-068",
+    "Producto": "Fertilizante para orquídeas 250 ml",
+    "Categoría": "Fertilizantes"
+  },
+  {
+    "SKU": "SKU-069",
+    "Producto": "Enraizante líquido 250 ml",
+    "Categoría": "Fertilizantes"
+  },
+  {
+    "SKU": "SKU-070",
+    "Producto": "Quelato de hierro 250 g",
+    "Categoría": "Fertilizantes"
+  },
+  {
+    "SKU": "SKU-071",
+    "Producto": "Abono de liberación lenta 500 g",
+    "Categoría": "Fertilizantes"
+  },
+  {
+    "SKU": "SKU-072",
+    "Producto": "Fertilizante granulado universal a granel",
+    "Categoría": "Fertilizantes"
+  },
+  {
+    "SKU": "SKU-073",
+    "Producto": "Semillas de tomate",
+    "Categoría": "Semillas"
+  },
+  {
+    "SKU": "SKU-074",
+    "Producto": "Semillas de albahaca",
+    "Categoría": "Semillas"
+  },
+  {
+    "SKU": "SKU-075",
+    "Producto": "Semillas de cilantro",
+    "Categoría": "Semillas"
+  },
+  {
+    "SKU": "SKU-076",
+    "Producto": "Semillas de lechuga",
+    "Categoría": "Semillas"
+  },
+  {
+    "SKU": "SKU-077",
+    "Producto": "Semillas de maravilla",
+    "Categoría": "Semillas"
+  },
+  {
+    "SKU": "SKU-078",
+    "Producto": "Semillas de caléndula",
+    "Categoría": "Semillas"
+  },
+  {
+    "SKU": "SKU-079",
+    "Producto": "Semillas de zinnia",
+    "Categoría": "Semillas"
+  },
+  {
+    "SKU": "SKU-080",
+    "Producto": "Semillas de césped a granel",
+    "Categoría": "Semillas"
+  },
+  {
+    "SKU": "SKU-081",
+    "Producto": "Macetero plástico terracota 15 cm",
+    "Categoría": "Maceteros"
+  },
+  {
+    "SKU": "SKU-082",
+    "Producto": "Macetero plástico terracota 20 cm",
+    "Categoría": "Maceteros"
+  },
+  {
+    "SKU": "SKU-083",
+    "Producto": "Macetero plástico terracota 25 cm",
+    "Categoría": "Maceteros"
+  },
+  {
+    "SKU": "SKU-084",
+    "Producto": "Macetero cerámico blanco 14 cm",
+    "Categoría": "Maceteros"
+  },
+  {
+    "SKU": "SKU-085",
+    "Producto": "Macetero cerámico blanco 18 cm",
+    "Categoría": "Maceteros"
+  },
+  {
+    "SKU": "SKU-086",
+    "Producto": "Macetero de fibra natural 20 cm",
+    "Categoría": "Maceteros"
+  },
+  {
+    "SKU": "SKU-087",
+    "Producto": "Macetero colgante 18 cm",
+    "Categoría": "Maceteros"
+  },
+  {
+    "SKU": "SKU-088",
+    "Producto": "Jardinera rectangular 40 cm",
+    "Categoría": "Maceteros"
+  },
+  {
+    "SKU": "SKU-089",
+    "Producto": "Macetero autorregante 20 cm",
+    "Categoría": "Maceteros"
+  },
+  {
+    "SKU": "SKU-090",
+    "Producto": "Macetero cemento 16 cm",
+    "Categoría": "Maceteros"
+  },
+  {
+    "SKU": "SKU-091",
+    "Producto": "Macetero cemento 22 cm",
+    "Categoría": "Maceteros"
+  },
+  {
+    "SKU": "SKU-092",
+    "Producto": "Bandeja para maceteros 30 cm",
+    "Categoría": "Maceteros"
+  },
+  {
+    "SKU": "SKU-093",
+    "Producto": "Pala de jardín mano",
+    "Categoría": "Accesorios"
+  },
+  {
+    "SKU": "SKU-094",
+    "Producto": "Tijera de poda bypass",
+    "Categoría": "Accesorios"
+  },
+  {
+    "SKU": "SKU-095",
+    "Producto": "Guantes de jardinería",
+    "Categoría": "Accesorios"
+  },
+  {
+    "SKU": "SKU-096",
+    "Producto": "Regadera plástica 5 L",
+    "Categoría": "Accesorios"
+  },
+  {
+    "SKU": "SKU-097",
+    "Producto": "Pulverizador manual 1 L",
+    "Categoría": "Accesorios"
+  },
+  {
+    "SKU": "SKU-098",
+    "Producto": "Tutor de bambú 90 cm",
+    "Categoría": "Accesorios"
+  },
+  {
+    "SKU": "SKU-099",
+    "Producto": "Amarras para plantas",
+    "Categoría": "Accesorios"
+  },
+  {
+    "SKU": "SKU-100",
+    "Producto": "Bandeja de germinación 50 celdas",
+    "Categoría": "Accesorios"
+  }
+]

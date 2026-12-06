@@ -54,10 +54,22 @@ jobs:
           forbidden=0
           for file in "${changed_files[@]}"; do
             lower="${file,,}"
+            approved_book=false
+            case "$file" in
+              Excel/Modelo_de_Datos_Aprobado_v1.5.xlsx) expected=9a33375e4ba87102805ca9987ae6e4279b85e881dec881270eb95f997f0ad19e ;;
+              Excel/Supply_Chain_Control_Plus_INV-002_Reconstruccion_Inventario_v1.7.xlsx) expected=193d75c764e7e6828c9b5606194b4e32d56c2c5170fa0796c5152b191d76d920 ;;
+              Excel/Supply_Chain_Control_Plus_INV-003_Saldo_de_Apertura_v2.2_ACTUALIZADO.xlsx) expected=5fec491c9f645cc3a02448f105250b362d7dccb525d16ed00dad2858c8763281 ;;
+              *) expected="" ;;
+            esac
+            if [[ -n "$expected" && "$(git show "$HEAD:$file" | sha256sum | cut -d " " -f 1)" == "$expected" ]]; then
+              approved_book=true
+            fi
             case "$lower" in
               *.xlsx|*.xlsm|*.xlsb|*.xls|*.pbix|*.pbit|*.parquet|*.sqlite|*.sqlite3|*.db)
-                echo "::error file=$file::Prohibited operational or binary artifact type."
-                forbidden=1
+                if [[ "$approved_book" != true ]]; then
+                  echo "::error file=$file::Prohibited operational or binary artifact type."
+                  forbidden=1
+                fi
                 ;;
             esac
 

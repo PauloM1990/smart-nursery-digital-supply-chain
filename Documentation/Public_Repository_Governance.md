@@ -63,3 +63,17 @@ This policy governs future publication. It does not certify that all historical 
 ## 7. Verified branch protection baseline
 
 At the time of the GITHUB-001 review, the active ruleset for the default branch `main` was verified with: pull requests required before merge, at least one approving review, required status checks with strict up-to-date-branch enforcement, and force-pushes blocked. The configured required check context is `Secret and publication checks`. Bypass is disabled for the current user. The execution status of that check must be verified on the current pull-request head before integration; branch protection does not replace content review or maintainer approval.
+
+## Approved synthetic workbooks
+
+The project owner authorized publication of the following demonstration workbooks on 2026-12-06, including their simulated valuation figures. The workflow verifies each exact path and SHA-256 digest. A replacement requires a new review.
+
+- Excel/Modelo_de_Datos_Aprobado_v1.5.xlsx (9a33375e4ba87102805ca9987ae6e4279b85e881dec881270eb95f997f0ad19e)
+- Excel/Supply_Chain_Control_Plus_INV-002_Reconstruccion_Inventario_v1.7.xlsx (193d75c764e7e6828c9b5606194b4e32d56c2c5170fa0796c5152b191d76d920)
+- Excel/Supply_Chain_Control_Plus_INV-003_Saldo_de_Apertura_v2.2_ACTUALIZADO.xlsx (5fec491c9f645cc3a02448f105250b362d7dccb525d16ed00dad2858c8763281)
+
+## Approved Power BI demonstration
+
+The owner confirmed that the desktop Power BI project uses synthetic data and approved its publication on 2026-12-06. The downloadable project in Power_BI/Inventario_de_Apertura.zip contains the report, semantic model and its imported demonstration data. SHA-256: 1fe32dbdde8719982bd6d95c0c0421348d8892bc4b1bb20432a6833691fdcbdb.
+
+The six-page November public demonstration is distributed at Power_BI/Control_Tower_Power_BI.zip. It uses embedded demonstration data. Its SHA-256 is 058d9c10cdebebd3042b80923c24a3590fd4ae187616d855913da04a0742aea9.
