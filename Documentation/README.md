@@ -1,5 +1,6 @@
 # Documentación del proyecto
 
+- [Guía del caso demostrativo y prueba OC-009](Guia-del-caso.md)
 - [Continuidad v2.1](Continuidad_v2.1.docx)
 - [Continuidad v2.2](Continuidad_v2.2.docx)
 - [DM-INV-001 v1.2](DM-INV-001_v1.2.docx)

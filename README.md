@@ -19,7 +19,7 @@ El caso OC-009 muestra cómo usar el stock disponible, las reservas y las fechas
 
 Para descargar el proyecto completo, abre **Code → Download ZIP**. El archivo incluye ambos tableros, los tres Excel y los documentos.
 
-[Recorrer el caso en cinco minutos](Portfolio/README.md) · [Continuidad del proyecto](00_Master_Plan.md)
+[Recorrer el caso en cinco minutos](Documentation/Guia-del-caso.md) · [Continuidad del proyecto](00_Master_Plan.md)
 
 ## Qué puedes probar
 
@@ -70,23 +70,11 @@ INV-003 consolida 100 SKU, 100 lotes técnicos, 120 movimientos fuente y 118 pos
 
 La apertura representa el inventario al corte del 17 de noviembre de 2026. El piloto de valorización cubre los escenarios documentados con datos sintéticos. La recuperabilidad del IVA y la incorporación de costos indirectos quedan fuera de su alcance.
 
-## Estructura del repositorio
+## Historial y copias de la entrega
 
-- `00_Master_Plan.md`: plan original e historial de hitos.
-- `01_Metodologia_Trabajo.md`: ciclo de trabajo y criterios de cierre.
-- `02_Registro_Decisiones.md`: decisiones arquitectónicas y de gobierno.
-- `03_Registro_Sesiones.md`: historial y continuidad.
-- `Data_Model/`: arquitectura de datos y lógica de negocio.
-- `Excel/`: fuentes y libros de trabajo.
-- `Data/`: datasets demostrativos.
-- `Power_BI/`: modelo, medidas y reportes.
-- `AI_Agents/`: diseño y evaluación de agentes.
-- `Automations/`: flujos e integraciones.
-- `Testing/`: pruebas y evidencias.
-- `Evidence/`: evidencias de validación.
-- `Releases/`: entregas publicables.
-
-Cada carpeta de esta entrega incluye archivos del proyecto y un índice. La documentación de WEB-005 describe la prueba manual ejecutada localmente.
+- [Descargas y huellas SHA-256](Releases/README.md)
+- [Documentación y registros de continuidad](Documentation/README.md)
+- [Metodología de trabajo](01_Metodologia_Trabajo.md) · [Registro de decisiones](02_Registro_Decisiones.md) · [Registro de sesiones](03_Registro_Sesiones.md)
 
 ## Principios de control
 
