@@ -2,7 +2,7 @@
 
 **Caso demostrativo:** Smart Nursery Digital Supply Chain
 
-Supply Chain Control+ es un proyecto de arquitectura y transformación de Supply Chain que integra modelado de datos, lógica de negocio, inventario, valorización, analítica, automatización y agentes de IA. Smart Nursery es el caso demostrativo utilizado para diseñar y probar la solución.
+Supply Chain Control+ es un proyecto de arquitectura y transformación de la cadena de suministros para el Vivero Rincón Verde, que integra modelado de datos, lógica de negocio, inventario, valorización, analítica, automatización y agentes de IA. Smart Nursery es el caso demostrativo utilizado para diseñar y probar la solución.
 
 > **Transparencia:** los datos, movimientos, costos, valores y resultados del escenario Vivero Rincón Verde son sintéticos. No representan una operación ni resultados financieros de una empresa real.
 
