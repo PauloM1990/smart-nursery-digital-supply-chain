@@ -6,6 +6,18 @@ El caso OC-009 muestra cómo usar el stock disponible, las reservas y las fechas
 
 **[Explorar el tablero de seis páginas (ZIP)](Power_BI/Control_Tower_Power_BI.zip)** · **[Probar la decisión OC-009](https://github.com/PauloM1990/smart-nursery-digital-supply-chain/blob/avance/control-tower-decision-oc009/Portfolio/README.md#probar-la-regla-pública)**
 
+## Archivos del caso demostrativo
+
+| Qué quieres revisar | Acceso directo |
+|---|---|
+| Tableros de Power BI | [Control Tower de seis páginas (ZIP)](https://raw.githubusercontent.com/PauloM1990/smart-nursery-digital-supply-chain/deliverables/synthetic-workbooks/Power_BI/Control_Tower_Power_BI.zip) · [Inventario de apertura (ZIP)](https://raw.githubusercontent.com/PauloM1990/smart-nursery-digital-supply-chain/deliverables/synthetic-workbooks/Power_BI/Inventario_de_Apertura.zip) · [Vista previa de apertura](Power_BI/Inventario_Apertura.png) · [Guía](Power_BI/README.md) |
+| Libros de Excel | [Modelo de datos · 17 hojas](https://raw.githubusercontent.com/PauloM1990/smart-nursery-digital-supply-chain/deliverables/synthetic-workbooks/Excel/Modelo_de_Datos_Aprobado_v1.5.xlsx) · [Reconstrucción de inventario · 34 hojas](https://raw.githubusercontent.com/PauloM1990/smart-nursery-digital-supply-chain/deliverables/synthetic-workbooks/Excel/Supply_Chain_Control_Plus_INV-002_Reconstruccion_Inventario_v1.7.xlsx) · [Saldo de apertura · 19 hojas](https://raw.githubusercontent.com/PauloM1990/smart-nursery-digital-supply-chain/deliverables/synthetic-workbooks/Excel/Supply_Chain_Control_Plus_INV-003_Saldo_de_Apertura_v2.2_ACTUALIZADO.xlsx) |
+| Arquitectura | [Diagrama de relaciones](Data_Model/02_Entity_Relationship_Diagram.md) · [Modelo y reglas de negocio](Data_Model/01_Data_Architecture_Business_Logic.md) · [Especificación de inventario y valorización](https://raw.githubusercontent.com/PauloM1990/smart-nursery-digital-supply-chain/deliverables/synthetic-workbooks/Documentation/DM-INV-001_v1.2.docx) |
+| Decisión OC-009 en Python | [Ejemplo e instrucciones](https://github.com/PauloM1990/smart-nursery-digital-supply-chain/blob/avance/control-tower-decision-oc009/Portfolio/README.md) · [Código de la demo](https://github.com/PauloM1990/smart-nursery-digital-supply-chain/blob/avance/control-tower-decision-oc009/AI_Agents/demo_publica.py) · [Prueba automática](https://github.com/PauloM1990/smart-nursery-digital-supply-chain/blob/avance/control-tower-decision-oc009/AI_Agents/test_oc009.py) |
+| Documentación del proyecto | [Plan Maestro v2.0](https://raw.githubusercontent.com/PauloM1990/smart-nursery-digital-supply-chain/deliverables/synthetic-workbooks/Documentation/Plan_Maestro_v2.0.docx) · [Adenda v2.1](https://raw.githubusercontent.com/PauloM1990/smart-nursery-digital-supply-chain/deliverables/synthetic-workbooks/Documentation/Continuidad_v2.1.docx) · [Adenda v2.2](https://raw.githubusercontent.com/PauloM1990/smart-nursery-digital-supply-chain/deliverables/synthetic-workbooks/Documentation/Continuidad_v2.2.docx) · [Framework de agentes](https://raw.githubusercontent.com/PauloM1990/smart-nursery-digital-supply-chain/deliverables/synthetic-workbooks/AI_Agents/Framework_v0.1.docx) · [Registro de transición](https://raw.githubusercontent.com/PauloM1990/smart-nursery-digital-supply-chain/deliverables/synthetic-workbooks/Documentation/Registro_Transicion_v1.0.docx) |
+
+[Descargar esta rama completa en un ZIP](https://codeload.github.com/PauloM1990/smart-nursery-digital-supply-chain/zip/refs/heads/deliverables/synthetic-workbooks). Incluye los tableros, los tres Excel y los documentos.
+
 ## Qué puedes probar
 
 **Power BI.** Extrae todo el ZIP, abre el archivo PBIP en Power BI Desktop y pulsa **Actualizar**. El modelo incorpora sus datos de ejemplo. [Guía de apertura y navegación](Power_BI/README.md).
@@ -37,21 +49,6 @@ El informe complementario de apertura reconstruye 120 movimientos de 100 SKU y c
 [![Inventario de apertura con 118 posiciones, 100 SKU y 100 lotes](Power_BI/Inventario_Apertura.png)](Power_BI/Inventario_Apertura.png)
 
 [Ver el diagrama del modelo de datos](Data_Model/02_Entity_Relationship_Diagram.md)
-
-## Archivos del caso demostrativo
-
-Los tres libros contienen datos sintéticos y conservan las 17, 34 y 19 hojas de sus fuentes, respectivamente. Los importes ilustran el funcionamiento del modelo. Descarga los archivos desde sus enlaces en GitHub.
-
-- [Descargar Control Tower para Power BI Desktop (ZIP)](Power_BI/Control_Tower_Power_BI.zip) · [Instrucciones de apertura](Power_BI/README.md)
-- [Modelo de datos aprobado v1.5](Excel/Modelo_de_Datos_Aprobado_v1.5.xlsx)
-- [INV-002 · Reconstrucción de inventario v1.7](Excel/Supply_Chain_Control_Plus_INV-002_Reconstruccion_Inventario_v1.7.xlsx)
-- [INV-003 · Saldo de apertura v2.2](Excel/Supply_Chain_Control_Plus_INV-003_Saldo_de_Apertura_v2.2_ACTUALIZADO.xlsx)
-- [DM-INV-001 · Especificación de inventario y valorización v1.2](Documentation/DM-INV-001_v1.2.docx)
-- [Plan Maestro v2.0](Documentation/Plan_Maestro_v2.0.docx)
-- [Adenda de continuidad v2.1](Documentation/Continuidad_v2.1.docx)
-- [Adenda de continuidad v2.2](Documentation/Continuidad_v2.2.docx)
-- [Framework de agentes de IA v0.1](AI_Agents/Framework_v0.1.docx)
-- [Registro de transición de identidad v1.0](Documentation/Registro_Transicion_v1.0.docx)
 
 La adenda v2.2 del 4 de diciembre documenta el cierre de PBI-004 y la conciliación de KPI con INV-003 v2.2. La misma adenda documenta un piloto local de valorización y dos flujos manuales de n8n. Para actualizar las consultas del informe de apertura en otro equipo hay que configurar los archivos de origen. La tabla del 2 de diciembre conserva la línea base anterior.
 
