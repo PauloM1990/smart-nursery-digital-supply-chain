@@ -1,6 +1,6 @@
 # Supply Chain Control+ | Una decisión de abastecimiento que puedes probar
 
-**¿Qué le prometes a un cliente que pide 120 litros si el sistema muestra 115,52 y la orden de reposición lleva seis días de atraso?** Este piloto usa un vivero como caso demostrativo. Conecta compras, inventario, ventas y despachos para que una persona pueda decidir con evidencia. Todos los datos de la demostración son sintéticos.
+**¿Qué le prometes a un cliente que pide 120 litros si el sistema muestra 115,52 y la orden de reposición lleva seis días de atraso?** Este piloto usa un vivero como caso demostrativo. Conecta compras, inventario, ventas y despachos para que una persona pueda decidir con evidencia. El flujo de trabajo se basa en decisiones de la operación de Rincón Verde. Para proteger la información comercial, la versión pública utiliza identificadores de SKU y valores de ejemplo para costos, precios, ventas y compras. Las cantidades y transacciones del caso se prepararon para probar las reglas del sistema. Los resultados que se muestran corresponden a pruebas ejecutadas sobre esos datos.
 
 ## Qué ve el usuario
 
@@ -51,7 +51,7 @@ La IA apoyó el desarrollo. La lógica operativa proviene de decisiones del supe
 
 ## Seguridad y permisos
 
-La prueba descargable calcula recomendaciones con datos sintéticos en el equipo de quien la ejecuta. No requiere credenciales ni conexión al vivero. Una copia se puede editar. Los cambios en esa copia no se trasladan al proyecto de origen. La redistribución y el uso de marca se rigen por la política del repositorio.
+La prueba descargable calcula recomendaciones con los datos de ejemplo en el equipo de quien la ejecuta. No requiere credenciales ni conexión al vivero. Una copia se puede editar. Los cambios en esa copia no se trasladan al proyecto de origen. La redistribución y el uso de marca se rigen por la política del repositorio.
 
 | Situación | Control del piloto o condición para operar |
 |---|---|
