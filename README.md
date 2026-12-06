@@ -4,6 +4,8 @@
 
 Para el caso demostrativo de un vivero, reconstruí **120 movimientos de 100 SKU** y concilié **118 posiciones de inventario de apertura**. El modelo de datos, los libros de Excel y el tablero de Power BI permiten explorar el resultado. Los datos y los importes son sintéticos.
 
+[![Tablero de inventario de apertura con 118 posiciones, 100 SKU y 100 lotes con stock](Power_BI/Inventario_Apertura.png)](Power_BI/Inventario_Apertura.png)
+
 **[Descargar el tablero de Power BI](Power_BI/Control_Tower_Power_BI.zip)** · [Cómo abrirlo](Power_BI/README.md) · [Ver el diagrama del modelo de datos](Data_Model/02_Entity_Relationship_Diagram.md)
 
 ## Archivos del caso demostrativo
