@@ -6,6 +6,22 @@ Supply Chain Control+ es un proyecto de arquitectura y transformaciÃ³n de Supply
 
 > **Transparencia:** los datos, movimientos, costos, valores y resultados del escenario Vivero RincÃ³n Verde son sintÃ©ticos. No representan una operaciÃ³n ni resultados financieros de una empresa real.
 
+## Archivos del caso demostrativo
+
+Los tres libros contienen datos sintéticos. Los importes ilustran el funcionamiento del modelo. Descarga los archivos desde sus enlaces en GitHub.
+
+- [Modelo de datos aprobado v1.5](Excel/Modelo_de_Datos_Aprobado_v1.5.xlsx)
+- [INV-002 · Reconstrucción de inventario v1.7](Excel/Supply_Chain_Control_Plus_INV-002_Reconstruccion_Inventario_v1.7.xlsx)
+- [INV-003 · Saldo de apertura v2.2](Excel/Supply_Chain_Control_Plus_INV-003_Saldo_de_Apertura_v2.2_ACTUALIZADO.xlsx)
+- [DM-INV-001 · Especificación de inventario y valorización v1.2](Documentation/DM-INV-001_v1.2.docx)
+- [Plan Maestro v2.0](Documentation/Plan_Maestro_v2.0.docx)
+- [Adenda de continuidad v2.1](Documentation/Continuidad_v2.1.docx)
+- [Adenda de continuidad v2.2](Documentation/Continuidad_v2.2.docx)
+- [Framework de agentes de IA v0.1](AI_Agents/Framework_v0.1.docx)
+- [Registro de transición de identidad v1.0](Documentation/Registro_Transicion_v1.0.docx)
+
+La adenda v2.2 del 4 de diciembre documenta el cierre de PBI-004 y la conciliación de KPI con INV-003 v2.2. La tabla de estado del 2 de diciembre conserva la línea base anterior.
+
 ## Objetivo
 
 Construir una soluciÃ³n tÃ©cnica reproducible que demuestre cÃ³mo una arquitectura de datos y reglas operacionales bien definidas se convierten en procesos de inventario trazables, analÃ­tica y decisiones asistidas.
