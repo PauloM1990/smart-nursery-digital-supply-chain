@@ -9,7 +9,7 @@ Una orden marcada como atendida puede seguir pendiente de despacho. En el escena
 3. Al informar fecha de despacho sin guía, la incidencia siguió en gestión.
 4. Al aparecer la guía y comprobar la salida física y la liberación de la reserva, el caso pasó a despacho confirmado. Repetir la lectura no generó un segundo cierre.
 
-La evidencia de despacho acredita la salida del pedido. Confirmar que el cliente lo recibió requiere otro evento. La bandeja y el supervisor son locales al piloto. Los datos y la actuación humana de la prueba son sintéticos.
+La evidencia de despacho acredita la salida del pedido. Confirmar que el cliente lo recibió requiere otro evento. La bandeja y el supervisor son locales al piloto. La prueba se ejecutó con un pedido de ejemplo y un responsable de prueba para documentar el recorrido sin exponer datos comerciales ni personales.
 
 ## Control de fecha
 
