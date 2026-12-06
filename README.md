@@ -4,7 +4,7 @@ Supply Chain Control+ es un proyecto de arquitectura de datos y transformación 
 
 El caso OC-009 muestra cómo usar el stock disponible, las reservas y las fechas de las órdenes de compra para decidir si se puede comprometer una entrega.
 
-**[Explorar el tablero de seis páginas (ZIP)](Power_BI/Control_Tower_Power_BI.zip)** · **[Probar la decisión OC-009](https://github.com/PauloM1990/smart-nursery-digital-supply-chain/blob/avance/control-tower-decision-oc009/Portfolio/README.md#probar-la-regla-pública)**
+**[Explorar el tablero de seis páginas (ZIP)](Power_BI/Control_Tower_Power_BI.zip)** · **[Probar la decisión OC-009](AI_Agents/README.md#probar-la-decisión-oc-009)**
 
 ## Archivos del caso demostrativo
 
@@ -13,7 +13,8 @@ El caso OC-009 muestra cómo usar el stock disponible, las reservas y las fechas
 | Tableros de Power BI | [Control Tower de seis páginas (ZIP)](https://raw.githubusercontent.com/PauloM1990/smart-nursery-digital-supply-chain/deliverables/synthetic-workbooks/Power_BI/Control_Tower_Power_BI.zip) · [Inventario de apertura (ZIP)](https://raw.githubusercontent.com/PauloM1990/smart-nursery-digital-supply-chain/deliverables/synthetic-workbooks/Power_BI/Inventario_de_Apertura.zip) · [Vista previa de apertura](Power_BI/Inventario_Apertura.png) · [Guía](Power_BI/README.md) |
 | Libros de Excel | [Modelo de datos · 17 hojas](https://raw.githubusercontent.com/PauloM1990/smart-nursery-digital-supply-chain/deliverables/synthetic-workbooks/Excel/Modelo_de_Datos_Aprobado_v1.5.xlsx) · [Reconstrucción de inventario · 34 hojas](https://raw.githubusercontent.com/PauloM1990/smart-nursery-digital-supply-chain/deliverables/synthetic-workbooks/Excel/Supply_Chain_Control_Plus_INV-002_Reconstruccion_Inventario_v1.7.xlsx) · [Saldo de apertura · 19 hojas](https://raw.githubusercontent.com/PauloM1990/smart-nursery-digital-supply-chain/deliverables/synthetic-workbooks/Excel/Supply_Chain_Control_Plus_INV-003_Saldo_de_Apertura_v2.2_ACTUALIZADO.xlsx) |
 | Arquitectura | [Diagrama de relaciones](Data_Model/02_Entity_Relationship_Diagram.md) · [Modelo y reglas de negocio](Data_Model/01_Data_Architecture_Business_Logic.md) · [Especificación de inventario y valorización](https://raw.githubusercontent.com/PauloM1990/smart-nursery-digital-supply-chain/deliverables/synthetic-workbooks/Documentation/DM-INV-001_v1.2.docx) |
-| Decisión OC-009 en Python | [Ejemplo e instrucciones](https://github.com/PauloM1990/smart-nursery-digital-supply-chain/blob/avance/control-tower-decision-oc009/Portfolio/README.md) · [Código de la demo](https://github.com/PauloM1990/smart-nursery-digital-supply-chain/blob/avance/control-tower-decision-oc009/AI_Agents/demo_publica.py) · [Prueba automática](https://github.com/PauloM1990/smart-nursery-digital-supply-chain/blob/avance/control-tower-decision-oc009/AI_Agents/test_oc009.py) |
+| Decisión OC-009 en Python | [Ejemplo e instrucciones](AI_Agents/README.md) · [Código de la demo](AI_Agents/demo_publica.py) · [Prueba automática](AI_Agents/test_oc009.py) |
+| Datos, pruebas y automatización | [Ocho tablas del tablero](Data/README.md) · [Flujo WEB-005](Automations/WEB-005-ciclo-de-despacho.md) · [Agente de inventario](AI_Agents/INV-AGENT-001/README.md) · [Evidencia de verificación](Evidence/Verificacion_entrega.json) · [Descargas verificadas](Releases/README.md) |
 | Documentación del proyecto | [Plan Maestro v2.0](https://raw.githubusercontent.com/PauloM1990/smart-nursery-digital-supply-chain/deliverables/synthetic-workbooks/Documentation/Plan_Maestro_v2.0.docx) · [Adenda v2.1](https://raw.githubusercontent.com/PauloM1990/smart-nursery-digital-supply-chain/deliverables/synthetic-workbooks/Documentation/Continuidad_v2.1.docx) · [Adenda v2.2](https://raw.githubusercontent.com/PauloM1990/smart-nursery-digital-supply-chain/deliverables/synthetic-workbooks/Documentation/Continuidad_v2.2.docx) · [Framework de agentes](https://raw.githubusercontent.com/PauloM1990/smart-nursery-digital-supply-chain/deliverables/synthetic-workbooks/AI_Agents/Framework_v0.1.docx) · [Registro de transición](https://raw.githubusercontent.com/PauloM1990/smart-nursery-digital-supply-chain/deliverables/synthetic-workbooks/Documentation/Registro_Transicion_v1.0.docx) |
 
 [Descargar esta rama completa en un ZIP](https://codeload.github.com/PauloM1990/smart-nursery-digital-supply-chain/zip/refs/heads/deliverables/synthetic-workbooks). Incluye los tableros, los tres Excel y los documentos.
@@ -31,7 +32,7 @@ El caso OC-009 muestra cómo usar el stock disponible, las reservas y las fechas
 | Ventas de tienda | Tickets, venta neta del período y del día anterior, y ventas por categoría. |
 | Exactitud de inventario | Conteos, porcentaje de exactitud y posiciones por recontar, con detalle de lote y ubicación. |
 
-**Python · OC-009.** Ante un pedido de 120 L y una disponibilidad de 115,52 L, el evaluador calcula un faltante de 4,48 L. Recomienda priorizar el recuento y revisar una entrega parcial o alternativa antes de comprometer el despacho. Inventario aporta el saldo, Distribución revisa los compromisos y Compras evalúa la orden vencida. La decisión final corresponde al supervisor. [Ver los cuatro escenarios](https://github.com/PauloM1990/smart-nursery-digital-supply-chain/blob/avance/control-tower-decision-oc009/AI_Agents/OC-009-decision-conjunta.md) · [Abrir la prueba pública](https://github.com/PauloM1990/smart-nursery-digital-supply-chain/blob/avance/control-tower-decision-oc009/AI_Agents/test_oc009.py).
+**Python · OC-009.** Ante un pedido de 120 L y una disponibilidad de 115,52 L, el evaluador calcula un faltante de 4,48 L. Recomienda priorizar el recuento y revisar una entrega parcial o alternativa antes de comprometer el despacho. Inventario aporta el saldo, Distribución revisa los compromisos y Compras evalúa la orden vencida. La decisión final corresponde al supervisor. [Ver los cuatro escenarios](AI_Agents/OC-009-decision-conjunta.md) · [Abrir la prueba pública](AI_Agents/test_oc009.py).
 
 ## Arquitectura y estado al 6 de diciembre de 2026
 
@@ -39,7 +40,7 @@ El caso OC-009 muestra cómo usar el stock disponible, las reservas y las fechas
 |---|---|---|
 | Excel y Power Query | Modelo relacional, reconstrucción de movimientos y conciliación de apertura | Tres libros públicos, con 17, 34 y 19 hojas |
 | Power BI | Tablero operativo de seis páginas e informe complementario de apertura | Ambos proyectos descargables. Solo el de apertura requiere configurar rutas de Excel para actualizar en otro equipo |
-| Python y SQLite | Reglas de Compras, Inventario y Distribución con revisión humana | Evaluador OC-009 y prueba públicos. Los especialistas completos y la memoria de revisión se probaron localmente |
+| Python y SQLite | Reglas de Compras, Inventario y Distribución con revisión humana | Evaluador OC-009 y prueba públicos. El agente de inventario incluye código y pruebas. La integración de los tres especialistas se probó localmente |
 | Valorización y n8n | Piloto local de valorización con recálculo aprobado, dos flujos manuales y prueba de recuperación | [Adenda de continuidad v2.2](Documentation/Continuidad_v2.2.docx) |
 
 ### Inventario de apertura
@@ -113,7 +114,7 @@ La apertura es una fotografía al corte indicado. No debe confundirse con recons
 - `Evidence/`: evidencias de validación.
 - `Releases/`: entregas publicables.
 
-Las carpetas que contienen únicamente un README de orientación no acreditan que el componente esté implementado.
+Cada carpeta de esta entrega incluye archivos del proyecto y un índice. La documentación de WEB-005 describe la prueba manual ejecutada localmente.
 
 ## Principios de control
 

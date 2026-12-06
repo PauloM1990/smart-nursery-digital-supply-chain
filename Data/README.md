@@ -1,7 +1,12 @@
-# Data
+# Datos sintéticos de noviembre
 
-Conjuntos de datos utilizados en el proyecto Smart Nursery – Digital Supply Chain.
+- [Inventario · 126 registros](Inventario.json)
+- [Pedidos web · 9 registros](Pedidos_web.json)
+- [Fechas · 30 registros](Fechas.json)
+- [Alertas stock · 22 registros](Alertas_stock.json)
+- [Ordenes compra · 10 registros](Ordenes_compra.json)
+- [Ventas tienda · 249 registros](Ventas_tienda.json)
+- [Conteos · 32 registros](Conteos.json)
+- [Catalogo SKU · 100 registros](Catalogo_SKU.json)
 
-Los datos de esta carpeta serán ficticios y estarán diseñados para representar una operación coherente de un vivero y tienda de jardinería.
-
-Se documentarán su origen, estructura, reglas de generación y validaciones.
+Las ocho tablas reproducen los registros y campos de los CSV incluidos en el [tablero de seis páginas](../Power_BI/Control_Tower_Power_BI.zip). Los valores conservan su representación en el CSV.

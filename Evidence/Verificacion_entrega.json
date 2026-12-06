@@ -1,0 +1,113 @@
+{
+  "fecha": "2026-12-06",
+  "archivos_excel": [
+    {
+      "archivo": "Modelo_de_Datos_Aprobado_v1.5.xlsx",
+      "hojas": [
+        "LEEME",
+        "UnidadesMedida",
+        "EstadosInventario",
+        "Ubicaciones",
+        "TiposMovimiento",
+        "Lotes",
+        "MovimientosInventario",
+        "IncidenciasInventario",
+        "CasosPrueba",
+        "Productos",
+        "Categorias",
+        "ProductosPlantas",
+        "DiccionarioDatos",
+        "Relaciones",
+        "ReglasNegocio",
+        "RevisionModelo",
+        "Responsables"
+      ]
+    },
+    {
+      "archivo": "Supply_Chain_Control_Plus_INV-002_Reconstruccion_Inventario_v1.7.xlsx",
+      "hojas": [
+        "Pendientes",
+        "Evidencia_TC010",
+        "Trazabilidad_15",
+        "Matriz_TC",
+        "Dictamen",
+        "LEEME",
+        "Responsables",
+        "INV002_Resumen",
+        "UnidadesMedida",
+        "EstadosInventario",
+        "Ubicaciones",
+        "TiposMovimiento",
+        "Lotes",
+        "MovimientosInventario",
+        "IncidenciasInventario",
+        "CasosPrueba",
+        "EvidenciasPrueba",
+        "Productos",
+        "Categorias",
+        "ProductosPlantas",
+        "DiccionarioDatos",
+        "MovimientosCosto_Diccionario",
+        "Relaciones",
+        "ReglasNegocio",
+        "RevisionModelo",
+        "SaldoInventario",
+        "TrazabilidadSaldo",
+        "ControlInventario",
+        "ParametrosInventario",
+        "PowerQuery_M",
+        "ConteoControl",
+        "Registro_Actualizaciones",
+        "ControlIncidencias",
+        "Evidencia_TC018"
+      ]
+    },
+    {
+      "archivo": "Supply_Chain_Control_Plus_INV-003_Saldo_de_Apertura_v2.2_ACTUALIZADO.xlsx",
+      "hojas": [
+        "Resumen_Ejecutivo",
+        "LEEME",
+        "Lotes_Apertura",
+        "Movimientos_Apertura",
+        "Costos_Unitarios",
+        "Documentos_Costo",
+        "Movimientos_Costo",
+        "Valorizacion_Apertura",
+        "Control_Validaciones",
+        "Auditoria",
+        "Casos_CPPM",
+        "Motor_CPPM_Pruebas",
+        "Pruebas_Aceptacion",
+        "Seguimiento_PowerBI",
+        "Mov_Apertura_Consolidados",
+        "Control_Integridad_INV003",
+        "Salida_Valorizacion_Completa",
+        "Resumen_Valorizacion",
+        "Control_Valorizacion"
+      ]
+    }
+  ],
+  "paginas_power_bi": {
+    "Control_Tower_Power_BI.zip": [
+      "Compras",
+      "Despachos web",
+      "Inventario | 30 nov 2026",
+      "Alertas de stock",
+      "Ventas de tienda",
+      "Exactitud de inventario"
+    ],
+    "Inventario_de_Apertura.zip": [
+      "01 | Inventario - Apertura"
+    ]
+  },
+  "OC-009_pedido_120": {
+    "demanda_adicional": "120",
+    "compromiso_adicional": "2026-12-01",
+    "pedidos_existentes": [],
+    "saldo_proyectado": "-4.48",
+    "faltante": "4.48",
+    "dias_atraso": 6,
+    "accion_supervisada": "Priorizar recuento y confirmar entrega parcial o alternativa antes de comprometer el despacho"
+  },
+  "prueba_OC-009": "OK"
+}

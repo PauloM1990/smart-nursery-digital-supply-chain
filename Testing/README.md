@@ -1,6 +1,6 @@
+# Pruebas del proyecto
 
-# Testing
-
-Pruebas, validaciones y control de calidad de Smart Nursery – Digital Supply Chain.
-
-Esta carpeta contendrá casos de prueba, resultados, validaciones de datos, pruebas funcionales de automatizaciones y agentes IA, y registro de errores detectados.
+- [WEB-005 · seguimiento de un despacho](WEB-005-ciclo-de-despacho.md)
+- [OC-009 · prueba ejecutable](../AI_Agents/test_oc009.py)
+- [Pruebas del agente de inventario](../AI_Agents/INV-AGENT-001/tests)
+- [Resultado de la comprobación de entregables](../Evidence/Verificacion_entrega.json)

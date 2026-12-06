@@ -1,6 +1,4 @@
+# Automatización del seguimiento de despachos
 
-# Automations
-
-Diseño, desarrollo y documentación de los flujos de automatización de Smart Nursery – Digital Supply Chain.
-
-Esta carpeta contendrá workflows de n8n, integraciones entre herramientas, reglas de ejecución, manejo de errores, registros de ejecución y documentación de pruebas.
+- [WEB-005 · flujo manual de n8n, acuse de atención y cierre con evidencia](WEB-005-ciclo-de-despacho.md)
+- [Piloto de valorización y recuperación · adenda v2.2](../Documentation/Continuidad_v2.2.docx)

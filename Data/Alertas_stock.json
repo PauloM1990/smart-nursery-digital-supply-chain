@@ -1,0 +1,222 @@
+[
+  {
+    "SKU": "SKU-001",
+    "Producto": "Monstera – Maceta 14 cm",
+    "Unidad": "UM-UN",
+    "Disponible": "2",
+    "Stock seguridad": "4",
+    "Pendiente OC": "0",
+    "Alerta": "Crítico",
+    "Acción supervisada": "Evaluar compra con supervisor"
+  },
+  {
+    "SKU": "SKU-011",
+    "Producto": "Cuna de Moisés – Maceta 14 cm",
+    "Unidad": "UM-UN",
+    "Disponible": "0",
+    "Stock seguridad": "4",
+    "Pendiente OC": "0",
+    "Alerta": "Agotado",
+    "Acción supervisada": "Evaluar compra con supervisor"
+  },
+  {
+    "SKU": "SKU-022",
+    "Producto": "Lavanda inglesa – Maceta 20 cm",
+    "Unidad": "UM-UN",
+    "Disponible": "10",
+    "Stock seguridad": "15",
+    "Pendiente OC": "0",
+    "Alerta": "Crítico",
+    "Acción supervisada": "Evaluar compra con supervisor"
+  },
+  {
+    "SKU": "SKU-026",
+    "Producto": "Hortensia – Maceta 24 cm",
+    "Unidad": "UM-UN",
+    "Disponible": "0",
+    "Stock seguridad": "4",
+    "Pendiente OC": "0",
+    "Alerta": "Agotado",
+    "Acción supervisada": "Evaluar compra con supervisor"
+  },
+  {
+    "SKU": "SKU-029",
+    "Producto": "Jazmín – Maceta 17 cm",
+    "Unidad": "UM-UN",
+    "Disponible": "0",
+    "Stock seguridad": "4",
+    "Pendiente OC": "0",
+    "Alerta": "Agotado",
+    "Acción supervisada": "Evaluar compra con supervisor"
+  },
+  {
+    "SKU": "SKU-033",
+    "Producto": "Romero – Maceta 14 cm",
+    "Unidad": "UM-UN",
+    "Disponible": "0",
+    "Stock seguridad": "4",
+    "Pendiente OC": "0",
+    "Alerta": "Agotado",
+    "Acción supervisada": "Evaluar compra con supervisor"
+  },
+  {
+    "SKU": "SKU-044",
+    "Producto": "Boldo – Maceta 25 L",
+    "Unidad": "UM-UN",
+    "Disponible": "0",
+    "Stock seguridad": "4",
+    "Pendiente OC": "0",
+    "Alerta": "Agotado",
+    "Acción supervisada": "Evaluar compra con supervisor"
+  },
+  {
+    "SKU": "SKU-045",
+    "Producto": "Maqui – Maceta 20 L",
+    "Unidad": "UM-UN",
+    "Disponible": "0",
+    "Stock seguridad": "4",
+    "Pendiente OC": "0",
+    "Alerta": "Agotado",
+    "Acción supervisada": "Evaluar compra con supervisor"
+  },
+  {
+    "SKU": "SKU-054",
+    "Producto": "Sustrato para plantas de interior 10 L",
+    "Unidad": "UM-UN",
+    "Disponible": "13",
+    "Stock seguridad": "15",
+    "Pendiente OC": "0",
+    "Alerta": "Crítico",
+    "Acción supervisada": "Evaluar compra con supervisor"
+  },
+  {
+    "SKU": "SKU-055",
+    "Producto": "Sustrato para orquídeas 5 L",
+    "Unidad": "UM-UN",
+    "Disponible": "0",
+    "Stock seguridad": "15",
+    "Pendiente OC": "0",
+    "Alerta": "Agotado",
+    "Acción supervisada": "Evaluar compra con supervisor"
+  },
+  {
+    "SKU": "SKU-056",
+    "Producto": "Turba rubia 10 L",
+    "Unidad": "UM-UN",
+    "Disponible": "0",
+    "Stock seguridad": "15",
+    "Pendiente OC": "0",
+    "Alerta": "Agotado",
+    "Acción supervisada": "Evaluar compra con supervisor"
+  },
+  {
+    "SKU": "SKU-066",
+    "Producto": "Fertilizante líquido universal 1 L",
+    "Unidad": "UM-UN",
+    "Disponible": "0",
+    "Stock seguridad": "4",
+    "Pendiente OC": "0",
+    "Alerta": "Agotado",
+    "Acción supervisada": "Evaluar compra con supervisor"
+  },
+  {
+    "SKU": "SKU-068",
+    "Producto": "Fertilizante para orquídeas 250 ml",
+    "Unidad": "UM-UN",
+    "Disponible": "0",
+    "Stock seguridad": "4",
+    "Pendiente OC": "0",
+    "Alerta": "Agotado",
+    "Acción supervisada": "Evaluar compra con supervisor"
+  },
+  {
+    "SKU": "SKU-069",
+    "Producto": "Enraizante líquido 250 ml",
+    "Unidad": "UM-UN",
+    "Disponible": "0",
+    "Stock seguridad": "4",
+    "Pendiente OC": "0",
+    "Alerta": "Agotado",
+    "Acción supervisada": "Evaluar compra con supervisor"
+  },
+  {
+    "SKU": "SKU-074",
+    "Producto": "Semillas de albahaca",
+    "Unidad": "UM-UN",
+    "Disponible": "0",
+    "Stock seguridad": "4",
+    "Pendiente OC": "0",
+    "Alerta": "Agotado",
+    "Acción supervisada": "Evaluar compra con supervisor"
+  },
+  {
+    "SKU": "SKU-077",
+    "Producto": "Semillas de maravilla",
+    "Unidad": "UM-UN",
+    "Disponible": "0",
+    "Stock seguridad": "4",
+    "Pendiente OC": "0",
+    "Alerta": "Agotado",
+    "Acción supervisada": "Evaluar compra con supervisor"
+  },
+  {
+    "SKU": "SKU-082",
+    "Producto": "Macetero plástico terracota 20 cm",
+    "Unidad": "UM-UN",
+    "Disponible": "8",
+    "Stock seguridad": "8",
+    "Pendiente OC": "0",
+    "Alerta": "Crítico",
+    "Acción supervisada": "Evaluar compra con supervisor"
+  },
+  {
+    "SKU": "SKU-084",
+    "Producto": "Macetero cerámico blanco 14 cm",
+    "Unidad": "UM-UN",
+    "Disponible": "4",
+    "Stock seguridad": "8",
+    "Pendiente OC": "0",
+    "Alerta": "Crítico",
+    "Acción supervisada": "Evaluar compra con supervisor"
+  },
+  {
+    "SKU": "SKU-088",
+    "Producto": "Jardinera rectangular 40 cm",
+    "Unidad": "UM-UN",
+    "Disponible": "0",
+    "Stock seguridad": "8",
+    "Pendiente OC": "0",
+    "Alerta": "Agotado",
+    "Acción supervisada": "Evaluar compra con supervisor"
+  },
+  {
+    "SKU": "SKU-091",
+    "Producto": "Macetero cemento 22 cm",
+    "Unidad": "UM-UN",
+    "Disponible": "0",
+    "Stock seguridad": "8",
+    "Pendiente OC": "0",
+    "Alerta": "Agotado",
+    "Acción supervisada": "Evaluar compra con supervisor"
+  },
+  {
+    "SKU": "SKU-097",
+    "Producto": "Pulverizador manual 1 L",
+    "Unidad": "UM-UN",
+    "Disponible": "0",
+    "Stock seguridad": "4",
+    "Pendiente OC": "0",
+    "Alerta": "Agotado",
+    "Acción supervisada": "Evaluar compra con supervisor"
+  },
+  {
+    "SKU": "SKU-099",
+    "Producto": "Amarras para plantas",
+    "Unidad": "UM-UN",
+    "Disponible": "0",
+    "Stock seguridad": "4",
+    "Pendiente OC": "0",
+    "Alerta": "Agotado",
+    "Acción supervisada": "Evaluar compra con supervisor"
+  }
+]
