@@ -2,13 +2,13 @@
 
 **[Ver el proyecto en cinco minutos: problema, demostración y guía de ejecución](Portfolio/README.md)**
 
-Caso de logística y transformación de procesos desarrollado con apoyo de IA. Una prueba pública permite cambiar la demanda de un pedido y observar cómo cambia la recomendación de abastecimiento. Incluye datos sintéticos, resultados esperados y criterios de supervisión humana.
+Caso de logística y transformación de procesos desarrollado con apoyo de IA. Una prueba pública permite cambiar la demanda de un pedido y observar cómo cambia la recomendación de abastecimiento. Incluye casos de prueba reproducibles y criterios de supervisión humana.
 
 **Caso demostrativo:** Smart Nursery Digital Supply Chain
 
 Supply Chain Control+ es un proyecto de arquitectura y transformación de Supply Chain que integra modelado de datos, lógica de negocio, inventario, valorización, analítica, automatización y agentes de IA. Smart Nursery es el caso demostrativo utilizado para diseñar y probar la solución.
 
-> **Transparencia:** los datos, movimientos, costos, valores y resultados del escenario Vivero Rincón Verde son sintéticos. No representan una operación ni resultados financieros de una empresa real.
+> **Información comercial y alcance de las pruebas.** El flujo de trabajo se basa en decisiones de la operación de Rincón Verde. Para proteger la información comercial, la versión pública utiliza identificadores de SKU y valores de ejemplo para costos, precios, ventas y compras. Las cantidades y transacciones del caso se prepararon para probar las reglas del sistema. Los resultados que se muestran corresponden a pruebas ejecutadas sobre esos datos.
 
 ## Objetivo
 
@@ -34,7 +34,7 @@ El Control Tower local incorpora seis vistas operativas. El flujo manual de n8n 
 | Modelo de Datos v1.5 | Aprobado | 17 hojas, 100 SKU iniciales, diccionario, 15 relaciones y 23 reglas |
 | DM-INV-001 v1.2 | Especificación vigente | Diseño de inventario y valorización |
 | INV-002 v1.4 | Implementado y probado según registro del libro | Cuatro consultas Power Query; pruebas TC-INV-001 a TC-INV-017 registradas como cerradas. La hoja LEEME del libro conserva una referencia v1.3, discrepancia documental pendiente de corregir en el artefacto fuente |
-| INV-003 v2.0 | Completado para apertura simulada | 118 posiciones consolidadas al corte 17-11-2026 23:59:59; conciliaciones de apertura OK |
+| INV-003 v2.0 | Completado para la apertura del caso de prueba | 118 posiciones consolidadas al corte 17-11-2026 23:59:59; conciliaciones de apertura OK |
 | PBI-001 a PBI-003 | Completados | Modelo/relaciones y seis medidas DAX validadas |
 | PBI-004 | En curso | Página INVENTORY OVERVIEW funcional en filtros e interacciones; conciliación KPI y revisión visual final pendientes |
 | Motor CPPM cronológico | No implementado | Hay cinco escenarios técnicos aislados, no un motor operativo completo |
