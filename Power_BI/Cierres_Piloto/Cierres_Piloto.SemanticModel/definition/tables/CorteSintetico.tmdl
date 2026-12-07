@@ -1,0 +1,84 @@
+table CorteSintetico
+
+	column FechaCorte
+		dataType: string
+		sourceColumn: [FechaCorte]
+		summarizeBy: none
+
+	column Etapa
+		dataType: string
+		sourceColumn: [Etapa]
+		summarizeBy: none
+
+	column SKU
+		dataType: string
+		sourceColumn: [SKU]
+		summarizeBy: none
+
+	column Lote
+		dataType: string
+		sourceColumn: [Lote]
+		summarizeBy: none
+
+	column Estado
+		dataType: string
+		sourceColumn: [Estado]
+		summarizeBy: none
+
+	column Ubicacion
+		dataType: string
+		sourceColumn: [Ubicacion]
+		summarizeBy: none
+
+	column Unidad
+		dataType: string
+		sourceColumn: [Unidad]
+		summarizeBy: none
+
+	column Fisico
+		dataType: decimal
+		sourceColumn: [Fisico]
+		summarizeBy: none
+
+	partition CorteSintetico = calculated
+		mode: import
+		source = ```
+			DATATABLE("FechaCorte", STRING, "Etapa", STRING, "SKU", STRING, "Lote", STRING, "Estado", STRING, "Ubicacion", STRING, "Unidad", STRING, "Fisico", CURRENCY, {
+			    { "2026-12-04", "Cierre", "SYN-LIQ", "L-02", "VENDIBLE", "A", "UM-L", 2.5 },
+			    { "2026-12-04", "Cierre", "SYN-UNO", "L-01", "CUARENTENA", "B", "UM-UN", 4.0 },
+			    { "2026-12-04", "Cierre", "SYN-UNO", "L-01", "VENDIBLE", "A", "UM-UN", 8.0 },
+			    { "2026-12-04", "Cierre", "SYN-UNO", "L-01", "VENDIBLE", "B", "UM-UN", 3.0 },
+			    { "2026-12-05", "Apertura", "SYN-LIQ", "L-02", "VENDIBLE", "A", "UM-L", 2.5 },
+			    { "2026-12-05", "Apertura", "SYN-UNO", "L-01", "CUARENTENA", "B", "UM-UN", 4.0 },
+			    { "2026-12-05", "Apertura", "SYN-UNO", "L-01", "VENDIBLE", "A", "UM-UN", 8.0 },
+			    { "2026-12-05", "Apertura", "SYN-UNO", "L-01", "VENDIBLE", "B", "UM-UN", 3.0 },
+			    { "2026-12-05", "Cierre", "SYN-LIQ", "L-02", "VENDIBLE", "A", "UM-L", 4.0 },
+			    { "2026-12-05", "Cierre", "SYN-UNO", "L-01", "CUARENTENA", "B", "UM-UN", 4.0 },
+			    { "2026-12-05", "Cierre", "SYN-UNO", "L-01", "VENDIBLE", "A", "UM-UN", 6.0 },
+			    { "2026-12-05", "Cierre", "SYN-UNO", "L-01", "VENDIBLE", "B", "UM-UN", 3.0 },
+			    { "2026-12-06", "Apertura", "SYN-LIQ", "L-02", "VENDIBLE", "A", "UM-L", 4.0 },
+			    { "2026-12-06", "Apertura", "SYN-UNO", "L-01", "CUARENTENA", "B", "UM-UN", 4.0 },
+			    { "2026-12-06", "Apertura", "SYN-UNO", "L-01", "VENDIBLE", "A", "UM-UN", 6.0 },
+			    { "2026-12-06", "Apertura", "SYN-UNO", "L-01", "VENDIBLE", "B", "UM-UN", 3.0 },
+			    { "2026-12-06", "Cierre", "SYN-LIQ", "L-02", "VENDIBLE", "A", "UM-L", 4.0 },
+			    { "2026-12-06", "Cierre", "SYN-UNO", "L-01", "CUARENTENA", "B", "UM-UN", 4.0 },
+			    { "2026-12-06", "Cierre", "SYN-UNO", "L-01", "VENDIBLE", "A", "UM-UN", 5.0 },
+			    { "2026-12-06", "Cierre", "SYN-UNO", "L-01", "VENDIBLE", "B", "UM-UN", 3.0 },
+			    { "2026-12-07", "Apertura", "SYN-LIQ", "L-02", "VENDIBLE", "A", "UM-L", 4.0 },
+			    { "2026-12-07", "Apertura", "SYN-UNO", "L-01", "CUARENTENA", "B", "UM-UN", 4.0 },
+			    { "2026-12-07", "Apertura", "SYN-UNO", "L-01", "VENDIBLE", "A", "UM-UN", 5.0 },
+			    { "2026-12-07", "Apertura", "SYN-UNO", "L-01", "VENDIBLE", "B", "UM-UN", 3.0 },
+			    { "2026-12-07", "Cierre", "SYN-LIQ", "L-02", "VENDIBLE", "A", "UM-L", 4.5 },
+			    { "2026-12-07", "Cierre", "SYN-UNO", "L-01", "CUARENTENA", "B", "UM-UN", 4.0 },
+			    { "2026-12-07", "Cierre", "SYN-UNO", "L-01", "VENDIBLE", "A", "UM-UN", 5.0 },
+			    { "2026-12-07", "Cierre", "SYN-UNO", "L-01", "VENDIBLE", "B", "UM-UN", 3.0 },
+			    { "2026-12-08", "Apertura", "SYN-LIQ", "L-02", "VENDIBLE", "A", "UM-L", 4.5 },
+			    { "2026-12-08", "Apertura", "SYN-UNO", "L-01", "CUARENTENA", "B", "UM-UN", 4.0 },
+			    { "2026-12-08", "Apertura", "SYN-UNO", "L-01", "VENDIBLE", "A", "UM-UN", 5.0 },
+			    { "2026-12-08", "Apertura", "SYN-UNO", "L-01", "VENDIBLE", "B", "UM-UN", 3.0 },
+			    { "2026-12-08", "Cierre", "SYN-LIQ", "L-02", "VENDIBLE", "A", "UM-L", 4.5 },
+			    { "2026-12-08", "Cierre", "SYN-UNO", "L-01", "CUARENTENA", "B", "UM-UN", 4.0 },
+			    { "2026-12-08", "Cierre", "SYN-UNO", "L-01", "VENDIBLE", "A", "UM-UN", 3.0 },
+			    { "2026-12-08", "Cierre", "SYN-UNO", "L-01", "VENDIBLE", "B", "UM-UN", 3.0 }
+			})
+			```

@@ -1,0 +1,38 @@
+[
+  {
+    "order_id": "SYN-ASIGNADO-LUNES",
+    "ordered_at": "2026-12-07 23:58:00 -03:00",
+    "synced_at": "2026-12-08 00:10:00 -03:00",
+    "sku": "SYN-UNO",
+    "quantity": 2,
+    "unit": "UM-UN",
+    "status": "Confirmado"
+  },
+  {
+    "order_id": "SYN-MEDIANOCHE",
+    "ordered_at": "2026-12-08 00:00:00 -03:00",
+    "synced_at": "2026-12-08 00:01:00 -03:00",
+    "sku": "SYN-UNO",
+    "quantity": 1,
+    "unit": "UM-UN",
+    "status": "Recibido"
+  },
+  {
+    "order_id": "SYN-ASIGNADO-MARTES",
+    "ordered_at": "2026-12-08 00:01:00 -03:00",
+    "synced_at": "2026-12-08 00:02:00 -03:00",
+    "sku": "SYN-LIQ",
+    "quantity": 1.5,
+    "unit": "UM-L",
+    "status": "Recibido"
+  },
+  {
+    "order_id": "SYN-LLEGADA-TARDIA",
+    "ordered_at": "2026-12-07 23:59:00 -03:00",
+    "synced_at": "2026-12-08 00:31:00 -03:00",
+    "sku": "SYN-UNO",
+    "quantity": 1,
+    "unit": "UM-UN",
+    "status": "Recibido"
+  }
+]

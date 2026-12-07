@@ -1,0 +1,135 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "28b56bbb736546518ace",
+  "position": {
+    "x": 35,
+    "y": 42,
+    "z": 0,
+    "width": 1370,
+    "height": 420,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "HistorialWeb"
+                    }
+                  },
+                  "Property": "Fecha"
+                }
+              },
+              "queryRef": "HistorialWeb.Fecha",
+              "nativeQueryRef": "Fecha",
+              "displayName": "Fecha de corte"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "HistorialWeb"
+                    }
+                  },
+                  "Property": "Revision"
+                }
+              },
+              "queryRef": "HistorialWeb.Revision",
+              "nativeQueryRef": "Revision",
+              "displayName": "Revisión"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "HistorialWeb"
+                    }
+                  },
+                  "Property": "Estado"
+                }
+              },
+              "queryRef": "HistorialWeb.Estado",
+              "nativeQueryRef": "Estado",
+              "displayName": "Estado"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "HistorialWeb"
+                    }
+                  },
+                  "Property": "Pedidos"
+                }
+              },
+              "queryRef": "HistorialWeb.Pedidos",
+              "nativeQueryRef": "Pedidos",
+              "displayName": "Pedidos"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "HistorialWeb"
+                    }
+                  },
+                  "Property": "Llegadas tardias"
+                }
+              },
+              "queryRef": "HistorialWeb.Llegadas tardias",
+              "nativeQueryRef": "Llegadas tardias",
+              "displayName": "Llegadas tardías"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "HistorialWeb"
+                    }
+                  },
+                  "Property": "Observado en"
+                }
+              },
+              "queryRef": "HistorialWeb.Observado en",
+              "nativeQueryRef": "Observado en",
+              "displayName": "Observado en"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Historial de cierres web'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

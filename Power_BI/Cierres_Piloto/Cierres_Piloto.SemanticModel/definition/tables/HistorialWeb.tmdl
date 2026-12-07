@@ -1,0 +1,41 @@
+table HistorialWeb
+
+	column Fecha
+		dataType: string
+		sourceColumn: [Fecha]
+		summarizeBy: none
+
+	column Revision
+		dataType: int64
+		sourceColumn: [Revision]
+		summarizeBy: none
+
+	column Estado
+		dataType: string
+		sourceColumn: [Estado]
+		summarizeBy: none
+
+	column Pedidos
+		dataType: int64
+		sourceColumn: [Pedidos]
+		summarizeBy: none
+
+	column 'Llegadas tardias'
+		dataType: int64
+		sourceColumn: [Llegadas tardias]
+		summarizeBy: none
+
+	column 'Observado en'
+		dataType: string
+		sourceColumn: [Observado en]
+		summarizeBy: none
+
+	partition HistorialWeb = calculated
+		mode: import
+		source = ```
+			DATATABLE("Fecha", STRING, "Revision", INTEGER, "Estado", STRING, "Pedidos", INTEGER, "Llegadas tardias", INTEGER, "Observado en", STRING, {
+			    { "2026-12-07", 1, "Anterior", 1, 0, "2026-12-08T00:30:00-03:00" },
+			    { "2026-12-07", 2, "Vigente", 2, 1, "2026-12-08T00:45:00-03:00" },
+			    { "2026-12-08", 1, "Vigente", 2, 0, "2026-12-09T00:30:00-03:00" }
+			})
+			```
