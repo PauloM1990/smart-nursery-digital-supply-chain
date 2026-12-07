@@ -46,11 +46,19 @@ Para descargar el proyecto completo, abre **Code → Download ZIP**. El archivo 
 | **Valorización CPPM.** Piloto local con tratamiento de costos faltantes y recálculo sujeto a aprobación. | Se comprobó que la revisión conservaba la valorización anterior y los saldos físicos. [Adenda de continuidad v2.2](Documentation/Continuidad_v2.2.docx) |
 | **n8n.** Dos flujos manuales de apertura y valorización probados localmente. | Se verificaron el registro de la decisión, la repetición de una ejecución y la recuperación del historial. [Evidencia del piloto](Documentation/Continuidad_v2.2.docx) |
 
+### Power BI · Historial de cierres web
+
+Captura reciente del piloto local con datos sintéticos. Para el 7 de diciembre, la revisión vigente suma un pedido tardío y conserva visible el cierre anterior.
+
+[![Historial de cierres web en Power BI con revisiones anterior y vigente](Power_BI/Cierres-web-Power-BI.png)](Power_BI/Cierres-web-Power-BI.png)
+
 ### Inventario de apertura
 
 El informe complementario de apertura reconstruye 120 movimientos de 100 SKU y concilia 118 posiciones. [Descargar inventario de apertura (una página)](Power_BI/Inventario_de_Apertura.zip).
 
 [![Inventario de apertura con 118 posiciones, 100 SKU y 100 lotes](Power_BI/Inventario_Apertura.png)](Power_BI/Inventario_Apertura.png)
+
+**Avances del piloto.** Revisa la demostración de cierres diarios, el historial de pedidos web en Power BI y el flujo manual de n8n. [Ver el piloto y su estado de validación](Docs/PILOTO_CIERRES_POWER_BI_N8N.md).
 
 [Ver el diagrama del modelo de datos](Data_Model/02_Entity_Relationship_Diagram.md)
 
