@@ -2,6 +2,8 @@
 
 ## Demostración en Power BI
 
+La captura del README corresponde al informe local de prueba. Al abrir la copia pública en Power BI Desktop se observó un error de carga del informe. Su apertura queda pendiente de corrección.
+
 Abre [Cierres_Piloto.pbip](../Power_BI/Cierres_Piloto/Cierres_Piloto.pbip) como proyecto en Power BI Desktop y selecciona **Actualizar**. El proyecto contiene dos páginas con datos sintéticos incluidos en el modelo. La consulta [Conciliación de cinco cortes](../Power_BI/Cierres_Piloto/Cierres_Piloto.SemanticModel/DAXQueries/Conciliacion%20de%20cinco%20cortes.dax) comprueba el arrastre por SKU, lote, estado, ubicación y unidad.
 
 | Cierre simulado | Unidades | Litros |
