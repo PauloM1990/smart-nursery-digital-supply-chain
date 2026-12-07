@@ -1,0 +1,45 @@
+name: Python tests
+
+on:
+  push:
+    branches: [main, 'fix/**']
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install Inventory Agent and test tools
+        run: python -m pip install './AI_Agents/INV-AGENT-001[dev]' coverage
+      - name: Run Inventory Agent and published workbook regressions
+        working-directory: AI_Agents/INV-AGENT-001
+        run: python -m coverage run --branch --source=agents -m pytest --junitxml=inventory-results.xml
+      - name: Report coverage
+        if: ${{ always() }}
+        working-directory: AI_Agents/INV-AGENT-001
+        run: |
+          python -m coverage report -m
+          python -m coverage json -o inventory-coverage.json
+      - name: Run OC-009
+        if: ${{ !cancelled() }}
+        run: python AI_Agents/test_oc009.py -v
+      - name: Upload test evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: inventory-python-${{ matrix.python }}
+          path: |
+            AI_Agents/INV-AGENT-001/inventory-results.xml
+            AI_Agents/INV-AGENT-001/inventory-coverage.json

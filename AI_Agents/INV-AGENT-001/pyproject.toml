@@ -7,7 +7,7 @@ name = "supply-chain-control-plus-inventory-agent"
 version = "0.4.0"
 description = "Read-only Inventory Agent with opening reconstruction and reconciliation"
 requires-python = ">=3.10"
-dependencies = ["pydantic>=2.7,<3", "openpyxl>=3.1,<4"]
+dependencies = ["pydantic>=2.7,<3", "openpyxl>=3.1,<4", "tzdata; sys_platform == 'win32'"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
