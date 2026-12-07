@@ -3,7 +3,8 @@ from decimal import Decimal
 import pytest
 from agents.inventory_agent.excel_adapter import SheetData, WorkbookSnapshot
 from agents.inventory_agent.reconstruction import ReconstructionError, reconstruct_opening_balance
-AS_OF = datetime(2026, 11, 17, 23, 59, 59, tzinfo=timezone.utc)
+# 23:59:59 on November 17 in Santiago is 02:59:59 UTC the next day.
+AS_OF = datetime(2026, 11, 18, 2, 59, 59, tzinfo=timezone.utc)
 def snapshot(name, data):
     return WorkbookSnapshot(name, "same", "same", {key: SheetData(key,key,tuple(rows[0].keys()) if rows else (),tuple(rows)) for key,rows in data.items()})
 def sources():

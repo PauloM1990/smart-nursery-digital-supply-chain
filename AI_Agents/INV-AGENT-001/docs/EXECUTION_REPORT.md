@@ -1,14 +1,20 @@
 # Execution Report — INV-AGENT-001
 
-**Estado:** primera versión del contrato y constructor para ejecuciones de saldo de apertura en solo lectura.  
-**No es:** un registro persistente, una auditoría externa ni una conciliación de inventario.
+El CLI emite el esquema de reporte 1.1 para saldo de apertura. Los archivos históricos 1.0 siguen siendo legibles.
+
+## Cambios del esquema 1.1
+
+- El reporte registra las dos fuentes realmente leídas, maestro y apertura. Vincula el hash a su clave aunque cambie el orden de la solicitud. Las claves publicadas son `DATA_MODEL_V1_5` e `INV_003_V2_2`. Los manifiestos de pruebas y ejecuciones anteriores pueden usar `MODEL`/`OPENING` o `SYN_MODEL`/`SYN_OPENING`. Las fuentes de contexto pueden coexistir en la solicitud. Se rechazan claves duplicadas, roles sin clave y más de una clave para un mismo rol.
+- `metrics.totals_by_unit` se indexa por `UnidadMedidaID`. Cada valor contiene `physical_quantity` y `available_quantity` como cadenas decimales. Los dos campos escalares antiguos son `null` cuando hay varias unidades, cadenas decimales con una sola unidad y `"0"` si no hay posiciones. Los consumidores del esquema 1.1 deben usar los valores por unidad.
+- El lector conserva los valores antiguos de un reporte 1.0, incluidos sus posibles totales mixtos. Si falta `totals_by_unit`, su valor en memoria es `None`. La verificación de SHA-256 utiliza el JSON almacenado y no modifica el archivo original. Los lectores de v1.0.0 con esquema estricto requieren la actualización para leer reportes 1.1.
+- `FechaHora` sin offset en INV-003 se interpreta en `America/Santiago`. El corte y los movimientos se comparan en UTC y el instante exacto de corte se incluye. Una hora local ambigua o inexistente se rechaza explícitamente. En Windows, `tzdata` proporciona la base IANA que usa `zoneinfo`.
 
 ## Contenido
 - Identidad del agente, versión, identificador de ejecución y escenario.
 - Estado de ejecución, fecha de corte y fecha de generación con zona horaria explícita.
 - Manifiesto de fuentes: nombre, versión, clave y huellas SHA-256 antes/después de la lectura.
 - Indicador de verificación de lectura sin cambios cuando las huellas coinciden.
-- Métricas disponibles: movimientos procesados, posiciones reconstruidas, total físico y total disponible.
+- Métricas disponibles: movimientos procesados, posiciones reconstruidas, cantidades físicas y disponibles por unidad.
 - Alertas estructuradas asociadas a la ejecución.
 - Notas de alcance y limitaciones.
 
@@ -24,7 +30,6 @@ El constructor actual produce reportes de ejecuciones completadas; los errores q
 
 ## Límites explícitos
 - Constructor inicial exclusivo para `OPENING_BALANCE`.
-- No agrega cantidades de distintas unidades como una medida homogénea; los totales son métricas heredadas del motor y deben interpretarse junto con UnidadMedidaID.
 - No calcula valorización, IVA ni CPPM.
 - No genera alertas automáticamente ni modifica las reglas del catálogo.
 - No guarda reportes en archivos, bases de datos ni servicios externos.
