@@ -15,3 +15,8 @@ La referencia histórica es [v1.0.0](https://github.com/PauloM1990/supply-chain-
 
 - **SCC-PBI-005 — Control Tower.** Parametrizar fuentes, validar la actualización de Power Query y conciliar posiciones y cantidades por unidad entre la referencia sintética y el modelo semántico. Registrar versión de fuente, fecha de corte y resultado de la actualización.
 - **SCC-OPS-001 — Automatización operacional.** Diseñar un piloto sintético con Python, n8n y SQLite. Verificar ejecución idempotente, registro de incidencias, aprobación humana previa al recálculo y recuperación del historial.
+
+## Resultados del piloto local
+
+Consulta el [piloto de cierres con Power BI y n8n](PILOTO_CIERRES_POWER_BI_N8N.md) para ver los cinco cortes verificados, el tratamiento de pedidos tardíos y la demostración reproducible.
+

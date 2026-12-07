@@ -1,0 +1,85 @@
+{
+  "id": "SccCorteWeb001",
+  "name": "Supply Chain Control+ | Corte web piloto",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "30 0 * * *"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "id": "57907941-c3e3-4660-a845-3588bd64de77",
+      "name": "Diario a las 00:30",
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "id": "3aa4726c-2a59-4e95-9d60-33b76f1ba268",
+      "name": "Ejecutar prueba manual",
+      "position": [
+        0,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8768/v1/corte-web-piloto",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "id": "cb01ea72-e3ca-436c-8db0-da20a1174440",
+      "name": "Consultar cierre web local",
+      "position": [
+        280,
+        80
+      ]
+    }
+  ],
+  "connections": {
+    "Diario a las 00:30": {
+      "main": [
+        [
+          {
+            "node": "Consultar cierre web local",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ejecutar prueba manual": {
+      "main": [
+        [
+          {
+            "node": "Consultar cierre web local",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Santiago"
+  },
+  "pinData": {},
+  "tags": []
+}
