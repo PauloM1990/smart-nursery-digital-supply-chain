@@ -52,6 +52,8 @@ El informe complementario de apertura reconstruye 120 movimientos de 100 SKU y c
 
 [![Inventario de apertura con 118 posiciones, 100 SKU y 100 lotes](Power_BI/Inventario_Apertura.png)](Power_BI/Inventario_Apertura.png)
 
+**Avances del piloto.** Revisa la demostración de cierres diarios, el historial de pedidos web en Power BI y el flujo manual de n8n. [Ver el piloto y su estado de validación](Docs/PILOTO_CIERRES_POWER_BI_N8N.md).
+
 [Ver el diagrama del modelo de datos](Data_Model/02_Entity_Relationship_Diagram.md)
 
 Para actualizar las consultas del informe complementario de apertura en otro equipo, configura las rutas de los Excel indicados en la [guía](Power_BI/README.md).
