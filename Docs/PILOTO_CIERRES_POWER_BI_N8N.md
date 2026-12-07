@@ -32,3 +32,8 @@ Las tres ejecuciones muestran el cierre original, la revisión por llegada tard�
 
 Se probaron localmente publicación atómica, preservación del último corte válido, reintentos idempotentes, aprobación humana previa al recálculo de costos y restauración del historial SQLite. Power BI Desktop se actualizó de forma manual. La activación programada queda pendiente de medir la disponibilidad real de los pedidos y acordar la operación del vivero.
 
+## Prueba local de exportación del historial
+
+El 7 de diciembre de 2026 se probó en Windows, con pedidos sintéticos y solicitudes HTTP directas al lector local, la actualización del JSON que consume Power BI. Con el archivo abierto, el lector respondió HTTP 503, conservó la última exportación y guardó la revisión pendiente en SQLite. Tras liberar el archivo, el reintento publicó la segunda revisión sin duplicarla. La base quedó con dos revisiones y pasó la comprobación de integridad.
+
+La importación de prueba en n8n agotó el tiempo de espera. Quedan pendientes la ejecución manual desde n8n y el refresco del informe en Power BI Desktop con el JSON recién exportado. La programación del flujo sigue desactivada. Este resultado corresponde al lector local; el código del piloto enlazado arriba conserva su alcance de demostración.
