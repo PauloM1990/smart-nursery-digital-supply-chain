@@ -111,12 +111,19 @@ class ExecutionPosition(BaseModel):
     physical_quantity: str
     available_quantity: str
 
+class ExecutionUnitTotals(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    physical_quantity: str
+    available_quantity: str
+
+
 class ExecutionMetrics(BaseModel):
     model_config = ConfigDict(extra="forbid")
     movement_count: int = Field(ge=0)
     position_count: int = Field(ge=0)
-    physical_quantity_total: str
-    available_quantity_total: str
+    physical_quantity_total: str | None
+    available_quantity_total: str | None
+    totals_by_unit: dict[str, ExecutionUnitTotals] | None = None
     valuation_calculated: Literal[False] = False
 
 class ExecutionReport(BaseModel):

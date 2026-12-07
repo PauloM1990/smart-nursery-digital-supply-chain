@@ -2,10 +2,13 @@
 from __future__ import annotations
 from collections import defaultdict
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
-from typing import Any
+from zoneinfo import ZoneInfo
 from .excel_adapter import WorkbookSnapshot
+OPENING_TIME_ZONE = "America/Santiago"
+
+
 class ReconstructionError(ValueError): pass
 @dataclass(frozen=True)
 class Position:
@@ -17,13 +20,52 @@ class Position:
     physical_quantity: Decimal
     available_quantity: Decimal
 @dataclass(frozen=True)
+class UnitTotals:
+    physical_quantity: Decimal
+    available_quantity: Decimal
+
+
+@dataclass(frozen=True)
 class ReconstructionResult:
     as_of: datetime
     movement_count: int
     position_count: int
-    physical_quantity_total: Decimal
-    available_quantity_total: Decimal
+    physical_quantity_total: Decimal | None
+    available_quantity_total: Decimal | None
     positions: tuple[Position, ...]
+
+    @property
+    def totals_by_unit(self) -> dict[str, UnitTotals]:
+        return totals_by_unit(self.positions)
+
+
+def totals_by_unit(positions: tuple[Position, ...]) -> dict[str, UnitTotals]:
+    physical = defaultdict(Decimal)
+    available = defaultdict(Decimal)
+    for position in positions:
+        physical[position.unit_of_measure_id] += position.physical_quantity
+        available[position.unit_of_measure_id] += position.available_quantity
+    return {unit: UnitTotals(physical[unit], available[unit]) for unit in sorted(physical)}
+
+
+def _movement_instant(timestamp: datetime, local_zone: ZoneInfo, movement_id: str) -> datetime:
+    if timestamp.utcoffset() is not None:
+        return timestamp.astimezone(timezone.utc)
+
+    # A spreadsheet wall time must identify exactly one instant.
+    candidates = {
+        timestamp.replace(tzinfo=local_zone, fold=fold).astimezone(timezone.utc)
+        for fold in (0, 1)
+    }
+    valid = {
+        instant for instant in candidates
+        if instant.astimezone(local_zone).replace(tzinfo=None) == timestamp
+    }
+    if len(valid) != 1:
+        raise ReconstructionError(f"{movement_id}: ambiguous or nonexistent FechaHora in {local_zone.key}")
+    return valid.pop()
+
+
 def _index(rows, key, label):
     result = {}
     for row in rows:
@@ -45,6 +87,8 @@ def _yes(value): return str(value).strip().casefold() in {"sí", "si", "yes", "t
 def reconstruct_opening_balance(model: WorkbookSnapshot, opening: WorkbookSnapshot, as_of: datetime) -> ReconstructionResult:
     """Rebuild positions from MOV-011 only; consolidated sheets are not inputs."""
     if as_of.tzinfo is None or as_of.utcoffset() is None: raise ReconstructionError("as_of must include an explicit timezone or UTC offset")
+    cutoff = as_of.astimezone(timezone.utc)
+    local_zone = ZoneInfo(OPENING_TIME_ZONE)
     try:
         products = _index(model.sheets["products"].rows, "SKU", "Products")
         lots = _index(opening.sheets["opening_lots"].rows, "LoteID", "Opening lots")
@@ -61,7 +105,7 @@ def reconstruct_opening_balance(model: WorkbookSnapshot, opening: WorkbookSnapsh
         movement_ids.add(movement_id)
         timestamp = row.get("FechaHora")
         if not isinstance(timestamp, datetime): raise ReconstructionError(f"{movement_id}: FechaHora must be a datetime")
-        if timestamp > as_of.replace(tzinfo=None): continue
+        if _movement_instant(timestamp, local_zone, movement_id) > cutoff: continue
         movement_type_id = _required(row.get("TipoMovimientoID"), "TipoMovimientoID", movement_id)
         movement_type = movement_types.get(movement_type_id)
         if movement_type is None: raise ReconstructionError(f"{movement_id}: unknown TipoMovimientoID {movement_type_id}")
@@ -86,4 +130,13 @@ def reconstruct_opening_balance(model: WorkbookSnapshot, opening: WorkbookSnapsh
     for (sku, lot_id, status_id, location_id, unit_id), quantity in sorted(totals.items()):
         available = quantity if _yes(statuses[status_id].get("EsVendible")) and _yes(locations[location_id].get("HabilitaStockDisponible")) else Decimal("0")
         positions.append(Position(sku, lot_id, status_id, location_id, unit_id, quantity, available))
-    return ReconstructionResult(as_of, accepted_count, len(positions), sum((p.physical_quantity for p in positions), Decimal("0")), sum((p.available_quantity for p in positions), Decimal("0")), tuple(positions))
+    positions = tuple(positions)
+    uniform_unit = len({position.unit_of_measure_id for position in positions}) <= 1
+    return ReconstructionResult(
+        as_of=as_of,
+        movement_count=accepted_count,
+        position_count=len(positions),
+        physical_quantity_total=sum((p.physical_quantity for p in positions), Decimal(0)) if uniform_unit else None,
+        available_quantity_total=sum((p.available_quantity for p in positions), Decimal(0)) if uniform_unit else None,
+        positions=positions,
+    )

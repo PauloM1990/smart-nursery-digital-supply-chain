@@ -47,7 +47,7 @@ Sin `--model` y `--opening`, el comando valida únicamente el contrato. Los dos 
 - Solo procesa MOV-011; aún no procesa movimientos cronológicos posteriores.
 - No calcula valorización, IVA ni CPPM.
 - No suma la hoja consolidada ni incorpora movimientos de prueba INV-002.
-- La conciliación contra la referencia consolidada de INV-003 queda pendiente de ejecución independiente.
+- La suite contrasta las 118 posiciones contra la referencia consolidada de INV-003 v2.2. La conciliación contra INV-004 requiere ese artefacto.
 - La prueba integral del historial crea fixtures sintéticos aislados.
 
 Ver `docs/HISTORY_BACKUP_TECHNICAL_DESIGN.md`, `docs/RECONSTRUCTION_ENGINE.md`, `docs/ALERT_CATALOG.md`, `docs/EXECUTION_REPORT.md`, `docs/EXECUTION_HISTORY.md` y `docs/HISTORY_BACKUP_RECOVERY.md`.
